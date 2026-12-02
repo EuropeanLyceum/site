@@ -43,7 +43,7 @@ export async function PATCH(req: Request) {
 
         // 4. Fetch User
         const user = await prisma.adminUser.findUnique({ where: { id: userId } });
-        if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+        if (!user?.password) return NextResponse.json({ error: "User not found" }, { status: 404 });
 
         // 5. Verify Current Password
         const isMatch = await bcrypt.compare(currentPassword, user.password);

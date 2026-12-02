@@ -1,6 +1,7 @@
 'use client';
 import { Box, Grid, Typography, Card, CardContent, alpha } from '@mui/material';
 import Image from 'next/image';
+import logo from "@/assets/photos/icons/logo_without_background.ico.png";
 import RichText from "@/components/shared/RichText";
 
 export default function Principals({ items, locale, t }) {
@@ -22,7 +23,7 @@ export default function Principals({ items, locale, t }) {
                             <Grid key={person.id} size={{xs:12, sm:6, md: 4}}>
                                 <Card sx={cardSx}>
                                     <Box sx={{ position: 'relative', height: 350, borderRadius: 4, overflow: 'hidden', mb: 2 }}>
-                                        <Image src={person.photo || ''} alt="Principal" fill style={{ objectFit: 'cover' }} />
+                                        <Image src={person.photo || logo} alt="" fill style={{ objectFit: person.photo ? 'cover' : 'contain', padding: person.photo ? 0 : 48 }} />
                                     </Box>
                                     <CardContent sx={{ textAlign: 'center', p: 1 }}>
                                         <Typography sx={{ color: '#fff', fontWeight: 800, fontSize: 20, mb: 1 }}>

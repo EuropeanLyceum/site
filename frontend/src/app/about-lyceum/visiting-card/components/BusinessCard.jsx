@@ -32,13 +32,13 @@ export default function BusinessCard({ t, stats, locale }) {
                             borderRadius: 8, overflow: 'hidden',
                             boxShadow: '0 20px 40px rgba(12, 43, 161, 0.2)', border: '1px solid #fff'
                         }}>
-                            <Image
+                            {stats.teachersPhoto && <Image
                                 src={stats.teachersPhoto}
                                 alt="Teachers Team"
                                 fill
                                 style={{ objectFit: 'cover' }}
                                 priority
-                            />
+                            />}
                         </Box>
                     </Grid>
 
