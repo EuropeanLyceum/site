@@ -14,12 +14,12 @@ export default function Principals({ items, locale, t }) {
                 </Typography>
 
                 <Grid container spacing={3}>
-                    {items.sort((a, b) => a.order - b.order).map((person) => {
+                    {[...items].sort((a, b) => a.order - b.order).map((person) => {
                         const isEn = locale === 'en';
                         const description = isEn ? person.descriptionEn : person.descriptionUk;
 
                         return (
-                            <Grid size={{xs:12, sm:6, md: 4}}>
+                            <Grid key={person.id} size={{xs:12, sm:6, md: 4}}>
                                 <Card sx={cardSx}>
                                     <Box sx={{ position: 'relative', height: 350, borderRadius: 4, overflow: 'hidden', mb: 2 }}>
                                         <Image src={person.photo || ''} alt="Principal" fill style={{ objectFit: 'cover' }} />

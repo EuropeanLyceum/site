@@ -1,9 +1,9 @@
-// middleware.ts
+// proxy.ts (Next 16: former middleware.ts)
 import NextAuth from "next-auth";
 import { authConfig } from "@/auth.config";
 import { NextResponse } from "next/server";
 
-// Ініціалізуємо auth спеціально для Middleware (Edge compatible)
+// Ініціалізуємо auth спеціально для Proxy
 const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
