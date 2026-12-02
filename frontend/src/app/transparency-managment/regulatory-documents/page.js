@@ -10,6 +10,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import SearchIcon from '@mui/icons-material/Search';
 
+import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 
@@ -73,7 +74,7 @@ const RegDocsPage = () => {
             {isLoading ? (
                 <Box sx={{ display: 'flex', justifyContent: 'center', py: 10 }}><CircularProgress sx={{ color: '#182BA1' }} /></Box>
             ) : reports.length === 0 ? (
-                <Box sx={{ textAlign: 'center', py: 10 }}><Typography color="text.secondary">Нічого не знайдено</Typography></Box>
+                <Box><EmptyState title={"Нічого не знайдено"} /></Box>
             ) : (
                 <Stack spacing={4}>
                     {reports.map((report) => (
@@ -116,7 +117,7 @@ const DocumentList = ({ documents, l }) => (
             <Box key={doc.id} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, p: 1.5, borderRadius: 2, '&:hover': { bgcolor: 'rgba(24, 43, 161, 0.04)' }, transition: '0.2s' }}>
                 <InsertDriveFileIcon sx={{ color: '#182BA1', mt: 0.5 }} />
                 <Box>
-                    <Link href={doc.url} target="_blank" sx={{ fontWeight: 600, color: '#182BA1', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+                    <Link href={doc.url} target="_blank" rel="noopener noreferrer" sx={{ fontWeight: 600, color: '#182BA1', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
                         {l(doc.nameUk, doc.nameEn)}
                     </Link>
                     <Typography sx={{ fontSize: 12, color: '#64748B' }}>

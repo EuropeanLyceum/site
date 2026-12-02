@@ -1,5 +1,7 @@
 const en = {
     home: {
+        loading: "Loading...",
+        noFaqs: "No questions yet.",
         heroTour: "Virtual tour",
         heroNews: "Lyceum news",
         readFull: "Read more",
@@ -29,6 +31,9 @@ const en = {
     },
 
     virtual: {
+        currentLocation: "Current location",
+        clickAvailableTransitions: "Click an available passage",
+        virtualTourTitle: "Virtual tour",
         virtualTourSubtitle: "Explore our lyceum without leaving home",
         photo: "Photo",
         of: "of",
@@ -135,6 +140,7 @@ const en = {
 
 
     visiting: {
+        inDepthEnglishStudy: "in-depth study of English",
         ourCardTitle: "Our Business Card",
         teachersTeamAlt: "Teachers Team",
         locationLubnyPoltava: "Lubny, Poltava region",
@@ -297,6 +303,8 @@ const en = {
     },
 
     anti: {
+        loadingArticles: "Loading articles...",
+        viewDocument: "View document",
         antiBullying: "Anti-bullying",
         schoolChatbot: "School chatbot",
         chatbotHashtag: "#AboutBullying",

@@ -1,7 +1,8 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import { Box, Typography, Container, CircularProgress, IconButton, Button, alpha, Grid, TextField, InputAdornment, Pagination } from '@mui/material';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
 import PageHeader from '@/components/shared/PageHeader';
@@ -105,8 +106,8 @@ export default function InnovativePage() {
         <Box component="main" sx={{ background: '#F8FAFC', minHeight: '100vh', pb: 10 }}>
 
             <PageHeader title={displayTitle} />
-            {/* HERO SECTION */}
-            <Box sx={{
+            {/* HERO SECTION (only when there is intro text) */}
+            {heroParagraphs.length > 0 && <Box sx={{
                 background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
                 pt: 8,
                 pb: { xs: 15, md: 28 },
@@ -123,7 +124,7 @@ export default function InnovativePage() {
                             return (
                                 <Grid container spacing={photo ? 6 : 0} key={idx} direction={idx % 2 === 0 ? 'row' : 'row-reverse'} alignItems="center" sx={{ mb: 4 }}>
                                     {photo && (
-                                        <Grid item xs={12} md={5}>
+                                        <Grid size={{xs: 12, md: 5}}>
                                             <Box
                                                 onClick={() => handleImageClick(heroPhotos, idx)}
                                                 sx={{
@@ -136,7 +137,7 @@ export default function InnovativePage() {
                                             </Box>
                                         </Grid>
                                     )}
-                                    <Grid item xs={12} md={photo ? 7 : 12}>
+                                    <Grid size={{xs: 12, md: photo ? 7 : 12}}>
                                         <Typography sx={{ fontSize: { xs: 16, md: 20 }, lineHeight: 1.8, opacity: 0.9, whiteSpace: 'pre-line', textAlign: photo ? 'left' : 'center' }}>
                                             {paragraph}
                                         </Typography>
@@ -146,10 +147,10 @@ export default function InnovativePage() {
                         })}
                     </Box>
                 </Container>
-            </Box>
+            </Box>}
 
             {/* POSTS SECTION WITH SEARCH */}
-            <Container maxWidth="lg" sx={{ mt: -8, position: 'relative', zIndex: 5 }}>
+            <Container maxWidth="lg" sx={{ mt: heroParagraphs.length > 0 ? -8 : { xs: 4, md: 6 }, position: 'relative', zIndex: 5 }}>
                 <Box sx={{ mb: 4, display: 'flex', justifyContent: 'center' }}>
                     <TextField
                         fullWidth
@@ -189,9 +190,7 @@ export default function InnovativePage() {
                         ))}
 
                         {posts.length === 0 && (
-                            <Typography sx={{ textAlign: 'center', py: 10, color: 'text.secondary' }}>
-                                Нічого не знайдено за вашим запитом
-                            </Typography>
+                            <EmptyState title={"Нічого не знайдено за вашим запитом"} />
                         )}
 
                         {totalPosts > itemsPerPage && (

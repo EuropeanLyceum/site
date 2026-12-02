@@ -35,6 +35,8 @@ export const TranslationProvider = ({ children }) => {
   const t = (namespace) => (key) => {
     return (
         translations[locale]?.[namespace]?.[key] ??
+        // missing English text: show the Ukrainian one rather than a broken "❌ key" label
+        translations[DEFAULT_LOCALE]?.[namespace]?.[key] ??
         `❌ ${namespace}.${key}`
     );
   };

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Box, Typography, CircularProgress, IconButton, Button } from '@mui/material';
-import Image from 'next/image';
+import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider';

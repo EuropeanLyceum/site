@@ -1,6 +1,6 @@
 'use client';
 import { Box, Typography, alpha, Button } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import PhotoLibraryRounded from '@mui/icons-material/PhotoLibraryRounded';
 import RichText from "@/components/shared/RichText";
 import { brand } from "@/theme";

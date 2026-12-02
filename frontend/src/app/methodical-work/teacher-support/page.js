@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
   Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
   TextField, InputAdornment, Pagination, alpha
@@ -97,15 +98,15 @@ export default function TeacherHelpPage() {
 
         <Container maxWidth="lg" sx={{ mt: { xs: -3, md: -5 }, position: 'relative', zIndex: 10 }}>
 
-          {/* 2. EXTERNAL LINKS */}
-          <Box sx={{ mb: 10 }}>
+          {/* 2. EXTERNAL LINKS (hidden when empty) */}
+          {staticData.externalLinks?.length > 0 && <Box sx={{ mb: 10 }}>
             <Typography variant="h5" sx={resourcesTitleSx}>
               {t("usefulResourcesTitle") || "Корисні ресурси"}
             </Typography>
             <Grid container spacing={2}>
               {staticData.externalLinks.map((link) => (
                   <Grid key={link.id} size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Paper component="a" href={link.url} target="_blank" sx={resourceCardSx}>
+                    <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={resourceCardSx}>
                       <LaunchIcon className="icon" sx={{ color: '#f97316', fontSize: 20 }} />
                       <Typography className="txt" sx={{ fontWeight: 700, color: '#0c1865' }}>
                         {l(link.titleUk, link.titleEn)}
@@ -114,7 +115,7 @@ export default function TeacherHelpPage() {
                   </Grid>
               ))}
             </Grid>
-          </Box>
+          </Box>}
 
           {/* 3. SEARCH & DYNAMIC ARTICLES */}
           <Box sx={{ mb: 4 }}>
@@ -187,9 +188,7 @@ export default function TeacherHelpPage() {
                   </Grid>
 
                   {articles.length === 0 && (
-                      <Typography sx={noResultsSx}>
-                        {t("noResults") || "Нічого не знайдено"}
-                      </Typography>
+                      <EmptyState title={t("noResults") || "Нічого не знайдено"} />
                   )}
 
                   {totalArticles > itemsPerPage && (

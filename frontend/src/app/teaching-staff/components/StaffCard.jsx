@@ -1,5 +1,5 @@
 import { Paper, Box, Typography, alpha, Divider, Chip, Stack, Link } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import EmailIcon from '@mui/icons-material/Email';
 import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
 import SchoolIcon from '@mui/icons-material/School';

@@ -1,6 +1,6 @@
 'use client';
 import { Box, Grid, Typography, Container, alpha } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import RichText from "../../../../components/shared/RichText"; // Adjust path as needed
 

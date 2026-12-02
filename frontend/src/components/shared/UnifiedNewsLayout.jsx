@@ -6,7 +6,7 @@ import SearchIcon from '@mui/icons-material/Search';
 // NEW IMPORTS FOR ARROWS
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import Image from 'next/image'; 
+import Image from '@/components/shared/SafeImage';
 import { useTranslation } from '@/contexts/TranslationProvider';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
 import PageHeader from "@/components/shared/PageHeader";

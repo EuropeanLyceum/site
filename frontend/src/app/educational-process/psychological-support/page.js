@@ -10,7 +10,8 @@ import SchoolIcon from '@mui/icons-material/School';
 import ContactSupportIcon from '@mui/icons-material/ContactSupport';
 import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
@@ -161,20 +162,20 @@ export default function PsychologicalSupport() {
               </Paper>
           )}
 
-          {/* --- LINKS SECTION --- */}
-          <Box sx={{ mb: 12 }}>
+          {/* --- LINKS SECTION --- (hidden when there are no links, instead of an empty heading) */}
+          {staticData.links?.length > 0 && <Box sx={{ mb: 12 }}>
             <Typography variant="h4" sx={{ fontWeight: 900, mb: 4, color: '#0c1865', textAlign: 'center' }}>{t("usefulResources")}</Typography>
             <Grid container spacing={2}>
               {staticData.links.map((link) => (
                   <Grid size={{xs: 12, sm:6, md: 4}} key={link.id}>
-                    <Paper component="a" href={link.url} target="_blank" sx={{ p: 3, borderRadius: 4, display: 'flex', alignItems: 'center', gap: 2, textDecoration: 'none', transition: '0.3s', border: '1px solid #e2e8f0', '&:hover': { transform: 'translateY(-5px)', borderColor: '#182BA1' } }}>
+                    <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={{ p: 3, borderRadius: 4, display: 'flex', alignItems: 'center', gap: 2, textDecoration: 'none', transition: '0.3s', border: '1px solid #e2e8f0', '&:hover': { transform: 'translateY(-5px)', borderColor: '#182BA1' } }}>
                       <LaunchIcon sx={{ color: '#f97316' }} />
                       <Typography fontWeight={700} color="#0c1865">{l(link.titleUk, link.titleEn)}</Typography>
                     </Paper>
                   </Grid>
               ))}
             </Grid>
-          </Box>
+          </Box>}
 
           {/* --- ARTICLES SECTION (SEARCH + CARDS) --- */}
           <Box id="articles-section">
@@ -207,7 +208,7 @@ export default function PsychologicalSupport() {
                           onImageClick={handleImageClick}
                       />
                   ))}
-                  {articles.length === 0 && <Typography sx={{ textAlign: 'center', py: 5 }}>Нічого не знайдено</Typography>}
+                  {articles.length === 0 && <EmptyState title={"Нічого не знайдено"} />}
                 </Stack>
             )}
 

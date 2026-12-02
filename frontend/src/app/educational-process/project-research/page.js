@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import { Box, Typography, Container, CircularProgress, IconButton, Divider } from '@mui/material';
-import Image from 'next/image';
+import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';

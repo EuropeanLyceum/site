@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
     TextField, InputAdornment, Pagination
@@ -97,8 +98,8 @@ export default function ParentsPage() {
                 {/* Корисні ресурси (External Links) */}
                 <Grid container spacing={2} sx={{ mb: 8 }}>
                     {staticData.externalLinks.map((link) => (
-                        <Grid key={link.id} item xs={12} sm={6} md={4}>
-                            <Paper component="a" href={link.url} target="_blank" sx={{
+                        <Grid size={{xs: 12, sm: 6, md: 4}} key={link.id}>
+                            <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={{
                                 p: 3, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 2,
                                 textDecoration: 'none', border: '1px solid #e2e8f0', transition: '0.3s',
                                 '&:hover': { bgcolor: '#182BA1', '& *': { color: '#fff' }, transform: 'translateY(-3px)' }
@@ -136,7 +137,7 @@ export default function ParentsPage() {
                     <>
                         <Grid container spacing={3}>
                             {articles.map((item) => (
-                                <Grid key={item.id} item xs={12} md={6}>
+                                <Grid size={{xs: 12, md: 6}} key={item.id}>
                                     <Paper sx={{ p: 4, height: '100%', borderRadius: 6, border: '1px solid #e2e8f0', transition: '0.3s', '&:hover': { transform: 'translateY(-5px)', boxShadow: '0 12px 30px rgba(0,0,0,0.05)' } }}>
                                         <Typography variant="h5" sx={{ fontWeight: 800, color: '#0c1865', mb: 2 }}>{l(item.titleUk, item.titleEn)}</Typography>
                                         <RichText sx={{ whiteSpace: 'pre-wrap', color: '#475569', mb: 3, lineHeight: 1.7 }} html={l(item.textUk, item.textEn)}/>
@@ -144,7 +145,7 @@ export default function ParentsPage() {
                                             <Box sx={{ mt: 'auto', pt: 2 }}>
                                                 <Grid container spacing={2}>
                                                     {item.photoGallery.map((url, idx) => (
-                                                        <Grid key={idx} item xs={item.photoGallery.length > 1 ? 6 : 12}>
+                                                        <Grid key={idx} size={{ xs: item.photoGallery.length > 1 ? 6 : 12 }}>
                                                             <Box sx={{ position: 'relative', height: 180, borderRadius: 4, overflow: 'hidden' }}>
                                                                 <Image src={url} alt="" fill style={{ objectFit: 'cover' }} />
                                                             </Box>
@@ -159,9 +160,7 @@ export default function ParentsPage() {
                         </Grid>
 
                         {articles.length === 0 && (
-                            <Typography sx={{ textAlign: 'center', py: 10, color: 'text.secondary' }}>
-                                {isEn ? "No information found" : "Інформацію не знайдено"}
-                            </Typography>
+                            <EmptyState title={isEn ? "No information found" : "Інформацію не знайдено"} />
                         )}
 
                         {totalArticles > itemsPerPage && (

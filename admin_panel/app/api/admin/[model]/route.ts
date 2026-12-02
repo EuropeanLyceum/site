@@ -73,7 +73,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ mode
                 skip: (page - 1) * limit,
                 take: limit,
                 orderBy: existingFields.includes('order') ? {order: 'asc'}
-                    : existingFields.includes('publicationDate') ? [{publicationDate: 'desc'}, {id: 'desc'}]
+                    : existingFields.includes('publicationDate')
+                        // nulls last: older rows without a date must not jump above fresh posts
+                        ? [{publicationDate: {sort: 'desc', nulls: 'last'}}, {id: 'desc'}]
                     : {updatedAt: 'desc'},
                 ...(lowerModelName === 'adminuser' ? {omit: {password: true}} : {})
             }),

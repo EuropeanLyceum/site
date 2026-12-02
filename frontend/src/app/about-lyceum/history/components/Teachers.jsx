@@ -1,6 +1,6 @@
 'use client';
 import { Box, Typography, Grid, alpha } from '@mui/material';
-import Image from 'next/image';
+import Image from '@/components/shared/SafeImage';
 import logo from "@/assets/photos/icons/logo_without_background.ico.png";
 import RichText from "@/components/shared/RichText";
 

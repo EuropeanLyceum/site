@@ -1,7 +1,7 @@
 'use client';
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import { Box, Typography, Container, Skeleton, Button, alpha } from "@mui/material";
 import ThreeSixtyRounded from "@mui/icons-material/ThreeSixtyRounded";
 import NewspaperRounded from "@mui/icons-material/NewspaperRounded";

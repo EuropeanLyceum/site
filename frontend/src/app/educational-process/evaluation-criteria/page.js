@@ -9,6 +9,7 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
+import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 
@@ -201,9 +202,7 @@ export default function EvaluationCriteria() {
           )}
 
           {!isLoading && subjects.length === 0 && (
-              <Typography sx={{ textAlign: 'center', mt: 10, color: 'text.secondary', fontSize: 18 }}>
-                {isEn ? "No subjects found" : "Предметів не знайдено"}
-              </Typography>
+              <EmptyState title={isEn ? "No subjects found" : "Предметів не знайдено"} />
           )}
         </Container>
       </Box>

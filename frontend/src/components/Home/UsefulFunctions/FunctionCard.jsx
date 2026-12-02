@@ -1,6 +1,6 @@
 'use client';
 import { Box, Typography } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import Link from "next/link";
 import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
 import { brand } from "@/theme";

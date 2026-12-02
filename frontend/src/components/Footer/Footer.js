@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import { Box, Container, Grid, Typography, Skeleton, alpha } from "@mui/material";
 import PlaceRounded from "@mui/icons-material/PlaceRounded";
 import PhoneRounded from "@mui/icons-material/PhoneRounded";
@@ -45,9 +45,10 @@ const Footer = () => {
             .catch(err => console.error("Footer fetch error:", err));
     }, []);
 
-    const socials = stats?.socialLinks
-        ? Object.entries(stats.socialLinks).map(([key, href]) => ({ key: key.toLowerCase(), href }))
-        : DEFAULT_SOCIALS;
+    const fromDb = stats?.socialLinks && typeof stats.socialLinks === 'object'
+        ? Object.entries(stats.socialLinks).filter(([, href]) => typeof href === 'string' && href.trim()).map(([key, href]) => ({ key: key.toLowerCase(), href }))
+        : [];
+    const socials = fromDb.length ? fromDb : DEFAULT_SOCIALS;
 
     const nav = getNav(tNav);
     // Columns: the three sections people look for most in the footer

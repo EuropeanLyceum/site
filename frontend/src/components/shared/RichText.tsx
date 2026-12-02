@@ -18,12 +18,12 @@ export default function RichText({ html = "", sx = {}, clamp }: RichTextProps) {
         // 2. Очищуємо від нерозривних пробілів (тепер безпечно, бо html точно рядок)
         const cleanedHtml = html.replace(/&nbsp;|\u00A0/g, ' ');
 
-        // 3. Санітайзимо тільки в браузері
+        // 3. Санітайзимо тільки в браузері; на сервері не віддаємо неочищений HTML (дані все одно вантажаться на клієнті)
         if (typeof window !== "undefined") {
             return DOMPurify.sanitize(cleanedHtml);
         }
 
-        return cleanedHtml;
+        return "";
     }, [html]);
 
     return (

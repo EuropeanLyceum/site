@@ -1,7 +1,8 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, Grid, Paper,
     Button, CircularProgress, Stack, TextField, InputAdornment, IconButton, Pagination
@@ -126,11 +127,12 @@ export default function Antibullying() {
                         borderRadius: 8,
                         mb: 10,
                         color: '#fff',
-                        background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+                        // navy card: white text on orange failed contrast
+                        background: 'linear-gradient(135deg, #0B1A5C 0%, #1E33B5 100%)',
                         position: 'relative',
                         overflow: 'hidden',
                         textAlign: 'center',
-                        boxShadow: '0 20px 40px rgba(234, 88, 12, 0.2)',
+                        boxShadow: '0 20px 40px rgba(11, 26, 92, 0.2)',
                     }}
                 >
                     <Stack
@@ -148,7 +150,7 @@ export default function Antibullying() {
                                 gap: 2,
                             }}
                         >
-                            <SmartToyIcon sx={{fontSize: 50}}/>
+                            <SmartToyIcon sx={{fontSize: 50, color: '#FFB547'}}/>
 
                             <Typography
                                 variant="h3"
@@ -203,7 +205,7 @@ export default function Antibullying() {
 
                 <Grid container spacing={6}>
                     {/* 3. EXTERNAL LINKS */}
-                    <Grid item size={{xs: 12, md: 4}}>
+                    <Grid size={{xs: 12, md: 4}}>
                         <Box sx={{position: 'sticky', top: 100}}>
                             <Typography variant="h4" sx={{
                                 fontWeight: 900,
@@ -217,7 +219,7 @@ export default function Antibullying() {
                             </Typography>
                             <Stack spacing={2}>
                                 {staticData.externalLinks.map((link) => (
-                                    <Paper key={link.id} component="a" href={link.url} target="_blank"
+                                    <Paper key={link.id} component="a" href={link.url} target="_blank" rel="noopener noreferrer"
                                            sx={{
                                                p: 3,
                                                borderRadius: 4,
@@ -241,7 +243,7 @@ export default function Antibullying() {
                     </Grid>
 
                     {/* 4. DYNAMIC ARTICLES */}
-                    <Grid item size={{xs: 12, md: 8}}>
+                    <Grid size={{xs: 12, md: 8}}>
                         <Box id="articles-section">
                             <TextField
                                 fullWidth placeholder={t('searchPlaceholder') || "Пошук статтей..."}
@@ -273,7 +275,7 @@ export default function Antibullying() {
                                         />
                                     ))}
                                     {articles.length === 0 &&
-                                        <Typography sx={{textAlign: 'center', py: 5}}>Нічого не знайдено</Typography>}
+                                        <EmptyState title={"Нічого не знайдено"} />}
                                 </Stack>
                             )}
 

@@ -1,12 +1,12 @@
 'use client';
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import { usePathname } from "next/navigation";
 import {
   AppBar, Toolbar, Container, Box,
   IconButton, Drawer, List, ListItem, ListItemButton,
-  ListItemText, Collapse, alpha, useMediaQuery
+  ListItemText, Collapse, alpha
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
@@ -22,6 +22,10 @@ import { brand } from "@/theme";
 import { getNav } from "./nav";
 
 export const HEADER_H = { xs: 64, lg: 76 };
+// CSS (not JS) breakpoints so server HTML already has the right layout — no desktop-menu flash on phones.
+// Burger below 1280px; the brand name only fits next to the full menu from 1500px.
+const MQ_MOBILE = '@media (max-width:1279.98px)';
+const MQ_DESKTOP_NARROW = '@media (min-width:1280px) and (max-width:1499.98px)';
 
 const Header = () => {
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -34,11 +38,6 @@ const Header = () => {
   const isActive = (item) => item.href
       ? pathname?.startsWith(item.href)
       : item.sub?.some(s => !s.external && pathname?.startsWith(s.href));
-  // Багато пунктів меню: до 1280px показуємо бургер
-  const isMobile = useMediaQuery('(max-width:1279px)');
-  // Full desktop menu + brand name only fit side by side from ~1500px
-  const isWide = useMediaQuery('(min-width:1500px)');
-  const showBrandText = isMobile || isWide;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -95,15 +94,14 @@ const Header = () => {
                 <Box sx={{ width: { xs: 40, lg: 46 }, height: { xs: 40, lg: 46 }, position: 'relative', borderRadius: '12px', overflow: 'hidden', bgcolor: '#fff' }}>
                   <Image src={headerLogo} alt="" fill sizes="46px" style={{ objectFit: 'contain' }} priority />
                 </Box>
-                <Box sx={{ display: showBrandText ? { xs: 'none', sm: 'block' } : 'none', lineHeight: 1.1 }}>
+                <Box sx={{ display: { xs: 'none', sm: 'block' }, [MQ_DESKTOP_NARROW]: { display: 'none' }, lineHeight: 1.1 }}>
                   <Box sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { sm: 16, xl: 17 }, letterSpacing: '-0.01em' }}>{brandName}</Box>
                   <Box sx={{ fontSize: 12.5, color: alpha('#fff', 0.65), mt: 0.4 }}>{brandSub}</Box>
                 </Box>
               </Box>
 
               {/* Desktop Навігація */}
-              {!isMobile && (
-                  <Box component="nav" aria-label={isEn ? 'Main' : 'Головне меню'} sx={{ display: 'flex', gap: { lg: 0.25, xl: 0.75 }, alignItems: 'center' }}>
+                  <Box component="nav" aria-label={isEn ? 'Main' : 'Головне меню'} sx={{ display: 'flex', [MQ_MOBILE]: { display: 'none' }, gap: 0.25, alignItems: 'center' }}>
                     {navStructure.map((item, idx) => {
                       const active = isActive(item);
                       return (
@@ -129,10 +127,10 @@ const Header = () => {
                                 border: 0,
                                 font: 'inherit',
                                 textDecoration: 'none',
-                                fontSize: { lg: 14, xl: 15 },
+                                fontSize: 14,
                                 fontWeight: active ? 700 : 500,
                                 cursor: 'pointer',
-                                px: { lg: 1.1, xl: 1.4 }, py: 1,
+                                px: 1.1, py: 1,
                                 borderRadius: 999,
                                 whiteSpace: 'nowrap',
                                 transition: 'background 0.2s, color 0.2s',
@@ -205,7 +203,6 @@ const Header = () => {
                       );
                     })}
                   </Box>
-              )}
 
               {/* Перемикач мови та бургер */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
@@ -232,16 +229,14 @@ const Header = () => {
                   {locale === "uk" ? "EN" : "UA"}
                 </Box>
 
-                {isMobile && (
-                    <IconButton
-                        onClick={handleDrawerToggle}
-                        aria-label={locale === "uk" ? "Відкрити меню" : "Open menu"}
-                        aria-expanded={mobileOpen}
-                        sx={{ color: '#fff', border: `1px solid ${alpha('#fff', 0.22)}`, width: 42, height: 42 }}
-                    >
-                      <MenuIcon />
-                    </IconButton>
-                )}
+                <IconButton
+                    onClick={handleDrawerToggle}
+                    aria-label={locale === "uk" ? "Відкрити меню" : "Open menu"}
+                    aria-expanded={mobileOpen}
+                    sx={{ display: 'none', [MQ_MOBILE]: { display: 'inline-flex' }, color: '#fff', border: `1px solid ${alpha('#fff', 0.22)}`, width: 42, height: 42 }}
+                >
+                  <MenuIcon />
+                </IconButton>
               </Box>
             </Toolbar>
           </Container>

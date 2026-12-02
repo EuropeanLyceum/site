@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import Image from "next/image";
+import PageHeader from '@/components/shared/PageHeader';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, IconButton, Paper,
     Stack, Card, CardActionArea, CircularProgress, Grid
@@ -161,26 +162,9 @@ export default function VirtualTour() {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 12 }}>
-            <Box sx={{
-                background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
-                pt: { xs: 8, md: 12 }, pb: { xs: 15 },
-                color: '#fff', position: 'relative', zIndex: 1, mb: 3
-            }}>
-                <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{
-                        fontSize: { xs: 32, md: 56 }, fontWeight: 900,
-                        fontFamily: "var(--font-main)",
-                        mb: 2, textAlign: 'center'
-                    }}>
-                        VIRTUAL <span style={{ color: '#f97316' }}>TOUR</span>
-                    </Typography>
-                    <Typography sx={{ fontSize: { xs: 16, md: 20 }, textAlign: 'center', maxWidth: 700, mx: 'auto', opacity: 0.9 }}>
-                        {t('virtualTourSubtitle')}
-                    </Typography>
-                </Container>
-            </Box>
+            <PageHeader title={t('virtualTourTitle')} lead={t('virtualTourSubtitle')} />
 
-            <Container maxWidth="xl">
+            <Container maxWidth="xl" sx={{ pt: { xs: 4, md: 6 } }}>
                 <Grid container spacing={4}>
                     <Grid size={{ xs: 12, lg: 8 }} id="tour-viewer">
                         <Paper elevation={0} sx={{

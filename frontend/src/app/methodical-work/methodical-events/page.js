@@ -5,7 +5,8 @@ import {
     Box, Typography, Container, CircularProgress, IconButton, Grid,
     TextField, InputAdornment, Pagination, alpha
 } from '@mui/material';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
 import PageHeader from '@/components/shared/PageHeader';
@@ -177,8 +178,8 @@ export default function MethodicalEventsPage() {
         <Box component="main" sx={{background: '#F8FAFC', minHeight: '100vh', pb: 10}}>
 
             <PageHeader title={displayTitle || (isEn ? "Methodical Events" : "Методичні заходи")} />
-            {/* HERO SECTION */}
-            <Box sx={heroContainerSx}>
+            {/* HERO SECTION (only when there is intro content) */}
+            {(displayHtml || heroPhoto) && <Box sx={heroContainerSx}>
                 <Container maxWidth="lg">
 
                     <Grid container spacing={{xs: 4, md: 8}} alignItems="center">
@@ -201,9 +202,9 @@ export default function MethodicalEventsPage() {
                         </Grid>
                     </Grid>
                 </Container>
-            </Box>
+            </Box>}
 
-            <Container maxWidth="lg" sx={{mt: -6, position: 'relative', zIndex: 2}}>
+            <Container maxWidth="lg" sx={{mt: (displayHtml || heroPhoto) ? -6 : {xs: 4, md: 6}, position: 'relative', zIndex: 2}}>
                 {/* SEARCH BAR */}
                 <Box sx={{mb: 6, display: 'flex', justifyContent: 'center'}}>
                     <TextField
@@ -241,9 +242,7 @@ export default function MethodicalEventsPage() {
                             />
                         ))}
                         {events.length === 0 && (
-                            <Typography sx={noResultsSx}>
-                                {isEn ? "No events found" : "Нічого не знайдено"}
-                            </Typography>
+                            <EmptyState title={isEn ? "No events found" : "Нічого не знайдено"} />
                         )}
                     </Box>
                 )}

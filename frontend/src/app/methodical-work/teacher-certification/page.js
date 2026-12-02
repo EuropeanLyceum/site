@@ -6,7 +6,8 @@ import {
   AccordionDetails, Link as MuiLink, CircularProgress, alpha, Grid, Paper, Stack,
   TextField, InputAdornment, Pagination
 } from '@mui/material';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import EmailIcon from '@mui/icons-material/Email';
 import AssignmentIcon from '@mui/icons-material/Assignment';
@@ -199,7 +200,7 @@ export default function TeacherCertificationPage() {
               </Stack>
               <Stack spacing={2}>
                 {staticData.externalLinks.map((doc) => (
-                    <Paper key={doc.id} component="a" href={doc.url} target="_blank" sx={docLinkSx}>
+                    <Paper key={doc.id} component="a" href={doc.url} target="_blank" rel="noopener noreferrer" sx={docLinkSx}>
                       <Typography sx={{ fontWeight: 700 }}>{l(doc.titleUk, doc.titleEn)}</Typography>
                       <Typography variant="h6" sx={{ ml: 1 }}>→</Typography>
                     </Paper>
@@ -238,9 +239,7 @@ export default function TeacherCertificationPage() {
                       />
                   ))}
                   {articles.length === 0 && (
-                      <Typography sx={noResultsSx}>
-                        {isEn ? "No updates found" : "Інформацію не знайдено"}
-                      </Typography>
+                      <EmptyState title={isEn ? "No updates found" : "Інформацію не знайдено"} />
                   )}
                 </Stack>
 

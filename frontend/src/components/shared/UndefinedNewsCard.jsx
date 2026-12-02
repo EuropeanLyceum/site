@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Typography, Button, alpha } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import CalendarMonthRounded from '@mui/icons-material/CalendarMonthRounded';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import PhotoLibraryRounded from '@mui/icons-material/PhotoLibraryRounded';

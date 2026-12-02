@@ -19,7 +19,7 @@ export default function ServiceArea({ t, areas, locale }) {
 
                 <Grid container spacing={2}>
                     {areas.map((area) => (
-                        <Grid key={area.id} item size={{xs: 12, sm: 6, lg: 4}}>
+                        <Grid key={area.id} size={{xs: 12, sm: 6, lg: 4}}>
                             <Box sx={{
                                 background: alpha('#fff', 0.05), border: `1px solid ${alpha('#fff', 0.1)}`,
                                 borderRadius: 4, p: 2, display: 'flex', alignItems: 'center', transition: '0.3s',

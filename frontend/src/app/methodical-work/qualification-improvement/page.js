@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
   Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
   TextField, InputAdornment, Pagination, alpha, Link as MuiLink
@@ -138,7 +139,7 @@ export default function QualificationImprovementPage() {
                           {item.videoUrl && (
                               <Box sx={{ mt: 4, display: 'flex', alignItems: 'center', gap: 1.5 }}>
                                 <Box sx={videoIconSx}><LaunchIcon sx={{ fontSize: 18 }} /></Box>
-                                <MuiLink href={item.videoUrl} target="_blank" sx={videoLinkSx}>
+                                <MuiLink href={item.videoUrl} target="_blank" rel="noopener noreferrer" sx={videoLinkSx}>
                                   {isEn ? "Watch Video Materials" : "Переглянути відеоматеріали"}
                                 </MuiLink>
                               </Box>
@@ -149,9 +150,7 @@ export default function QualificationImprovementPage() {
                 </Grid>
 
                 {articles.length === 0 && (
-                    <Typography sx={noResultsSx}>
-                      {isEn ? "No results found" : "Нічого не знайдено"}
-                    </Typography>
+                    <EmptyState title={isEn ? "No results found" : "Нічого не знайдено"} />
                 )}
 
                 {totalArticles > itemsPerPage && (
@@ -183,7 +182,7 @@ export default function QualificationImprovementPage() {
             <Grid container spacing={3}>
               {staticData.externalLinks.map((link) => (
                   <Grid size={{ xs: 12, md: 6 }} key={link.id}>
-                    <Paper component="a" href={link.url} target="_blank" sx={docLinkCardSx}>
+                    <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={docLinkCardSx}>
                       <Typography sx={{ fontWeight: 700, color: '#334155' }}>
                         {l(link.titleUk, link.titleEn)}
                       </Typography>

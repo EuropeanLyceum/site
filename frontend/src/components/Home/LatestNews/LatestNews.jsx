@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import { Box, Container, Typography, Skeleton, Button, alpha } from "@mui/material";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import SunRise from "@/components/shared/SunRise";
