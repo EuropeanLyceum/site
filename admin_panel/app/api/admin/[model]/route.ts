@@ -72,7 +72,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ mode
                 include,
                 skip: (page - 1) * limit,
                 take: limit,
-                orderBy: existingFields.includes('order') ? {order: 'asc'} : {updatedAt: 'desc'},
+                orderBy: existingFields.includes('order') ? {order: 'asc'}
+                    : existingFields.includes('publicationDate') ? [{publicationDate: 'desc'}, {id: 'desc'}]
+                    : {updatedAt: 'desc'},
                 ...(lowerModelName === 'adminuser' ? {omit: {password: true}} : {})
             }),
             model.count({where: {...filters, ...searchWhere}}),
