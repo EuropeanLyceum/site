@@ -29,7 +29,8 @@ export async function GET(req: NextRequest, { params }: RouteContext) {
 
         const item = await prismaModel.findUnique({
             where: { id: isStringId(model) ? id : Number(id) },
-            include
+            include,
+            ...(lowerModel === 'adminuser' ? { omit: { password: true } } : {})
         });
 
 
