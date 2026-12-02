@@ -247,7 +247,7 @@ const heroSx = {
 const heroTitleSx = {
   fontSize: { xs: 40, md: 64 },
   fontWeight: 900,
-  fontFamily: "'Montserrat Alternates', sans-serif",
+  fontFamily: "var(--font-main)",
   mb: 3,
   textTransform: 'uppercase',
   lineHeight: 1
@@ -287,7 +287,7 @@ const resourceCardSx = {
 
 const sectionTitleSx = {
   fontWeight: 900,
-  fontFamily: 'Montserrat Alternates',
+  fontFamily: "var(--font-main)",
   color: '#0c1865'
 };
 

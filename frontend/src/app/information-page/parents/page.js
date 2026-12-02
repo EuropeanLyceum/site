@@ -100,7 +100,7 @@ export default function ParentsPage() {
                 <Container maxWidth="lg">
                     <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
                         <FamilyRestroomIcon sx={{ fontSize: { xs: 40, md: 60 }, opacity: 0.8 }} />
-                        <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "'Montserrat Alternates', sans-serif", textTransform: 'uppercase' }}>
+                        <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "var(--font-main)", textTransform: 'uppercase' }}>
                             {l(staticData.section?.titleUk, staticData.section?.titleEn) || "PARENTS"}
                         </Typography>
                     </Stack>
@@ -129,7 +129,7 @@ export default function ParentsPage() {
 
                 {/* Блок статей та Пошук */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
                         {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Parents Info"}
                     </Typography>
                     <TextField

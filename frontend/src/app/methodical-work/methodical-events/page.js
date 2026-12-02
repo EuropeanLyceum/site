@@ -320,7 +320,7 @@ const heroTitleSx = {
     fontSize: {xs: 32, md: 54},
     fontWeight: 900,
     textAlign: 'center',
-    fontFamily: "'Montserrat Alternates', sans-serif",
+    fontFamily: "var(--font-main)",
     textTransform: 'uppercase',
     mb: 8,
     lineHeight: 1.1

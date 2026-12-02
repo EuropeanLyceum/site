@@ -53,7 +53,7 @@ export default function Principals({ items, locale, t }) {
     );
 }
 
-const titleSx = { fontFamily: "'Montserrat Alternates', sans-serif", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
+const titleSx = { fontFamily: "var(--font-main)", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
 const cardSx = {
     height: '100%', background: alpha('#fff', 0.05),
     backdropFilter: 'blur(10px)', borderRadius: 6,

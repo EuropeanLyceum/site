@@ -70,7 +70,7 @@ export default function EvaluationCriteria() {
             fontSize: { xs: 32, md: 58 },
             color: '#182BA1',
             fontWeight: 900,
-            fontFamily: "'Montserrat Alternates', sans-serif",
+            fontFamily: "var(--font-main)",
             textTransform: 'uppercase',
             px: 2
           }}>
@@ -158,13 +158,13 @@ export default function EvaluationCriteria() {
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 color: '#fff', fontSize: 22, fontWeight: 800,
                                 boxShadow: `0 4px 12px ${alpha(subject.color || '#182BA1', 0.4)}`,
-                                fontFamily: "'Montserrat Alternates', sans-serif"
+                                fontFamily: "var(--font-main)"
                               }}>
                                 {localizedName.charAt(0)}
                               </Box>
                               <Typography sx={{
                                 fontWeight: 700, color: '#1e2b8d',
-                                fontFamily: "'Montserrat Alternates', sans-serif", fontSize: 16
+                                fontFamily: "var(--font-main)", fontSize: 16
                               }}>
                                 {localizedName}
                               </Typography>

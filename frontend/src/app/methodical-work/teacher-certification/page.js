@@ -290,7 +290,7 @@ const heroSx = {
 
 const heroTitleSx = {
   fontWeight: 900,
-  fontFamily: "'Montserrat Alternates', sans-serif",
+  fontFamily: "var(--font-main)",
   fontSize: { xs: 34, md: 54 },
   mb: 3,
   textTransform: 'uppercase',
@@ -336,7 +336,7 @@ const emailLinkSx = {
 const sectionTitleSx = {
   fontWeight: 800,
   color: '#0c1865',
-  fontFamily: "'Montserrat Alternates', sans-serif"
+  fontFamily: "var(--font-main)"
 };
 
 const accordionSx = {
@@ -369,7 +369,7 @@ const docLinkSx = {
 const feedTitleSx = {
   fontWeight: 900,
   color: '#0c1865',
-  fontFamily: "'Montserrat Alternates', sans-serif"
+  fontFamily: "var(--font-main)"
 };
 
 const searchSx = {

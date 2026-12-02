@@ -11,7 +11,7 @@ export default function ServiceArea({ t, areas, locale }) {
                 boxShadow: '0 20px 50px rgba(12, 24, 101, 0.2)'
             }}>
                 <Typography variant="h2" sx={{
-                    fontFamily: 'Montserrat Alternates', fontWeight: 800,
+                    fontFamily: "var(--font-main)", fontWeight: 800,
                     color: '#fff', textAlign: 'center', mb: 5, fontSize: { xs: 28, md: 40 }
                 }}>
                     {t('serviceAreaTitle')}

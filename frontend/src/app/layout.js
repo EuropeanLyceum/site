@@ -6,9 +6,10 @@ import { TranslationProvider } from "@/contexts/TranslationProvider";
 import {Box} from "@mui/material";
 
 const montserratAlternates = Montserrat_Alternates({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  subsets: ["latin", "cyrillic"],
   display: "swap",
+  variable: "--font-main",
 });
 
 export const metadata = {
@@ -32,11 +33,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="uk">
-      <body className={montserratAlternates.className}>
+      <body className={`${montserratAlternates.className} ${montserratAlternates.variable}`}>
         <TranslationProvider>
           <Box className="pageWrapper">
+            <a href="#main" className="skip-link">Перейти до змісту</a>
             <Header />
-            <Box>{children}</Box>
+            <Box component="main" id="main">{children}</Box>
             <Footer />
           </Box>
         </TranslationProvider>

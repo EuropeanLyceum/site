@@ -49,5 +49,5 @@ const teacherBoxSx = {
     borderRadius: 6, border: `1px solid ${alpha('#fff', 0.05)}`
 };
 
-const titleSx = { fontFamily: "'Montserrat Alternates', sans-serif", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
+const titleSx = { fontFamily: "var(--font-main)", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
 const paragraphSx = { fontSize: { xs: 15, md: 17 }, lineHeight: 1.7, color: alpha('#fff', 0.8), textAlign: 'justify' };

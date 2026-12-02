@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   AppBar, Toolbar, Container, Box, Typography,
   IconButton, Drawer, List, ListItem, ListItemButton,
@@ -25,6 +26,10 @@ const Header = () => {
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState({});
 
   const { t, locale, changeLanguage } = useTranslation("header");
+  const pathname = usePathname();
+  const isActive = (item) => item.href
+      ? pathname?.startsWith(item.href)
+      : item.sub?.some(s => !s.external && pathname?.startsWith(s.href));
   const theme = useTheme();
   // Перемикаємо на мобільне меню на 1150px, бо пунктів дуже багато
   const isMobile = useMediaQuery('(max-width:1150px)');
@@ -164,20 +169,30 @@ const Header = () => {
                             sx={{
                               position: 'relative',
                               py: 3,
-                              '&:hover .dropdown-box': { display: 'block', opacity: 1, transform: 'translateY(0)' }
+                              // focus-within: dropdown also opens from keyboard (Tab) and on tap
+                              '&:hover .dropdown-box, &:focus-within .dropdown-box': { display: 'block', opacity: 1, transform: 'translateY(0)' }
                             }}
                         >
                           <Typography
-                              component={item.href ? Link : 'div'}
-                              href={item.href || '#'}
+                              component={item.href ? Link : 'button'}
+                              href={item.href}
+                              type={item.href ? undefined : 'button'}
+                              aria-haspopup={item.sub ? 'true' : undefined}
+                              aria-current={item.href && isActive(item) ? 'page' : undefined}
                               sx={{
                                 color: '#fff',
+                                background: 'none',
+                                border: 0,
+                                font: 'inherit',
                                 textDecoration: 'none',
-                                fontSize: { lg: '15px', xl: '20px' },
-                                fontWeight: 500,
+                                fontSize: { lg: '15px', xl: '18px' },
+                                fontWeight: isActive(item) ? 700 : 500,
                                 cursor: 'pointer',
                                 textAlign: 'center',
                                 transition: '0.2s',
+                                pb: 0.5,
+                                borderBottom: '2px solid',
+                                borderColor: isActive(item) ? '#f97316' : 'transparent',
                                 '&:hover': { color: alpha('#fff', 0.8) }
                               }}
                           >
@@ -223,7 +238,9 @@ const Header = () => {
                                         key={sIdx}
                                         component={Link}
                                         href={subItem.href}
-                                        target={subItem.external ? "_blank" : "_self"}
+                                        target={subItem.external ? "_blank" : undefined}
+                                        rel={subItem.external ? "noopener noreferrer" : undefined}
+                                        aria-current={!subItem.external && pathname?.startsWith(subItem.href) ? 'page' : undefined}
                                         sx={{
                                           display: 'block',
                                           px: 3,
@@ -233,7 +250,8 @@ const Header = () => {
                                           fontSize: '14px',
                                           fontWeight: 500,
                                           whiteSpace: 'nowrap', // Щоб текст не переносився
-                                          '&:hover': { background: '#f8f9fa', color: '#f97316' }
+                                          '&:hover, &:focus-visible': { background: '#f8f9fa', color: '#f97316' },
+                                          '&[aria-current="page"]': { color: '#f97316', fontWeight: 700 }
                                         }}
                                     >
                                       {subItem.label}
@@ -252,6 +270,7 @@ const Header = () => {
                 {/* Перемикач мови як інтерактивна кнопка */}
                 <IconButton
                     onClick={() => changeLanguage(locale === "uk" ? "en" : "uk")}
+                    aria-label={locale === "uk" ? "Switch to English" : "Перейти на українську"}
                     sx={{
                       p: 0.5,
                       borderRadius: 2,
@@ -264,7 +283,7 @@ const Header = () => {
                   <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
                     <Image
                         src={locale === "uk" ? engIcon : ukrIcon}
-                        alt="Change Language"
+                        alt=""
                         fill
                         style={{ objectFit: 'contain', padding: '2px' }}
                     />
@@ -274,6 +293,8 @@ const Header = () => {
                 {isMobile && (
                     <IconButton
                         onClick={handleDrawerToggle}
+                        aria-label={locale === "uk" ? "Відкрити меню" : "Open menu"}
+                        aria-expanded={mobileOpen}
                         sx={{
                           color: '#fff',
                           ml: { xs: 0, sm: 1 },
@@ -298,7 +319,7 @@ const Header = () => {
             }}
         >
           <Box sx={{ p: 2, display: 'flex', justifyContent: 'flex-end' }}>
-            <IconButton onClick={handleDrawerToggle} sx={{ color: '#fff' }}>
+            <IconButton onClick={handleDrawerToggle} aria-label={locale === "uk" ? "Закрити меню" : "Close menu"} sx={{ color: '#fff' }}>
               <CloseIcon fontSize="large" />
             </IconButton>
           </Box>
@@ -329,9 +350,11 @@ const Header = () => {
                                   key={sIdx}
                                   component={Link}
                                   href={subItem.href}
-                                  target={subItem.external ? "_blank" : "_self"}
+                                  target={subItem.external ? "_blank" : undefined}
+                                  rel={subItem.external ? "noopener noreferrer" : undefined}
                                   onClick={handleDrawerToggle}
-                                  sx={{ pl: 4, py: 1 }}
+                                  selected={!subItem.external && pathname?.startsWith(subItem.href)}
+                                  sx={{ pl: 4, py: 1, '&.Mui-selected': { bgcolor: alpha('#fff', 0.15), borderLeft: '3px solid #f97316' } }}
                               >
                                 <ListItemText
                                     primary={subItem.label}

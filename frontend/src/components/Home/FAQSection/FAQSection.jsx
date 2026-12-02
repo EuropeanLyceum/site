@@ -23,7 +23,7 @@ const FAQSection = ({ options = [], title, image, imageAlt, t }) => {
                 position: 'relative'
             }}
         >
-            <Box disableGutters>
+            <Box>
                 <Grid container spacing={4} alignItems="center">
                     {/* ФОТО */}
                     <Grid item size={{ xs: 0, md: 5 }} sx={{ position: 'relative' }}>
@@ -64,7 +64,7 @@ const FAQSection = ({ options = [], title, image, imageAlt, t }) => {
                         <Typography
                             variant="h2"
                             sx={{
-                                fontFamily: 'Montserrat Alternates',
+                                fontFamily: "var(--font-main)",
                                 fontWeight: 900,
                                 color: '#0c1865',
                                 mb: 4,

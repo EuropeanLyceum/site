@@ -59,7 +59,7 @@ export default function UndefinedNewsCard({ item, locale, t, isExpanded, onReadM
                     fontWeight: 800,
                     mb: 2,
                     lineHeight: 1.2,
-                    fontFamily: "'Montserrat Alternates', sans-serif"
+                    fontFamily: "var(--font-main)"
                 }}>
                     {localized.title}
                 </Typography>

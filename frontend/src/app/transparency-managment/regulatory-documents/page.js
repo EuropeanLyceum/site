@@ -62,7 +62,7 @@ const RegDocsPage = () => {
                 display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: { xs: "150px", md: '300px' }
             }}>
                 <Typography variant="h1" sx={{
-                    fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 800,
+                    fontFamily: "var(--font-main)", fontWeight: 800,
                     fontSize: { xs: '26px', sm: '36px', md: '52px' }, color: '#182BA1', zIndex: 2, textAlign: 'center'
                 }}>
                     {t('regulatoryDocumentsTitle')}

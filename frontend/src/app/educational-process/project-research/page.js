@@ -95,7 +95,7 @@ export default function ProjectResearchPage() {
               textAlign: 'center',
               textTransform: 'uppercase',
               textShadow: '0 10px 20px rgba(0,0,0,0.2)',
-              fontFamily: "'Montserrat Alternates', sans-serif"
+              fontFamily: "var(--font-main)"
             }}>
               {displayTitle || t('pageTitle')}
             </Typography>

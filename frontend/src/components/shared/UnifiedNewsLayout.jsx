@@ -96,7 +96,7 @@ export default function UnifiedNewsLayout({
                         fontSize: { xs: 32, md: 58 },
                         color: '#182BA1',
                         fontWeight: 900,
-                        fontFamily: "'Montserrat Alternates', sans-serif",
+                        fontFamily: "var(--font-main)",
                         textTransform: 'uppercase',
                         px: 2
                     }}>

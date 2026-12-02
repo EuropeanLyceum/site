@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from "react";
-import { Box, Container, Grid, Typography, Link as MuiLink, alpha } from "@mui/material";
+import { Box, Container, Grid, Typography, Skeleton, Link as MuiLink, alpha } from "@mui/material";
 import Image from "next/image";
 import { useTranslation } from "@/contexts/TranslationProvider";
 
@@ -61,7 +61,7 @@ const Footer = () => {
 
                     {/* Соціальні мережі */}
                     <Grid item size={{ xs: 12, md: 4 }}>
-                        <Typography variant="h6" sx={{ fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 700, mb: 3, fontSize: { xs: 20, md: 22 } }}>
+                        <Typography variant="h6" sx={{ fontFamily: "var(--font-main)", fontWeight: 700, mb: 3, fontSize: { xs: 20, md: 22 } }}>
                             {t("followUs")}
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
@@ -71,6 +71,7 @@ const Footer = () => {
                                     href={social.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label={social.alt}
                                     sx={{ transition: 'transform 0.3s ease', '&:hover': { transform: 'scale(1.15)' }, display: 'flex', alignItems: 'center' }}
                                 >
                                     <Image src={social.img} alt={social.alt} width={social.width} height={40} style={{ objectFit: 'contain' }} />
@@ -81,17 +82,17 @@ const Footer = () => {
 
                     {/* Адреса */}
                     <Grid item size={{ xs: 12, sm: 6, md: 4 }}>
-                        <Typography variant="h6" sx={{ fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 700, mb: 2, fontSize: { xs: 18, md: 20 } }}>
+                        <Typography variant="h6" sx={{ fontFamily: "var(--font-main)", fontWeight: 700, mb: 2, fontSize: { xs: 18, md: 20 } }}>
                             {t("address")}
                         </Typography>
                         <Typography>
-                            {stats ? (locale === 'uk' ? stats.addressUk : (stats.addressEn || stats.addressUk)) : "..."}
+                            {stats ? (locale === 'uk' ? stats.addressUk : (stats.addressEn || stats.addressUk)) : <Skeleton sx={{ bgcolor: alpha('#fff', 0.15) }} width="70%" />}
                         </Typography>
                     </Grid>
 
                     {/* Контакти */}
                     <Grid item size={{ xs: 12, sm: 6, md: 4 }}>
-                        <Typography variant="h6" sx={{ fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 700, mb: 2, fontSize: { xs: 18, md: 20 } }}>
+                        <Typography variant="h6" sx={{ fontFamily: "var(--font-main)", fontWeight: 700, mb: 2, fontSize: { xs: 18, md: 20 } }}>
                             {t("contacts")}
                         </Typography>
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -99,13 +100,13 @@ const Footer = () => {
                                 href={`tel:${stats?.phone || "(053)6170838"}`}
                                 sx={{ color: 'white', textDecoration: 'none', fontSize: 16, '&:hover': { color: alpha('#fff', 0.7) } }}
                             >
-                                {stats?.phone}
+                                {stats?.phone || "(053) 617-08-38"}
                             </MuiLink>
                             <MuiLink
                                 href={`mailto:${stats?.email || "schoolsuncity@ukr.net"}`}
                                 sx={{ color: 'white', textDecoration: 'underline', fontSize: 16, '&:hover': { color: alpha('#fff', 0.7) } }}
                             >
-                                {stats?.email}
+                                {stats?.email || "schoolsuncity@ukr.net"}
                             </MuiLink>
                         </Box>
                     </Grid>
@@ -114,7 +115,7 @@ const Footer = () => {
 
                 <Box sx={{ mt: 8, pt: 3, borderTop: `1px solid ${alpha('#fff', 0.05)}`, textAlign: 'center' }}>
                     <Typography>
-                        © {new Date().getFullYear()} {stats ? (locale === 'uk' ? stats.name : stats.nameEn) : "..."}.
+                        © {new Date().getFullYear()} {stats ? (locale === 'uk' ? stats.name : (stats.nameEn || stats.name)) : (locale === 'uk' ? 'Академічний ліцей «Європейський» ЛМР' : 'Academic European Lyceum')}.
                     </Typography>
                 </Box>
             </Container>

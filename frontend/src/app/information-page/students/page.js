@@ -98,7 +98,7 @@ export default function StudentsPage() {
                 color: '#fff', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)'
             }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "'Montserrat Alternates', sans-serif", mb: 2, textTransform: 'uppercase' }}>
+                    <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "var(--font-main)", mb: 2, textTransform: 'uppercase' }}>
                         {l(staticData.section?.titleUk, staticData.section?.titleEn) || "STUDENTS"}
                     </Typography>
                     <Typography sx={{ maxWidth: '700px', fontSize: '1.2rem', opacity: 0.9, fontWeight: 500 }}>
@@ -126,7 +126,7 @@ export default function StudentsPage() {
 
                 {/* Пошук та заголовок */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
                         {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Information"}
                     </Typography>
                     <TextField

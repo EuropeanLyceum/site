@@ -58,7 +58,7 @@ export default function BusinessCard({ t, stats, locale }) {
                                         p: 3, borderRadius: 6, border: `1px solid ${alpha('#fff', 0.1)}`, mb: 1
                                     }}>
                                         <Box>
-                                            <Typography sx={{ color: '#fff', fontSize: { xs: 18, md: 22 }, fontWeight: 800, fontFamily: 'Montserrat Alternates' }}>
+                                            <Typography sx={{ color: '#fff', fontSize: { xs: 18, md: 22 }, fontWeight: 800, fontFamily: "var(--font-main)" }}>
                                                 {name}
                                             </Typography>
                                             <Typography sx={{ color: alpha('#fff', 0.7), mt: 1 }}>{address}</Typography>
@@ -151,7 +151,7 @@ function InfoTile({ title, value, xs, sm }) {
 
 // Стилі залишаються без змін
 const ourCardTitleSx = {
-    fontFamily: 'Montserrat Alternates',
+    fontFamily: "var(--font-main)",
     fontWeight: 900,
     fontSize: { xs: 32, md: 56 },
     color: '#182BA1',

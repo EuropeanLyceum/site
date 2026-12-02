@@ -169,7 +169,7 @@ export default function VirtualTour() {
                 <Container maxWidth="lg">
                     <Typography variant="h1" sx={{
                         fontSize: { xs: 32, md: 56 }, fontWeight: 900,
-                        fontFamily: "'Montserrat Alternates', sans-serif",
+                        fontFamily: "var(--font-main)",
                         mb: 2, textAlign: 'center'
                     }}>
                         VIRTUAL <span style={{ color: '#f97316' }}>TOUR</span>

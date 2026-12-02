@@ -121,7 +121,7 @@ export default function Antibullying() {
                 display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'
             }}>
                 <Typography variant="h1" sx={{
-                    fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 900,
+                    fontFamily: "var(--font-main)", fontWeight: 900,
                     fontSize: {xs: '32px', md: '52px'}, color: '#182BA1', zIndex: 2, mb: 2
                 }}>
                     {l(staticData.section?.titleUk, staticData.section?.titleEn) || t("antiBullying")}
@@ -180,7 +180,7 @@ export default function Antibullying() {
                                 variant="h3"
                                 sx={{
                                     fontWeight: 900,
-                                    fontFamily: 'Montserrat Alternates',
+                                    fontFamily: "var(--font-main)",
                                     textAlign: 'center',
                                     fontSize: {xs: '1.8rem', md: '2.5rem'},
                                 }}

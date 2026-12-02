@@ -131,7 +131,7 @@ export default function PsychologicalSupport() {
 
           {/* --- HERO --- */}
           <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h1" sx={{ fontSize: { xs: 34, md: 54 }, color: '#182BA1', fontWeight: 900, mb: 2, fontFamily: "'Montserrat Alternates', sans-serif" }}>
+            <Typography variant="h1" sx={{ fontSize: { xs: 34, md: 54 }, color: '#182BA1', fontWeight: 900, mb: 2, fontFamily: "var(--font-main)" }}>
               {staticData.hero ? l(staticData.hero.titleUk, staticData.hero.titleEn) : t("psychologicalSupport")}
             </Typography>
             <Box sx={{ width: 60, height: 4, bgcolor: '#f97316', mx: 'auto', mb: 3, borderRadius: 2 }} />
@@ -189,7 +189,7 @@ export default function PsychologicalSupport() {
 
           {/* --- ARTICLES SECTION (SEARCH + CARDS) --- */}
           <Box id="articles-section">
-            <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 900, mb: 4, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+            <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 900, mb: 4, color: '#0c1865', fontFamily: "var(--font-main)" }}>
               {t("usefulArticles")}
             </Typography>
 

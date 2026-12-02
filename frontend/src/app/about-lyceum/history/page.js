@@ -92,7 +92,7 @@ export default function HistoryPage() {
                         fontSize: { xs: 34, md: 64 },
                         color: '#182BA1',
                         fontWeight: 900,
-                        fontFamily: "'Montserrat Alternates', sans-serif",
+                        fontFamily: "var(--font-main)",
                         textTransform: 'uppercase',
                         letterSpacing: '-0.02em',
                     }}>

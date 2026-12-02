@@ -101,7 +101,7 @@ export default function TeachingStaffPage() {
         <Box sx={{ width: '100%', minHeight: '100vh', background: 'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)', pt: 2, pb: 8 }}>
 
             <Box sx={{ maxWidth: 1200, mx: 'auto', px: 2, textAlign: 'center', mb: 6, mt: 4 }}>
-                <Typography variant="h1" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontSize: { xs: 32, md: 48 }, fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                <Typography variant="h1" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontSize: { xs: 32, md: 48 }, fontFamily: "var(--font-main)" }}>
                     {t('pedagogicalTeam')}
                 </Typography>
 

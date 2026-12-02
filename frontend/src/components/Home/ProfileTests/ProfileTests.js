@@ -122,7 +122,7 @@ const ProfileTests = () => {
                     textAlign: 'center',
                 }}>
                     <Container>
-                        <Typography variant="h2" sx={{ fontWeight: 900, mb: 2, fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                        <Typography variant="h2" sx={{ fontWeight: 900, mb: 2, fontFamily: "var(--font-main)" }}>
                             {t("profileTestsTitle")} <span style={{ color: '#f97316' }}>TEST</span>
                         </Typography>
                         <Typography variant="h6" sx={{ opacity: 0.9, fontWeight: 400, maxWidth: 600, mx: 'auto' }}>
@@ -190,7 +190,7 @@ const ProfileTests = () => {
                             ) : (
                                 <>
                                     <Typography variant="h6" color="text.secondary" fontWeight={700}>{t("yourResult")}</Typography>
-                                    <Typography variant="h2" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                                    <Typography variant="h2" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontFamily: "var(--font-main)" }}>
                                         {getLangField(showResult, 'name')}
                                     </Typography>
 

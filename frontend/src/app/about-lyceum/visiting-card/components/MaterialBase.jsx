@@ -56,7 +56,7 @@ export default function MaterialBase({ t, stats, locale }) {
                     {/* Text Content Section */}
                     <Grid size={{ xs: 12, lg: 6 }} sx={{ p: { xs: 4, md: 8 } }}>
                         <Typography sx={{
-                            fontFamily: 'Montserrat Alternates, sans-serif',
+                            fontFamily: "var(--font-main)",
                             fontWeight: 900,
                             fontSize: { xs: 28, md: 42 },
                             mb: 2

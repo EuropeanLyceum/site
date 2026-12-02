@@ -190,7 +190,7 @@ export default function QualificationImprovementPage() {
           <Box sx={docSectionSx}>
             <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 6 }}>
               <Box sx={docHeaderIconSx}><AssignmentIcon sx={{ fontSize: 30 }} /></Box>
-              <Typography variant="h3" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+              <Typography variant="h3" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
                 {isEn ? "Documentation" : "Документація"}
               </Typography>
             </Stack>
@@ -227,7 +227,7 @@ const heroSx = {
 const heroTitleSx = {
   fontSize: { xs: 34, md: 56 },
   fontWeight: 900,
-  fontFamily: "'Montserrat Alternates', sans-serif",
+  fontFamily: "var(--font-main)",
   mb: 3,
   textTransform: 'uppercase',
   lineHeight: 1.1
@@ -236,7 +236,7 @@ const heroTitleSx = {
 const sectionTitleSx = {
   fontWeight: 900,
   color: '#fff',
-  fontFamily: "'Montserrat Alternates', sans-serif",
+  fontFamily: "var(--font-main)",
   textAlign: { xs: 'center', md: 'left' }
 };
 

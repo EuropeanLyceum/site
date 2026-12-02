@@ -50,7 +50,7 @@ export default function MainPage() {
         fetch('/admin/api/admin/externalLink?pageKey=NEWSPAPER')
             .then(res => res.json())
             .then(data => {
-                if (!data.error) setLink(data.data[0].url);
+                if (!data.error) setLink(data.data?.[0]?.url || null);
             }).catch(err => console.error("Link Error:", err));
 
     }, [locale]);

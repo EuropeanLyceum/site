@@ -7,20 +7,12 @@ import faqImg from "@/assets/photos/home/FAQ.jpg";
 import meredianImg from "@/assets/photos/home/newspaper.png";
 
 export default function UsefulFunctions({ t, linkToNewspaper }) {
-    const handleFaqClick = (e) => {
-        if (!document.getElementById("faq-section")) return;
-        e.preventDefault();
-        const el = document.getElementById("faq-section");
-        const offset = el.offsetTop - 100;
-        window.scrollTo({ top: offset, behavior: "smooth" });
-    };
-
     return (
         <Box component="section" sx={{ width: '100%', py: { xs: 6, md: 10 } }}>
             <Container maxWidth="lg">
                 <Box sx={{ textAlign: "center", mb: 6 }}>
                     <Typography sx={{
-                        fontFamily: "'Montserrat Alternates', sans-serif",
+                        fontFamily: "var(--font-main)",
                         fontSize: { xs: 28, md: 42 },
                         fontWeight: 900,
                         color: "#0c1865",
@@ -30,7 +22,7 @@ export default function UsefulFunctions({ t, linkToNewspaper }) {
                     </Typography>
 
                     <Typography sx={{
-                        fontFamily: "'Montserrat Alternates', sans-serif",
+                        fontFamily: "var(--font-main)",
                         fontSize: { xs: 16, md: 19 },
                         color: "#64748B",
                         maxWidth: 600,
@@ -62,6 +54,7 @@ export default function UsefulFunctions({ t, linkToNewspaper }) {
                     <Grid item size={{xs: 12, md: 6, lg: 4}} sx={{ pl: { xs: '0 !important', md: '0 !important' } }}>
                         <FunctionCard
                             href={linkToNewspaper}
+                            external
                             image={meredianImg}
                             title={t("newspaper")}
                         />
@@ -69,9 +62,9 @@ export default function UsefulFunctions({ t, linkToNewspaper }) {
 
                     <Grid item size={{xs: 12, md: 6, lg: 4}} sx={{ pl: { xs: '0 !important', md: '0 !important' } }}>
                         <FunctionCard
+                            href="#faq-section"
                             image={faqImg}
                             title={t("faq")}
-                            onClick={handleFaqClick}
                         />
                     </Grid>
                 </Grid>

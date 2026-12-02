@@ -21,7 +21,7 @@ const styles = {
         }
     },
     mainTitle: {
-        fontFamily: "'Montserrat Alternates', sans-serif",
+        fontFamily: "var(--font-main)",
         fontSize: { xs: 28, md: 46 },
         fontWeight: 900,
         color: '#fff',
@@ -32,7 +32,7 @@ const styles = {
     subTitle: {
         color: '#f97316',
         fontWeight: 800,
-        fontFamily: "'Montserrat Alternates', sans-serif",
+        fontFamily: "var(--font-main)",
         fontSize: { xs: 22, md: 30 },
         mb: 4,
         textAlign: { xs: 'center', md: 'left' }

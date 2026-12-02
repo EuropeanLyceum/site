@@ -131,7 +131,7 @@ const indexBadgeSx = {
 const titleSx = {
     fontWeight: 800, color: '#0c1865',
     fontSize: { xs: 24, md: 34 },
-    fontFamily: "'Montserrat Alternates', sans-serif",
+    fontFamily: "var(--font-main)",
     lineHeight: 1.2
 };
 
