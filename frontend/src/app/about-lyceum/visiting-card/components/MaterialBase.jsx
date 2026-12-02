@@ -35,7 +35,7 @@ export default function MaterialBase({ t, stats, locale }) {
     }
 
     return (
-        <Container maxWidth="xl" sx={{ mb: 10 }}>
+        <Container maxWidth="lg" sx={{ mb: 10 }}>
             <Box sx={{ background: '#0c1865', borderRadius: 8, overflow: 'hidden', color: '#fff' }}>
                 <Grid container>
                     {/* Image Section */}

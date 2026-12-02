@@ -9,6 +9,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText.tsx";
 
@@ -91,21 +92,7 @@ export default function StudentsPage() {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-            {/* HERO */}
-            <Box sx={{
-                position: 'relative', py: { xs: 10, md: 15 },
-                background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-                color: '#fff', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)'
-            }}>
-                <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "var(--font-main)", mb: 2, textTransform: 'uppercase' }}>
-                        {l(staticData.section?.titleUk, staticData.section?.titleEn) || "STUDENTS"}
-                    </Typography>
-                    <Typography sx={{ maxWidth: '700px', fontSize: '1.2rem', opacity: 0.9, fontWeight: 500 }}>
-                        {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                    </Typography>
-                </Container>
-            </Box>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
 
             <Container maxWidth="lg" sx={{ mt: -6, position: 'relative', zIndex: 10 }}>
                 {/* Зовнішні ресурси */}
@@ -127,7 +114,7 @@ export default function StudentsPage() {
                 {/* Пошук та заголовок */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
                     <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
-                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Information"}
+                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || (isEn ? "Information for students" : "Інформація для учнів")}
                     </Typography>
                     <TextField
                         size="small"

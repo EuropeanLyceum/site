@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Box, Typography, CircularProgress, IconButton, Button } from '@mui/material';
 import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider';
 
 import UniversalHistorySection from './components/UniversalHistorySection';
@@ -83,23 +84,9 @@ export default function HistoryPage() {
     }
 
     return (
-        <Box lang={locale} sx={{ minHeight: '100vh', background: 'linear-gradient(180deg, #F5F7FA 0%, #E8ECF2 100%)', pb: 10 }}>
-            <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, md: 4 }, pt: 5, position: 'relative', zIndex: 2 }}>
-
-                {/* Page Header */}
-                <Box sx={{ mb: 5, textAlign: 'center' }}>
-                    <Typography variant="h1" sx={{
-                        fontSize: { xs: 34, md: 64 },
-                        color: '#182BA1',
-                        fontWeight: 900,
-                        fontFamily: "var(--font-main)",
-                        textTransform: 'uppercase',
-                        letterSpacing: '-0.02em',
-                    }}>
-                        {t('historyTitle')}
-                    </Typography>
-                    <Box sx={{ width: 80, height: 6, bgcolor: '#f97316', mx: 'auto', mt: 2, borderRadius: 3 }} />
-                </Box>
+        <Box lang={locale} sx={{ minHeight: '100vh', pb: 10 }}>
+            <PageHeader title={t('historyTitle')} />
+            <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 4, md: 6 }, position: 'relative', zIndex: 2 }}>
 
                 {/* --- 1. Founders Section --- */}
                 {/* Variant: 'founders' (Gradient Style 1) */}

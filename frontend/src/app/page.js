@@ -4,7 +4,7 @@ import Hero from "@/components/Home/Hero/Hero";
 import UsefulFunctions from "@/components/Home/UsefulFunctions/UsefulFunctions";
 import Statistics from "@/components/Home/Statistics/Statistics";
 import FAQSection from "@/components/Home/FAQSection/FAQSection";
-import firebirdImg from "@/assets/photos/firebird/firebird.png";
+import LatestNews from "@/components/Home/LatestNews/LatestNews";
 import { useTranslation } from "@/contexts/TranslationProvider";
 
 export default function MainPage() {
@@ -58,14 +58,14 @@ export default function MainPage() {
     return (
         <>
             <Hero t={t} locale={locale} data={heroData} />
-            <UsefulFunctions t={t} linkToNewspaper={link}/>
             <Statistics t={t} stats={stats} />
+            <LatestNews t={t} locale={locale} />
+            <UsefulFunctions t={t} linkToNewspaper={link}/>
             <FAQSection
                 t={t}
                 options={faqs}
                 title={t("faqTitle")}
-                image={firebirdImg}
-                imageAlt="Жар-птиця"
+                email={stats?.email}
             />
         </>
     );

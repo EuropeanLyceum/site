@@ -1,91 +1,75 @@
 'use client';
-import { Box, Typography, Grid, Container, alpha } from "@mui/material";
-import { useEffect, useState, useRef } from "react";
+import { Box, Typography, Container, alpha } from "@mui/material";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { animateNumber } from "./useAnimatedCounters";
-import imagebg from "../../../assets/photos/geometric_ornament.svg";
+import { brand } from "@/theme";
 
 export default function Statistics({ t, stats }) {
-    const [counters, setCounters] = useState([0, 0, 0, 0]);
-    const hasAnimated = useRef(false);
+    const ref = useRef(null);
+    const started = useRef(false);
 
-    // Мапінг даних з БД до плиток
-    // 1. Учні, 2. Вчителі, 3. FLEX, 4. 200-бальники
-    const finalValues = stats ? [
-        stats.studentsCountReal || 0,
-        stats.teachersCount || 0,
-        stats.flexParticipantsCount || 0,
-        stats.topScorersCount || 0
-    ] : [0, 0, 0, 0];
+    // Hide zero metrics: "0+ winners" reads as a negative, not a fact worth showing
+    const items = useMemo(() => (stats ? [
+        { value: stats.studentsCountReal, label: t("studentsCount") },
+        { value: stats.teachersCount, label: t("teachersCount") },
+        { value: stats.flexParticipantsCount, label: t("flexWinners") },
+        { value: stats.topScorersCount, label: t("examResults") },
+    ] : []).filter((i) => Number(i.value) > 0), [stats, t]);
+
+    const [shown, setShown] = useState([]);
 
     useEffect(() => {
-        if (!stats || hasAnimated.current) return;
+        if (!items.length || started.current || !ref.current) return;
+        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        const run = () => {
+            started.current = true;
+            if (reduce) { setShown(items.map((i) => i.value)); return; }
+            items.forEach((it, idx) => animateNumber(0, it.value, 1400, (v) =>
+                setShown((prev) => { const n = [...prev]; n[idx] = v; return n; })));
+        };
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.3 });
+        io.observe(ref.current);
+        return () => io.disconnect();
+    }, [items]);
 
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                finalValues.forEach((value, i) => {
-                    animateNumber(0, value, 2000, (curr) => {
-                        setCounters(prev => {
-                            const n = [...prev];
-                            n[i] = curr;
-                            return n;
-                        });
-                    });
-                });
-                hasAnimated.current = true;
-                observer.disconnect();
-            }
-        }, { threshold: 0.3 });
-
-        const el = document.getElementById("stats");
-        if (el) observer.observe(el);
-
-        return () => observer.disconnect();
-    }, [stats, finalValues]);
-
-    const labels = [
-        t("studentsCount"),
-        t("teachersCount"),
-        t("flexWinners"),
-        t("examResults")
-    ];
+    if (stats && !items.length) return null;
 
     return (
-        <Box id="stats" sx={{
-            position: "relative", py: 12,
-            backgroundImage: `url(${imagebg.src})`,
-            backgroundSize: "cover", backgroundAttachment: "fixed",
-            minHeight: "400px" // Щоб не "стрибало" під час завантаження
-        }}>
-            <Box sx={{ position: "absolute", inset: 0, bgcolor: alpha("#0c1865", 0.9) }} />
-
-            <Container maxWidth="lg" sx={{ position: "relative" }}>
-                <Grid container spacing={3}>
-                    {labels.map((label, i) => (
-                        <Grid item size={{xs: 12, sm: 6, md: 3}} key={i}>
-                            <Box sx={{
-                                textAlign: "center", p: 4,
-                                background: alpha("#fff", 0.05),
-                                borderRadius: 6, border: `1px solid ${alpha("#fff", 0.1)}`,
-                                backdropFilter: "blur(10px)",
-                                transition: "0.3s",
-                                '&:hover': { background: alpha("#fff", 0.1) }
-                            }}>
-                                <Typography sx={{
-                                    fontSize: { xs: 40, md: 54 },
-                                    fontWeight: 900,
-                                    color: "#f97316",
-                                    mb: 1
-                                }}>
-                                    {counters[i]}+
-                                </Typography>
-                                <Typography sx={{ color: "#fff", fontWeight: 500, opacity: 0.8, textTransform: 'uppercase', fontSize: 14, letterSpacing: 1 }}>
-                                    {label}
-                                </Typography>
-                            </Box>
-                        </Grid>
-                    ))}
-                </Grid>
-            </Container>
-        </Box>
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2, mt: { xs: -6, md: -9 } }}>
+            <Box
+                ref={ref}
+                component="section"
+                aria-label={t("statsTitle")}
+                sx={{
+                    bgcolor: "#fff",
+                    borderRadius: "24px",
+                    border: `1px solid ${brand.line}`,
+                    boxShadow: `0 30px 60px ${alpha(brand.ink, 0.12)}`,
+                    display: "grid",
+                    gridTemplateColumns: { xs: "1fr 1fr", md: `repeat(${Math.max(items.length, 1)}, 1fr)` },
+                    minHeight: { xs: 160, md: 150 },
+                }}
+            >
+                {(items.length ? items : [0, 1, 2, 3]).map((it, i) => (
+                    <Box key={i} sx={{
+                        p: { xs: 2.5, md: 4 },
+                        borderLeft: { md: i ? `1px solid ${brand.line}` : 0 },
+                        borderTop: { xs: i > 1 ? `1px solid ${brand.line}` : 0, md: 0 },
+                        borderRight: { xs: i % 2 === 0 ? `1px solid ${brand.line}` : 0, md: 0 },
+                    }}>
+                        <Typography component="p" sx={{
+                            fontFamily: "var(--font-display)", fontWeight: 800, color: brand.ink,
+                            fontSize: { xs: 34, md: 46 }, lineHeight: 1, mb: 1, fontVariantNumeric: "tabular-nums",
+                        }}>
+                            {it.label ? (shown[i] ?? 0) : "–"}
+                            {it.label && <Box component="span" sx={{ color: brand.sun }}>+</Box>}
+                        </Typography>
+                        <Typography sx={{ color: "text.secondary", fontSize: { xs: 14, md: 15 }, lineHeight: 1.45, maxWidth: 220 }}>
+                            {it.label || " "}
+                        </Typography>
+                    </Box>
+                ))}
+            </Box>
+        </Container>
     );
 }

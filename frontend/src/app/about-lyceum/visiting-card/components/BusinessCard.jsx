@@ -18,12 +18,8 @@ export default function BusinessCard({ t, stats, locale }) {
     const currentLanguage = locale === 'en' ? stats.teachingLanguageEn : stats.teachingLanguage;
 
     return (
-        <Box sx={{ pt: { xs: 4 }, pb: 8 }}>
-            <Container maxWidth="xl">
-                <Typography variant="h1" sx={ourCardTitleSx}>
-                    {t('ourCardTitle')}
-                </Typography>
-
+        <Box sx={{ pt: { xs: 4, md: 6 }, pb: 8 }}>
+            <Container maxWidth="lg">
                 <Grid container spacing={4}>
                     {/* Ліва частина: Фото */}
                     <Grid item size={{xs: 12, lg: 6}}>
@@ -150,14 +146,6 @@ function InfoTile({ title, value, xs, sm }) {
 }
 
 // Стилі залишаються без змін
-const ourCardTitleSx = {
-    fontFamily: "var(--font-main)",
-    fontWeight: 900,
-    fontSize: { xs: 32, md: 56 },
-    color: '#182BA1',
-    mb: 4,
-    textAlign: 'center'
-};
 
 const tileStyle = {
     background: alpha('#fff', 0.05),

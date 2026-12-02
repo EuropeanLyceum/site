@@ -9,6 +9,7 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 
 export default function EvaluationCriteria() {
@@ -64,22 +65,8 @@ export default function EvaluationCriteria() {
         pb: 10,
         background: 'linear-gradient(180deg, #F5F7FA 0%, #E8ECF2 100%)'
       }}>
-        {/* Header */}
-        <Box sx={{ mb: { xs: 4, md: 6 }, pt: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          <Typography variant="h1" sx={{
-            fontSize: { xs: 32, md: 58 },
-            color: '#182BA1',
-            fontWeight: 900,
-            fontFamily: "var(--font-main)",
-            textTransform: 'uppercase',
-            px: 2
-          }}>
-            {t("evaluationCriteria")}
-          </Typography>
-          <Box sx={{ width: 80, height: 5, bgcolor: '#f97316', mx: 'auto', mt: 2, borderRadius: 2 }} />
-        </Box>
-
-        <Container maxWidth="lg">
+        <PageHeader title={t("evaluationCriteria")} />
+        <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 } }}>
           {/* ПОЛЕ ПОШУКУ */}
           <Box sx={{ mb: 6, display: 'flex', justifyContent: 'center' }}>
             <TextField

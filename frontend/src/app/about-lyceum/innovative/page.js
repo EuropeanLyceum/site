@@ -4,6 +4,7 @@ import { Box, Typography, Container, CircularProgress, IconButton, Button, alpha
 import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import InnovativePost from './components/InnovativePost';
 
@@ -103,6 +104,7 @@ export default function InnovativePage() {
     return (
         <Box component="main" sx={{ background: '#F8FAFC', minHeight: '100vh', pb: 10 }}>
 
+            <PageHeader title={displayTitle} />
             {/* HERO SECTION */}
             <Box sx={{
                 background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
@@ -114,11 +116,6 @@ export default function InnovativePage() {
                 zIndex: 1
             }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{
-                        fontSize: { xs: 32, md: 56 }, fontWeight: 900, mb: 8, textAlign: 'center'
-                    }}>
-                        {displayTitle}
-                    </Typography>
 
                     <Box sx={{ maxWidth: 1000, mx: 'auto' }}>
                         {heroParagraphs.map((paragraph, idx) => {

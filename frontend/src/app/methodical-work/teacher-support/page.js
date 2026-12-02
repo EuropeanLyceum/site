@@ -10,6 +10,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import LaunchIcon from '@mui/icons-material/Launch';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
 
+import PageHeader from '@/components/shared/PageHeader';
 import firebird from '@/assets/photos/firebird/firebird2.png';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText";
@@ -92,28 +93,9 @@ export default function TeacherHelpPage() {
   return (
       <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
 
-        {/* 1. HERO SECTION */}
-        <Box sx={heroSx}>
-          <Container maxWidth="lg">
-            <Typography variant="h1" sx={heroTitleSx}>
-              TEACHER <span style={{ color: '#f97316' }}>SUPPORT</span>
-            </Typography>
-            <RichText
-                html={l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                sx={{
-                  maxWidth: '750px',
-                  color: alpha('#fff', 0.9),
-                  '& p': { fontSize: '1.25rem', lineHeight: 1.6, fontWeight: 500 }
-                }}
-            />
-          </Container>
+        <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={<RichText html={l(staticData.section?.contentUk, staticData.section?.contentEn)} sx={{ color: 'rgba(255,255,255,0.85)', '& p': { fontSize: { xs: 16, md: 18 }, lineHeight: 1.65, color: 'inherit' } }} />} />
 
-          <Box sx={heroDecorationSx}>
-            <Image src={firebird} alt="" priority style={{ width: '100%', height: 'auto' }} />
-          </Box>
-        </Box>
-
-        <Container maxWidth="lg" sx={{ mt: { xs: -4, md: -8 }, position: 'relative', zIndex: 10 }}>
+        <Container maxWidth="lg" sx={{ mt: { xs: -3, md: -5 }, position: 'relative', zIndex: 10 }}>
 
           {/* 2. EXTERNAL LINKS */}
           <Box sx={{ mb: 10 }}>
@@ -233,35 +215,6 @@ export default function TeacherHelpPage() {
 }
 
 // --- Styles ---
-
-const heroSx = {
-  position: 'relative',
-  pt: { xs: 10, md: 15 },
-  pb: { xs: 15, md: 22 },
-  background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-  color: '#fff',
-  overflow: 'hidden',
-  clipPath: 'polygon(0 0, 100% 0, 100% 92%, 0% 100%)'
-};
-
-const heroTitleSx = {
-  fontSize: { xs: 40, md: 64 },
-  fontWeight: 900,
-  fontFamily: "var(--font-main)",
-  mb: 3,
-  textTransform: 'uppercase',
-  lineHeight: 1
-};
-
-const heroDecorationSx = {
-  position: 'absolute',
-  right: { xs: '-10%', md: '-5%' },
-  bottom: '5%',
-  width: { xs: '300px', md: '450px' },
-  opacity: 0.15,
-  pointerEvents: 'none',
-  filter: 'grayscale(1) brightness(2)'
-};
 
 const resourcesTitleSx = {
   fontWeight: 800,

@@ -1,7 +1,6 @@
 'use client';
 
 import {useState, useEffect} from 'react';
-import Image from 'next/image';
 import {
     Box, Typography, Link, Container, Stack,
     Accordion, AccordionSummary, AccordionDetails,
@@ -11,7 +10,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import SearchIcon from '@mui/icons-material/Search';
 
-import firebird3 from '@/assets/photos/firebird/firebird3.png';
+import PageHeader from '@/components/shared/PageHeader';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 
 const FinancialReportsPage = () => {
@@ -59,35 +58,10 @@ const FinancialReportsPage = () => {
     }, [page, searchQuery]);
 
     return (
-        <Container maxWidth="lg" sx={{py: 2, mb: 1, minHeight: "450px"}}>
-            {/* Header із зображенням */}
-            <Box sx={{
-                position: 'relative', mb: 6, p: {xs: 2, md: 6}, borderRadius: 4, overflow: 'hidden',
-                background: 'linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: {xs: "150px", md: '300px'}
-            }}>
-                <Typography variant="h1" sx={{
-                    fontFamily: "var(--font-main)", fontWeight: 800,
-                    fontSize: {xs: '26px', sm: '36px', md: '52px'}, color: '#182BA1', zIndex: 2, textAlign: 'center'
-                }}>
-                    {t('financialReportsTitle')}
-                </Typography>
-
-                <Box sx={{
-                    position: 'absolute',
-                    right: '-5%',
-                    width: {xs: '180px', md: '300px'},
-                    opacity: 0.2,
-                    zIndex: 1
-                }}>
-                    <Image src={firebird3} alt="" priority style={{width: '100%', height: 'auto'}}/>
-                </Box>
-            </Box>
-
-            {/* Пошук */}
-            <Box sx={{mb: 4, display: 'flex', justifyContent: 'center'}}>
+        <>
+            <PageHeader title={t('financialReportsTitle')}>
                     <TextField
-                        sx={{maxWidth: 600}}
+                        sx={{maxWidth: 640}}
                         fullWidth
                         placeholder={t('searchPlaceholder') || "Пошук документів..."}
                         value={searchQuery}
@@ -101,8 +75,8 @@ const FinancialReportsPage = () => {
                             sx: {borderRadius: 3, bgcolor: '#fff'}
                         }}
                     />
-            </Box>
-
+            </PageHeader>
+        <Container maxWidth="lg" sx={{py: {xs: 4, md: 6}, minHeight: "450px"}}>
             {isLoading ? (
                 <Box sx={{display: 'flex', justifyContent: 'center', py: 10}}><CircularProgress
                     sx={{color: '#182BA1'}}/></Box>
@@ -130,6 +104,7 @@ const FinancialReportsPage = () => {
                 </Stack>
             )}
         </Container>
+        </>
     );
 };
 

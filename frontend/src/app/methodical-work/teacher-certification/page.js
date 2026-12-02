@@ -12,6 +12,7 @@ import EmailIcon from '@mui/icons-material/Email';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import GroupsIcon from '@mui/icons-material/Groups';
 import SearchIcon from '@mui/icons-material/Search';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard";
 import RichText from "@/components/shared/RichText";
@@ -111,20 +112,7 @@ export default function TeacherCertificationPage() {
 
   return (
       <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-        {/* HERO SECTION */}
-        <Box sx={heroSx}>
-          <Container maxWidth="md">
-            <Typography variant="h1" sx={heroTitleSx}>
-              {l(staticData.section?.titleUk, staticData.section?.titleEn) || "Attestation"}
-            </Typography>
-            <RichText
-                html={l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                sx={{
-                  '& p': { fontSize: '1.2rem', opacity: 0.9, color: '#fff', textAlign: 'center' }
-                }}
-            />
-          </Container>
-        </Box>
+        <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={<RichText html={l(staticData.section?.contentUk, staticData.section?.contentEn)} sx={{ color: 'rgba(255,255,255,0.85)', '& p': { fontSize: { xs: 16, md: 18 }, lineHeight: 1.65, color: 'inherit' } }} />} />
 
         <Container maxWidth="lg" sx={{ mt: -4, position: 'relative', zIndex: 2 }}>
           {/* ІНФОРМАЦІЙНИЙ БЛОК */}
@@ -279,24 +267,6 @@ export default function TeacherCertificationPage() {
 
 // --- Styles ---
 
-const heroSx = {
-  py: { xs: 10, md: 15 },
-  background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-  color: '#fff',
-  textAlign: 'center',
-  clipPath: 'polygon(0 0, 100% 0, 100% 92%, 0% 100%)',
-  mb: 2
-};
-
-const heroTitleSx = {
-  fontWeight: 900,
-  fontFamily: "var(--font-main)",
-  fontSize: { xs: 34, md: 54 },
-  mb: 3,
-  textTransform: 'uppercase',
-  lineHeight: 1.1
-};
-
 const emailCardSx = {
   p: { xs: 3, md: 5 },
   bgcolor: '#fff',
@@ -344,12 +314,6 @@ const accordionSx = {
   border: '1px solid #e2e8f0',
   boxShadow: 'none',
   '&:before': { display: 'none' }
-};
-
-const personRowSx = {
-  px: 3, py: 2,
-  borderBottom: '1px solid #f1f5f9',
-  '&:last-child': { borderBottom: 'none' }
 };
 
 const docLinkSx = {

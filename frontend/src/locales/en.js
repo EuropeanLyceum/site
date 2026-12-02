@@ -1,5 +1,20 @@
 const en = {
     home: {
+        heroTour: "Virtual tour",
+        heroNews: "Lyceum news",
+        readFull: "Read more",
+        collapse: "Show less",
+        latestNews: "Latest news",
+        allNews: "All news",
+        statsTitle: "The lyceum in numbers",
+        faqLead: "Answers to what parents and students ask most often.",
+        faqMissing: "Didn't find an answer?",
+        faqWrite: "Write to us",
+        tourDesc: "Walk through the lyceum's halls and classrooms from home.",
+        testsDesc: "Find out which study profile suits you best.",
+        paperDesc: "The school newspaper: events, stories and student work.",
+        faqDesc: "Shifts, uniform, languages and admission in brief.",
+        welcome: "Welcome!",
         usefulFunctions: "Useful website features",
         recommendTry: "We recommend trying them!",
         virtualTour: "Virtual Tour",
@@ -10,7 +25,7 @@ const en = {
         teachersCount: "teachers currently work at the lyceum",
         flexWinners: "winners of the FLEX national exchange program",
         examResults: "students scored 200 points on NMT/ZNO",
-        faqTitle: "FAQ (Frequently Asked Questions)",
+        faqTitle: "Frequently asked questions",
     },
 
     virtual: {

@@ -9,7 +9,6 @@ const TranslationContext = createContext(null);
 
 export const TranslationProvider = ({ children }) => {
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
-  const [isInitialized, setIsInitialized] = useState(false);
   const [hasSeenTooltip, setHasSeenTooltip] = useState(false);
 
   useEffect(() => {
@@ -23,7 +22,6 @@ export const TranslationProvider = ({ children }) => {
       localStorage.setItem("locale", DEFAULT_LOCALE);
     }
 
-    setIsInitialized(true);
   }, []);
 
   const changeLanguage = (newLocale) => {
@@ -41,7 +39,8 @@ export const TranslationProvider = ({ children }) => {
     );
   };
 
-  if (!isInitialized) return null;
+  // Render right away in the default locale (server HTML must not be empty: SEO + first paint);
+  // a saved non-default locale switches in after mount.
 
   return (
       <TranslationContext.Provider

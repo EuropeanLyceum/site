@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Box, Typography, Container, CircularProgress, IconButton, Divider } from '@mui/material';
 import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import UnifiedNewsLayout from "@/components/shared/UnifiedNewsLayout";
 import RichText from "@/components/shared/RichText.tsx";
@@ -77,30 +78,9 @@ export default function ProjectResearchPage() {
   const heroPhoto = pageData?.imagePhoto;
 
   return (
-      <Box component="main" sx={{ background: '#F8FAFC', minHeight: '100vh', pb: 10 }}>
+      <Box sx={{ background: '#F8FAFC', minHeight: '100vh', pb: 10 }}>
 
-        {/* HERO БЛОК */}
-        <Box sx={{
-          background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
-          pt: { xs: 8, md: 12 },
-          pb: { xs: 12, md: 16 },
-          color: '#fff',
-          position: 'relative',
-          zIndex: 1
-        }}>
-          <Container maxWidth="lg">
-            <Typography variant="h1" sx={{
-              fontSize: { xs: 32, md: 52 },
-              fontWeight: 900,
-              textAlign: 'center',
-              textTransform: 'uppercase',
-              textShadow: '0 10px 20px rgba(0,0,0,0.2)',
-              fontFamily: "var(--font-main)"
-            }}>
-              {displayTitle || t('pageTitle')}
-            </Typography>
-          </Container>
-        </Box>
+        <PageHeader title={displayTitle || t('pageTitle')} />
 
         {/* СТАТИЧНИЙ КОНТЕНТ */}
         <Container maxWidth="lg" sx={{ mt: { xs: -8, md: -12 }, position: 'relative', zIndex: 2 }}>

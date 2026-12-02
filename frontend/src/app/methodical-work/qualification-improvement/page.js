@@ -9,6 +9,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText";
 
@@ -87,24 +88,8 @@ export default function QualificationImprovementPage() {
 
   return (
       <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-        {/* HERO SECTION */}
-        <Box sx={heroSx}>
-          <Container maxWidth="lg">
-            <Typography variant="h1" sx={heroTitleSx}>
-              {l(staticData.section?.titleUk, staticData.section?.titleEn) || "Qualification Improvement"}
-            </Typography>
-            <RichText
-                html={l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                sx={{
-                  maxWidth: '850px',
-                  color: alpha('#fff', 0.9),
-                  '& p': { fontSize: '1.2rem', lineHeight: 1.7 }
-                }}
-            />
-          </Container>
-        </Box>
-
-        <Container maxWidth="lg" sx={{ mt: -10, position: 'relative', zIndex: 2 }}>
+        <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={<RichText html={l(staticData.section?.contentUk, staticData.section?.contentEn)} sx={{ color: 'rgba(255,255,255,0.85)', '& p': { fontSize: { xs: 16, md: 18 }, lineHeight: 1.65, color: 'inherit' } }} />} />
+        <Container maxWidth="lg" sx={{ mt: { xs: -3, md: -5 }, position: 'relative', zIndex: 2 }}>
           {/* SEARCH & TITLE */}
           <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={3} sx={{ mb: 6 }}>
             <Typography variant="h4" sx={sectionTitleSx}>
@@ -214,24 +199,6 @@ export default function QualificationImprovementPage() {
 }
 
 // --- Styles ---
-
-const heroSx = {
-  position: 'relative',
-  pt: { xs: 10, md: 15 },
-  pb: { xs: 15, md: 22 },
-  background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-  color: '#fff',
-  clipPath: 'polygon(0 0, 100% 0, 100% 92%, 0% 100%)'
-};
-
-const heroTitleSx = {
-  fontSize: { xs: 34, md: 56 },
-  fontWeight: 900,
-  fontFamily: "var(--font-main)",
-  mb: 3,
-  textTransform: 'uppercase',
-  lineHeight: 1.1
-};
 
 const sectionTitleSx = {
   fontWeight: 900,

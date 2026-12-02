@@ -12,6 +12,7 @@ import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 
+import PageHeader from '@/components/shared/PageHeader';
 import firebird3 from '@/assets/photos/firebird/firebird3.png';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
@@ -114,35 +115,8 @@ export default function Antibullying() {
     return (
         <Box sx={{minHeight: '100vh', bgcolor: '#F5F7FA', pb: 10}}>
 
-            {/* 1. HERO SECTION */}
-            <Box sx={{
-                position: 'relative', mb: 6, p: {xs: 4, md: 10}, overflow: 'hidden',
-                background: 'linear-gradient(180deg, rgba(24, 43, 161, 0.08) 0%, rgba(245,247,250,0) 100%)',
-                display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'
-            }}>
-                <Typography variant="h1" sx={{
-                    fontFamily: "var(--font-main)", fontWeight: 900,
-                    fontSize: {xs: '32px', md: '52px'}, color: '#182BA1', zIndex: 2, mb: 2
-                }}>
-                    {l(staticData.section?.titleUk, staticData.section?.titleEn) || t("antiBullying")}
-                </Typography>
-                <Box sx={{width: 80, height: 4, bgcolor: '#f97316', mb: 3, borderRadius: 2, zIndex: 2}}/>
-                <Typography sx={{maxWidth: '800px', color: '#475569', zIndex: 2, fontSize: '1.1rem', lineHeight: 1.8}}>
-                    {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                </Typography>
-                <Box sx={{
-                    position: 'absolute',
-                    top: '10%',
-                    right: '-5%',
-                    width: {xs: '200px', md: '350px'},
-                    opacity: 0.1,
-                    zIndex: 1
-                }}>
-                    <Image src={firebird3} alt="" priority style={{width: '100%', height: 'auto'}}/>
-                </Box>
-            </Box>
-
-            <Container maxWidth="lg" sx={{position: 'relative', zIndex: 2}}>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn) || t("antiBullying")} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
+            <Container maxWidth="lg" sx={{position: 'relative', zIndex: 2, pt: {xs: 4, md: 6}}}>
 
                 {/* 2. CHATBOT CARD */}
                 <Paper

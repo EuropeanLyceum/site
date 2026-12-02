@@ -8,6 +8,7 @@ import {
 import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
+import PageHeader from '@/components/shared/PageHeader';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard";
 import RichText from "@/components/shared/RichText";
@@ -143,7 +144,6 @@ export default function MethodicalEventsPage() {
         };
     }, [searchQuery, currentPage, locale, isEn]);
 
-
     const handleImageClick = (images, index) => {
         if (!images || images.length === 0) return;
         setGallery({open: true, images, index: index >= images.length ? 0 : index});
@@ -176,12 +176,10 @@ export default function MethodicalEventsPage() {
     return (
         <Box component="main" sx={{background: '#F8FAFC', minHeight: '100vh', pb: 10}}>
 
+            <PageHeader title={displayTitle || (isEn ? "Methodical Events" : "Методичні заходи")} />
             {/* HERO SECTION */}
             <Box sx={heroContainerSx}>
                 <Container maxWidth="lg">
-                    <Typography variant="h1" sx={heroTitleSx}>
-                        {displayTitle || (isEn ? "Methodical Events" : "Методичні заходи")}
-                    </Typography>
 
                     <Grid container spacing={{xs: 4, md: 8}} alignItems="center">
                         {heroPhoto && (
@@ -316,15 +314,6 @@ const heroContainerSx = {
     zIndex: 1
 };
 
-const heroTitleSx = {
-    fontSize: {xs: 32, md: 54},
-    fontWeight: 900,
-    textAlign: 'center',
-    fontFamily: "var(--font-main)",
-    textTransform: 'uppercase',
-    mb: 8,
-    lineHeight: 1.1
-};
 
 const heroImageWrapperSx = {
     position: 'relative',

@@ -7,8 +7,8 @@ import {
     TextField, InputAdornment, Pagination
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
-import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "../../../components/shared/RichText.tsx";
 
@@ -91,24 +91,7 @@ export default function ParentsPage() {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-            {/* HERO */}
-            <Box sx={{
-                position: 'relative', py: { xs: 10, md: 15 },
-                background: 'linear-gradient(135deg, #182BA1 0%, #0c1865 100%)',
-                color: '#fff', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)'
-            }}>
-                <Container maxWidth="lg">
-                    <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
-                        <FamilyRestroomIcon sx={{ fontSize: { xs: 40, md: 60 }, opacity: 0.8 }} />
-                        <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "var(--font-main)", textTransform: 'uppercase' }}>
-                            {l(staticData.section?.titleUk, staticData.section?.titleEn) || "PARENTS"}
-                        </Typography>
-                    </Stack>
-                    <Typography sx={{ maxWidth: '700px', fontSize: '1.2rem', opacity: 0.9, fontWeight: 500 }}>
-                        {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                    </Typography>
-                </Container>
-            </Box>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
 
             <Container maxWidth="lg" sx={{ mt: -6, position: 'relative', zIndex: 10 }}>
                 {/* Корисні ресурси (External Links) */}
@@ -130,7 +113,7 @@ export default function ParentsPage() {
                 {/* Блок статей та Пошук */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
                     <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
-                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Parents Info"}
+                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || (isEn ? "Information for parents" : "Інформація для батьків")}
                     </Typography>
                     <TextField
                         size="small"

@@ -1,24 +1,47 @@
+:root {
+  /* --font-main kept for inline sx headings across pages = display face */
+  --font-main: var(--font-display);
+  --ink: #0B1A5C;
+  --royal: #1E33B5;
+  --sun: #F36F21;
+  --gold: #FFB547;
+  --paper: #F5F7FC;
+  --line: #E3E8F4;
+  color-scheme: light;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: var(--font-main), sans-serif;
-}
-
-.MuiTypography-root {
-  font-family: var(--font-main), sans-serif !important;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-main), sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--paper);
+  color: #1A2247;
   overflow-x: hidden;
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(243, 111, 33, 0.25);
 }
 
 .pageWrapper {
@@ -29,7 +52,7 @@ body {
 
 /* Keyboard users see where they are; mouse clicks stay clean */
 :focus-visible {
-  outline: 3px solid #f97316;
+  outline: 3px solid var(--sun);
   outline-offset: 2px;
 }
 
@@ -45,7 +68,7 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   background: #fff;
-  color: #182ba1;
+  color: var(--royal);
   font-weight: 700;
   border-radius: 8px;
 }

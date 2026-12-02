@@ -9,6 +9,8 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import Image from 'next/image'; 
 import { useTranslation } from '@/contexts/TranslationProvider';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
+import PageHeader from "@/components/shared/PageHeader";
+import EmptyState from "@/components/shared/EmptyState";
 
 export default function UnifiedNewsLayout({
                                               translationKey,
@@ -88,43 +90,26 @@ export default function UnifiedNewsLayout({
     }, [galleryState.isOpen, galleryState.photos]);
 
 
-    return (
-        <Box sx={{ minHeight: '100vh', pb: 10, bgcolor: '#F8FAFC' }}>
-            {!heroOff && (
-                <Box sx={{ mb: { xs: 4, md: 6 }, pt: { xs: 6, md: 8 }, textAlign: 'center' }}>
-                    <Typography variant="h1" sx={{
-                        fontSize: { xs: 32, md: 58 },
-                        color: '#182BA1',
-                        fontWeight: 900,
-                        fontFamily: "var(--font-main)",
-                        textTransform: 'uppercase',
-                        px: 2
-                    }}>
-                        {t('pageTitle')}
-                    </Typography>
-                    <Box sx={{ width: 80, height: 5, bgcolor: '#f97316', mx: 'auto', mt: 2, borderRadius: 2 }} />
-                </Box>
-            )}
+    const search = (
+        <TextField
+            fullWidth
+            placeholder={t('searchPlaceholder') || "Пошук..."}
+            value={searchQuery}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
+            slotProps={{
+                input: { startAdornment: <InputAdornment position="start"><SearchIcon color="primary" /></InputAdornment> },
+                htmlInput: { 'aria-label': t('searchPlaceholder') || "Пошук" }
+            }}
+            sx={{ maxWidth: 640 }}
+        />
+    );
 
-            <Container maxWidth="lg">
-                <Box sx={{ mb: 6, display: 'flex', justifyContent: 'center' }}>
-                    <TextField
-                        fullWidth
-                        placeholder={t('searchPlaceholder') || "Пошук..."}
-                        value={searchQuery}
-                        onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-                        InputProps={{
-                            startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: '#182BA1' }} /></InputAdornment>,
-                        }}
-                        sx={{
-                            maxWidth: 600,
-                            bgcolor: '#fff',
-                            borderRadius: 3,
-                            boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
-                            '& .MuiOutlinedInput-root': { borderRadius: 3 }
-                        }}
-                    />
-                </Box>
+    return (
+        <Box sx={{ minHeight: '100vh', pb: 10 }}>
+            {!heroOff && <PageHeader title={t('pageTitle')}>{search}</PageHeader>}
+
+            <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 } }}>
+                {heroOff && <Box sx={{ mb: 5 }}>{search}</Box>}
 
                 {isLoading ? (
                     <Box sx={{ minHeight: 400, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
@@ -132,7 +117,7 @@ export default function UnifiedNewsLayout({
                     </Box>
                 ) : (
                     <>
-                        <Stack spacing={4}>
+                        <Stack spacing={3}>
                             {data.map(item => (
                                 <UndefinedNewsCard
                                     key={item.id}
@@ -147,9 +132,14 @@ export default function UnifiedNewsLayout({
                         </Stack>
 
                         {data.length === 0 && !isLoading && (
-                            <Typography sx={{ textAlign: 'center', py: 10, color: 'text.secondary', fontStyle: 'italic' }}>
-                                {locale === 'en' ? "No news found" : "Новин не знайдено"}
-                            </Typography>
+                            <EmptyState
+                                title={searchQuery
+                                    ? (locale === 'en' ? `Nothing found for “${searchQuery}”` : `За запитом «${searchQuery}» нічого не знайдено`)
+                                    : (locale === 'en' ? "No posts yet" : "Тут поки немає публікацій")}
+                                hint={searchQuery
+                                    ? (locale === 'en' ? "Try a shorter or different word." : "Спробуйте коротше або інше слово.")
+                                    : (locale === 'en' ? "New posts will appear here as soon as they are published." : "Нові матеріали з'являться тут одразу після публікації.")}
+                            />
                         )}
 
                         {count > 1 && (

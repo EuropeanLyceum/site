@@ -5,7 +5,7 @@ export default function ServiceArea({ t, areas, locale }) {
     if (!areas || areas.length === 0) return null;
 
     return (
-        <Container maxWidth="xl" sx={{ mb: 10 }}>
+        <Container maxWidth="lg" sx={{ mb: 10 }}>
             <Box sx={{
                 background: '#0c1865', borderRadius: 8, p: { xs: 4, md: 6 },
                 boxShadow: '0 20px 50px rgba(12, 24, 101, 0.2)'
