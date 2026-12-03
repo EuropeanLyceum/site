@@ -27,6 +27,8 @@ export default function Hero({ t, locale, data }) {
                 display: { xs: "none", md: "block" },
                 position: "absolute", right: { md: "4%", lg: "9%" }, bottom: { md: 40, lg: 56 },
                 width: { md: 300, lg: 360 }, pointerEvents: "none",
+                // short laptop screens (e.g. 1280x720): smaller bird so the stats card stays in view
+                ['@media (min-width:900px) and (max-height:820px)']: { width: 260, bottom: 32 },
                 "&::before": {
                     content: '""', position: "absolute", inset: "-25%", zIndex: -1,
                     background: "radial-gradient(closest-side, rgba(243,111,33,0.35), rgba(243,111,33,0))",
@@ -35,9 +37,9 @@ export default function Hero({ t, locale, data }) {
                 <Image src={firebird} alt="" sizes="360px" style={{ width: "100%", height: "auto" }} />
             </Box>
 
-            <Container maxWidth="lg" sx={{ position: "relative", pt: { xs: 7, md: 12 }, pb: { xs: 10, md: 16 } }}>
+            <Container maxWidth="lg" sx={{ position: "relative", pt: { xs: 7, md: 12 }, pb: { xs: 10, md: 16 }, ['@media (min-width:900px) and (max-height:820px)']: { pt: 6, pb: 11 } }}>
                 <Box sx={{ maxWidth: { md: 600, lg: 640 } }}>
-                    <Typography id="hero-title" variant="h1" sx={{ color: "#fff", fontSize: "clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem)", mb: 3 }}>
+                    <Typography id="hero-title" variant="h1" sx={{ color: "#fff", fontSize: "clamp(2.4rem, min(1.6rem + 3.4vw, 8vh), 4.4rem)", mb: 3 }}>
                         {data ? title : <Skeleton sx={{ bgcolor: alpha("#fff", 0.15) }} width="80%" />}
                     </Typography>
 

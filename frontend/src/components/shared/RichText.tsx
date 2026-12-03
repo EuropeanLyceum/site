@@ -20,7 +20,9 @@ export default function RichText({ html = "", sx = {}, clamp }: RichTextProps) {
 
         // 3. Санітайзимо тільки в браузері; на сервері не віддаємо неочищений HTML (дані все одно вантажаться на клієнті)
         if (typeof window !== "undefined") {
-            return DOMPurify.sanitize(cleanedHtml);
+            // Drop inline styles: content pasted from Word/Docs carries white backgrounds and fixed
+            // dark colours that clash with the site (and vanish on dark blocks). Quill alignment uses classes.
+            return DOMPurify.sanitize(cleanedHtml, { FORBID_ATTR: ['style'] });
         }
 
         return "";

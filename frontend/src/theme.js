@@ -25,7 +25,8 @@ const theme = createTheme({
         text: { primary: brand.text, secondary: brand.muted },
         divider: brand.line,
     },
-    shape: { borderRadius: 14 },
+    // MUI default: older pages use numeric sx radii (borderRadius: 8 = 8 x 4px); 14 blew them up to 112px
+    shape: { borderRadius: 4 },
     typography: {
         fontFamily: body,
         fontSize: 15,
