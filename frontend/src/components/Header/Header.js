@@ -21,6 +21,7 @@ import { useTranslation } from "@/contexts/TranslationProvider";
 import { brand } from "@/theme";
 import { getNav } from "./nav";
 
+// Nav links don't prefetch: ~40 links prefetched at once tripped nginx rate limiting (503s)
 export const HEADER_H = { xs: 64, lg: 76 };
 // CSS (not JS) breakpoints so server HTML already has the right layout — no desktop-menu flash on phones.
 // Burger below 1280px; the brand name only fits next to the full menu from 1500px.
@@ -116,6 +117,7 @@ const Header = () => {
                         >
                           <Box
                               component={item.href ? Link : 'button'}
+                              prefetch={item.href ? false : undefined}
                               href={item.href}
                               type={item.href ? undefined : 'button'}
                               aria-haspopup={item.sub ? 'true' : undefined}
@@ -176,6 +178,7 @@ const Header = () => {
                                     <Box
                                         key={sIdx}
                                         component={Link}
+                                        prefetch={false}
                                         href={subItem.href}
                                         target={subItem.external ? "_blank" : undefined}
                                         rel={subItem.external ? "noopener noreferrer" : undefined}
@@ -266,6 +269,7 @@ const Header = () => {
                   <ListItem disablePadding>
                     <ListItemButton
                         component={item.href ? Link : 'div'}
+                        prefetch={item.href ? false : undefined}
                         href={item.href}
                         onClick={item.sub ? () => toggleMobileSubmenu(idx) : handleDrawerToggle}
                         sx={{ borderRadius: '12px', py: 1.4, ...(active && { background: alpha('#fff', 0.08) }) }}
@@ -285,6 +289,7 @@ const Header = () => {
                               <ListItemButton
                                   key={sIdx}
                                   component={Link}
+                                  prefetch={false}
                                   href={subItem.href}
                                   target={subItem.external ? "_blank" : undefined}
                                   rel={subItem.external ? "noopener noreferrer" : undefined}

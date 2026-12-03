@@ -106,7 +106,7 @@ const Footer = () => {
                             <Box component="ul" sx={{ listStyle: 'none', display: 'grid', gap: 1.1 }}>
                                 {col.sub.slice(0, 5).map((s) => (
                                     <li key={s.href}>
-                                        <Box component={s.external ? 'a' : Link} href={s.href}
+                                        <Box component={s.external ? 'a' : Link} href={s.href} {...(!s.external && { prefetch: false })}
                                              {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                              sx={linkSx}>
                                             {s.label}
@@ -114,7 +114,7 @@ const Footer = () => {
                                     </li>
                                 ))}
                                 {col === columns[0] && quick.map((q) => (
-                                    <li key={q.href}><Box component={Link} href={q.href} sx={linkSx}>{q.title}</Box></li>
+                                    <li key={q.href}><Box component={Link} prefetch={false} href={q.href} sx={linkSx}>{q.title}</Box></li>
                                 ))}
                             </Box>
                         </Grid>

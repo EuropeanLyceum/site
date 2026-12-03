@@ -36,7 +36,7 @@ export default function PageHeader({ title, lead, children }) {
                                 <Box component="li" key={i} sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                                     {i > 0 && <ChevronRightRounded sx={{ fontSize: 16, opacity: 0.6 }} />}
                                     {c.href && i < crumbs.length - 1
-                                        ? <Box component={Link} href={c.href} sx={{ color: "inherit", textDecoration: "none", "&:hover": { color: "#fff" } }}>{c.label}</Box>
+                                        ? <Box component={Link} prefetch={false} href={c.href} sx={{ color: "inherit", textDecoration: "none", "&:hover": { color: "#fff" } }}>{c.label}</Box>
                                         : <span aria-current={i === crumbs.length - 1 ? "page" : undefined} style={{ color: i === crumbs.length - 1 ? "#fff" : undefined }}>{c.label}</span>}
                                 </Box>
                             ))}
