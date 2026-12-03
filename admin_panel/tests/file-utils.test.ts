@@ -31,3 +31,15 @@ test('returns data untouched when there is nothing in temp', async () => {
   const data = { a: 1, b: ['/admin/api/media/x.webp'] };
   assert.equal(await persistTempFiles(data), data);
 });
+
+test('resolveUploadPath keeps requests inside the uploads folder', async () => {
+  const { resolveUploadPath } = await import('../lib/file-utils.ts');
+  const { sep } = await import('node:path');
+  const base = join(tmpdir(), 'uploads-base');
+  assert.equal(resolveUploadPath(base, ['a.webp']), join(base, 'a.webp'));
+  assert.equal(resolveUploadPath(base, ['temp', 'b.webp']), join(base, 'temp', 'b.webp'));
+  const evil = [['..', 'package.json'], ['..', '..', '.env'], ['temp', '..', '..', 'x'], ['../../etc/passwd'], ['..' + sep + '..' + sep + '.env'], []];
+  for (const segs of evil) {
+    assert.equal(resolveUploadPath(base, segs), null, `should reject ${JSON.stringify(segs)}`);
+  }
+});

@@ -45,7 +45,7 @@ export default function LatestNews({ t, locale }) {
                         const photo = (it.photoGallery || []).find(Boolean);
                         const date = new Date(it.publicationDate || it.createdAt);
                         return (
-                            <Box key={it.id} component={Link} href="/news" sx={{
+                            <Box key={it.id} component={Link} prefetch={false} href="/news" sx={{
                                 display: "flex", flexDirection: "column", textDecoration: "none", color: "inherit",
                                 bgcolor: "#fff", borderRadius: "20px", overflow: "hidden", border: `1px solid ${brand.line}`,
                                 transition: "box-shadow 0.25s, transform 0.25s, border-color 0.25s",

@@ -11,7 +11,7 @@ const opts = { skip: up ? false : `stack not reachable at ${BASE}` };
 const PAGES = [
   '/', '/news/', '/teaching-staff/', '/about-lyceum/history/', '/about-lyceum/visiting-card/',
   '/about-lyceum/innovative/', '/features/profile-tests/', '/features/virtual-tour/',
-  '/transparency-managment/financial-reports/', '/information-page/parents/', '/admin/login',
+  '/transparency-managment/financial-reports/', '/information-page/parents/',
 ];
 
 for (const path of PAGES) {
@@ -20,6 +20,12 @@ for (const path of PAGES) {
     assert.equal(res.status, 200);
   });
 }
+
+// Production nginx only lets whitelisted IPs reach the login page; everyone else gets 403 by design.
+test('admin login page is served (200) or blocked by the IP whitelist (403)', opts, async () => {
+  const res = await fetch(BASE + '/admin/login');
+  assert.ok([200, 403].includes(res.status), `unexpected status ${res.status}`);
+});
 
 test('unknown page is 404', opts, async () => {
   assert.equal((await fetch(BASE + '/no-such-page/')).status, 404);
