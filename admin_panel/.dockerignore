@@ -11,3 +11,6 @@ prisma/dev.db
 *.md
 .DS_Store
 
+.env*
+env.local
+tests

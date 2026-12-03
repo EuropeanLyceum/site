@@ -28,12 +28,6 @@ services:
     build:
       context: ./admin_panel
       dockerfile: Dockerfile
-      args:
-        AUTH_URL: http://localhost:8080/admin/api/auth
-        NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-local-secret-key-change-in-production}
-        NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost/admin}
-        JWT_SECRET: ${JWT_SECRET:-local-jwt-secret-change-in-production}
-        DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:${DATABASE_PASSWORD:-postgres}@postgres_db:5432/liceum}
     container_name: admin-panel-local
     ports:
       - "3001:3001"  # Exposed for direct access
