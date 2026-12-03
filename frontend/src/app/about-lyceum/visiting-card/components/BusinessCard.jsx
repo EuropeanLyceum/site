@@ -26,9 +26,9 @@ export default function BusinessCard({ t, stats, locale }) {
             <Container maxWidth="lg">
                 <Grid container spacing={4}>
                     {/* Ліва частина: Фото */}
-                    {hasPhoto && <Grid size={{xs: 12, lg: 6}}>
+                    {hasPhoto && <Grid size={{xs: 12, xl: 6}}>
                         <Box sx={{
-                            position: 'relative', height: { xs: 300, md: 500 },
+                            position: 'relative', height: { xs: 260, sm: 380, md: 460, xl: 500 },
                             borderRadius: 8, overflow: 'hidden',
                             boxShadow: '0 20px 40px rgba(12, 43, 161, 0.2)', border: '1px solid #fff'
                         }}>
@@ -45,7 +45,7 @@ export default function BusinessCard({ t, stats, locale }) {
                     </Grid>}
 
                     {/* Права частина: Інфо-плитки */}
-                    <Grid size={{xs: 12, lg: hasPhoto ? 6 : 12}}>
+                    <Grid size={{xs: 12, xl: hasPhoto ? 6 : 12}}>
                         <Box sx={{
                             background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
                             borderRadius: 8, p: { xs: 3, md: 4 }, height: '100%',

@@ -131,6 +131,8 @@ const Header = () => {
                                 fontWeight: active ? 700 : 500,
                                 cursor: 'pointer',
                                 px: 1.1, py: 1,
+                                // laptops (1280-1499, incl. Windows scrollbar): tighter items so the menu never overflows
+                                [MQ_DESKTOP_NARROW]: { px: 0.75, fontSize: 13.5 },
                                 borderRadius: 999,
                                 whiteSpace: 'nowrap',
                                 transition: 'background 0.2s, color 0.2s',
@@ -213,7 +215,7 @@ const Header = () => {
                     aria-label={locale === "uk" ? "Switch to English" : "Перейти на українську"}
                     sx={{
                       display: 'flex', alignItems: 'center', gap: 0.75,
-                      height: 38, px: 1.5,
+                      height: 38, px: 1.5, [MQ_DESKTOP_NARROW]: { px: 1 },
                       borderRadius: 999,
                       border: `1px solid ${alpha('#fff', 0.22)}`,
                       background: 'transparent',

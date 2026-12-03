@@ -46,7 +46,7 @@ export default function Statistics({ t, stats }) {
                     border: `1px solid ${brand.line}`,
                     boxShadow: `0 30px 60px ${alpha(brand.ink, 0.12)}`,
                     display: "grid",
-                    gridTemplateColumns: { xs: "1fr 1fr", md: `repeat(${Math.max(items.length, 1)}, 1fr)` },
+                    gridTemplateColumns: { xs: "1fr 1fr", md: `repeat(${items.length || 4}, 1fr)` },
                     minHeight: { xs: 160, md: 150 },
                 }}
             >

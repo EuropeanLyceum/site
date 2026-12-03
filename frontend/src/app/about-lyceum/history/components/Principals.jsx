@@ -9,7 +9,7 @@ export default function Principals({ items, locale, t }) {
 
     return (
         <Box component="section" sx={{ mb: 10 }}>
-            <Box sx={{ background: 'linear-gradient(165deg, #0c1865 0%, #2539b8 100%)', borderRadius: 8, p: { xs: 4, md: 8 } }}>
+            <Box sx={{ background: 'linear-gradient(165deg, #0c1865 0%, #2539b8 100%)', borderRadius: { xs: 5, md: 8 }, p: { xs: 2, sm: 4, md: 8 } }}>
                 <Typography variant="h2" align="center" sx={{ ...titleSx, mb: 6 }}>
                     {t('leadersTitle')}
                 </Typography>

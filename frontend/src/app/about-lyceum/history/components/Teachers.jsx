@@ -9,7 +9,7 @@ export default function Teachers({ items, locale, t }) {
 
     return (
         <Box sx={{ mb: 5 }}>
-            <Box sx={{ background: '#0c1865', borderRadius: 8, p: { xs: 4, md: 8 } }}>
+            <Box sx={{ background: '#0c1865', borderRadius: { xs: 5, md: 8 }, p: { xs: 2, sm: 4, md: 8 } }}>
                 <Typography variant="h2" sx={{ ...titleSx, textAlign: 'center', mb: 8 }}>
                     {t('teachersTitle')}
                 </Typography>
@@ -46,7 +46,7 @@ export default function Teachers({ items, locale, t }) {
 }
 
 const teacherBoxSx = {
-    mb: 6, p: 4, background: alpha('#fff', 0.03),
+    mb: 6, p: { xs: 2, sm: 4 }, background: alpha('#fff', 0.03),
     borderRadius: 6, border: `1px solid ${alpha('#fff', 0.05)}`
 };
 
