@@ -4,7 +4,7 @@ import { useState } from 'react';
 import MusicNoteIcon from '@mui/icons-material/MusicNote';
 import { Box, Typography, Grid, alpha, Container } from '@mui/material';
 import Image from '@/components/shared/SafeImage';
-import logoDefault from '@/assets/photos/icons/logo_picture_visit_card.jpg';
+import logoDefault from '@/assets/photos/icons/logo_picture_visit_card.webp';
 
 export default function BusinessCard({ t, stats, locale }) {
     const [photoFailed, setPhotoFailed] = useState(false);

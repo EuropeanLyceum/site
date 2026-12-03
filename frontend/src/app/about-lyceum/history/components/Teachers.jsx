@@ -1,7 +1,7 @@
 'use client';
 import { Box, Typography, Grid, alpha } from '@mui/material';
 import Image from '@/components/shared/SafeImage';
-import logo from "@/assets/photos/icons/logo_without_background.ico.png";
+import logo from "@/assets/photos/icons/logo_without_background.webp";
 import RichText from "@/components/shared/RichText";
 
 export default function Teachers({ items, locale, t }) {

@@ -4,7 +4,7 @@ import FunctionCard from "./FunctionCard";
 import virtualImg from "@/assets/photos/home/virtual.jpg";
 import testImage from "@/assets/photos/home/test.jpg";
 import faqImg from "@/assets/photos/home/FAQ.jpg";
-import meredianImg from "@/assets/photos/home/newspaper.png";
+import meredianImg from "@/assets/photos/home/newspaper.webp";
 import { brand } from "@/theme";
 
 export default function UsefulFunctions({ t, linkToNewspaper }) {

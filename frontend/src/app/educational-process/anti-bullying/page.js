@@ -14,7 +14,6 @@ import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 
 import PageHeader from '@/components/shared/PageHeader';
-import firebird3 from '@/assets/photos/firebird/firebird3.png';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
 

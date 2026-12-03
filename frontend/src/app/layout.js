@@ -8,7 +8,7 @@ import {Box} from "@mui/material";
 
 // Display: brand face for headings only
 const montserratAlternates = Montserrat_Alternates({
-  weight: ["600", "700", "800", "900"],
+  weight: ["700", "800"], // 900 in styles renders as 800; fewer files to download
   subsets: ["latin", "cyrillic"],
   display: "swap",
   variable: "--font-display",

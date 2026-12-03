@@ -12,7 +12,6 @@ import LaunchIcon from '@mui/icons-material/Launch';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
 
 import PageHeader from '@/components/shared/PageHeader';
-import firebird from '@/assets/photos/firebird/firebird2.png';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText";
 

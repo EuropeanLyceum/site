@@ -6,54 +6,44 @@ import Statistics from "@/components/Home/Statistics/Statistics";
 import FAQSection from "@/components/Home/FAQSection/FAQSection";
 import LatestNews from "@/components/Home/LatestNews/LatestNews";
 import { useTranslation } from "@/contexts/TranslationProvider";
+import { getJSONCached } from "@/utils/api";
 
 export default function MainPage() {
     const { t, locale } = useTranslation("home");
-    const [faqs, setFaqs] = useState([]);
+    const [faqItems, setFaqItems] = useState([]);
     const [heroData, setHeroData] = useState(null);
     const [stats, setStats] = useState(null);
     const [link, setLink] = useState(null);
 
+    // Records carry both languages, so load once; switching language only re-renders.
     useEffect(() => {
-        const isEn = locale === "en";
-
-        // 1. FAQ (Завантаження списку)
         fetch('/admin/api/admin/faq')
             .then(res => res.json())
-            .then(response => {
-                const rawItems = response.data || [];
-                const formatted = rawItems.map(item => ({
-                    label: (isEn && item.questionEn) ? item.questionEn : item.questionUk,
-                    text: (isEn && item.answerEn) ? item.answerEn : item.answerUk,
-                    id: item.id
-                }));
-                setFaqs(formatted);
-            }).catch(err => console.error("FAQ Error:", err));
+            .then(response => setFaqItems(response.data || []))
+            .catch(err => console.error("FAQ Error:", err));
 
-        // 2. Hero-контент (Фільтруємо за типом)
+        // {} = "loaded, nothing set": hero falls back to the default title instead of a skeleton forever
         fetch('/admin/api/admin/pageSection?type=HOME_HERO')
             .then(res => res.json())
-            .then(response => {
-                // Оскільки фільтр повертає масив через findMany
-                if (response.data && response.data.length > 0) {
-                    setHeroData(response.data[0]);
-                }
-            }).catch(err => console.error("Hero Error:", err));
+            .then(response => setHeroData(response.data?.[0] || {}))
+            .catch(err => { console.error("Hero Error:", err); setHeroData({}); });
 
-        // 3. Статистика (Прямий запит по ID 1)
-        fetch('/admin/api/admin/lyceumStats/1')
-            .then(res => res.json())
-            .then(data => {
-                if (!data.error) setStats(data);
-            }).catch(err => console.error("Stats Error:", err));
+        getJSONCached('/admin/api/admin/lyceumStats/1')
+            .then(data => { if (!data.error) setStats(data); })
+            .catch(err => console.error("Stats Error:", err));
 
         fetch('/admin/api/admin/externalLink?pageKey=NEWSPAPER')
             .then(res => res.json())
-            .then(data => {
-                if (!data.error) setLink(data.data?.[0]?.url || null);
-            }).catch(err => console.error("Link Error:", err));
+            .then(data => { if (!data.error) setLink(data.data?.[0]?.url || null); })
+            .catch(err => console.error("Link Error:", err));
+    }, []);
 
-    }, [locale]);
+    const isEn = locale === "en";
+    const faqs = faqItems.map(item => ({
+        id: item.id,
+        label: (isEn && item.questionEn) ? item.questionEn : item.questionUk,
+        text: (isEn && item.answerEn) ? item.answerEn : item.answerUk,
+    }));
 
     return (
         <>

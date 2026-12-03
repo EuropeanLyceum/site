@@ -5,8 +5,7 @@ import Image from '@/components/shared/SafeImage';
 import { Box, Typography, Container, Skeleton, Button, alpha } from "@mui/material";
 import ThreeSixtyRounded from "@mui/icons-material/ThreeSixtyRounded";
 import NewspaperRounded from "@mui/icons-material/NewspaperRounded";
-import SunRise from "@/components/shared/SunRise";
-import firebird from "@/assets/photos/firebird/firebird.png";
+import firebird from "@/assets/photos/firebird/firebird.webp";
 import { brand } from "@/theme";
 
 export default function Hero({ t, locale, data }) {
@@ -23,21 +22,17 @@ export default function Hero({ t, locale, data }) {
             color: "#fff",
             background: `radial-gradient(120% 90% at 85% 100%, #2A3FC4 0%, ${brand.ink} 55%, #070F3D 100%)`,
         }}>
-            {/* Сонце, що сходить, і Жар-птиця: головний образ «Міста Сонця» */}
+            {/* Жар-птиця з м'яким світінням; на телефонах прихована, щоб не заважати тексту */}
             <Box aria-hidden sx={{
-                position: "absolute", right: { xs: "-30%", md: "-6%" }, bottom: 0,
-                width: { xs: "130%", md: "62%" }, maxWidth: 980, pointerEvents: "none",
-                opacity: { xs: 0.45, md: 1 },
+                display: { xs: "none", md: "block" },
+                position: "absolute", right: { md: "4%", lg: "9%" }, bottom: { md: 40, lg: 56 },
+                width: { md: 300, lg: 360 }, pointerEvents: "none",
+                "&::before": {
+                    content: '""', position: "absolute", inset: "-25%", zIndex: -1,
+                    background: "radial-gradient(closest-side, rgba(243,111,33,0.35), rgba(243,111,33,0))",
+                },
             }}>
-                <SunRise rays={30} rings={3} style={{ width: "100%", display: "block" }} />
-                <Box sx={{
-                    position: "absolute", left: "50%", bottom: "26%", width: "34%", transform: "translateX(-50%)",
-                    filter: "drop-shadow(0 18px 40px rgba(243,111,33,0.45))",
-                    animation: "hover-bird 7s ease-in-out infinite",
-                    "@keyframes hover-bird": { "0%,100%": { transform: "translate(-50%, 0)" }, "50%": { transform: "translate(-50%, -10px)" } },
-                }}>
-                    <Image src={firebird} alt="" priority sizes="(max-width: 900px) 40vw, 320px" style={{ width: "100%", height: "auto" }} />
-                </Box>
+                <Image src={firebird} alt="" sizes="360px" style={{ width: "100%", height: "auto" }} />
             </Box>
 
             <Container maxWidth="lg" sx={{ position: "relative", pt: { xs: 7, md: 12 }, pb: { xs: 10, md: 16 } }}>

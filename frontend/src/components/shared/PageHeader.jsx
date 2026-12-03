@@ -6,7 +6,6 @@ import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
 import { useTranslation } from "@/contexts/TranslationProvider";
 import { getNav } from "@/components/Header/nav";
 import { brand } from "@/theme";
-import SunRise from "./SunRise";
 
 /**
  * Shared top band for inner pages: breadcrumbs (from the site nav), title, optional lead and extras
@@ -29,10 +28,6 @@ export default function PageHeader({ title, lead, children }) {
 
     return (
         <Box component="header" sx={{ position: "relative", overflow: "hidden", background: `linear-gradient(160deg, ${brand.ink} 0%, #142A8C 100%)`, color: "#fff" }}>
-            <SunRise
-                rays={22}
-                style={{ position: "absolute", right: "-4%", bottom: -2, width: "min(560px, 75vw)", opacity: 0.9, pointerEvents: "none" }}
-            />
             <Container maxWidth="lg" sx={{ position: "relative", pt: { xs: 4, md: 6 }, pb: { xs: 6, md: 9 } }}>
                 {crumbs.length > 1 && (
                     <Box component="nav" aria-label={isEn ? "Breadcrumb" : "Навігаційний ланцюжок"} sx={{ mb: { xs: 2, md: 3 } }}>

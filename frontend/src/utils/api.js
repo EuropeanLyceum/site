@@ -38,3 +38,17 @@ export function assetUrl(path) {
   return baseUrl ? `${baseUrl}${normalizedPath}` : normalizedPath;
 }
 
+
+const jsonCache = new Map();
+/**
+ * GET JSON, sharing one request per URL for `ttlMs` between components that ask for the same data
+ * (e.g. lyceumStats is read by the footer and by the page). Failed requests are not cached.
+ */
+export function getJSONCached(url, ttlMs = 60_000) {
+  const hit = jsonCache.get(url);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.promise;
+  const promise = fetch(url).then((res) => res.json());
+  jsonCache.set(url, { promise, at: Date.now() });
+  promise.catch(() => jsonCache.delete(url));
+  return promise;
+}

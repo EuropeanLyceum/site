@@ -6,12 +6,12 @@ import { Box, Container, Grid, Typography, Skeleton, alpha } from "@mui/material
 import PlaceRounded from "@mui/icons-material/PlaceRounded";
 import PhoneRounded from "@mui/icons-material/PhoneRounded";
 import MailRounded from "@mui/icons-material/MailRounded";
+import { getJSONCached } from '@/utils/api';
 import { useTranslation } from "@/contexts/TranslationProvider";
 import { brand } from "@/theme";
 import { getNav } from "@/components/Header/nav";
-import SunRise from "@/components/shared/SunRise";
 
-import logo from "@/assets/photos/icons/header_lyceum_logo.png";
+import logo from "@/assets/photos/icons/header_lyceum_logo.webp";
 import instagramImage from "@/assets/photos/icons/Instagram-logo.png";
 import youTubeImage from "@/assets/photos/icons/YouTube-logo.png";
 import facebookImage from "@/assets/photos/icons/Facebook-icon.png";
@@ -39,8 +39,7 @@ const Footer = () => {
     const isEn = locale === 'en';
 
     useEffect(() => {
-        fetch('/admin/api/admin/lyceumStats/1')
-            .then(res => res.json())
+        getJSONCached('/admin/api/admin/lyceumStats/1')
             .then(data => { if (!data.error) setStats(data); })
             .catch(err => console.error("Footer fetch error:", err));
     }, []);
@@ -62,8 +61,6 @@ const Footer = () => {
 
     return (
         <Box component="footer" sx={{ position: 'relative', overflow: 'hidden', background: brand.ink, color: '#fff', mt: 'auto' }}>
-            <SunRise rays={20} style={{ position: 'absolute', right: '-8%', bottom: 0, width: 'min(640px, 80vw)', opacity: 0.35, pointerEvents: 'none' }} />
-
             <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 7, md: 10 }, pb: 4 }}>
                 <Grid container spacing={{ xs: 5, md: 6 }}>
                     {/* Бренд + соцмережі */}

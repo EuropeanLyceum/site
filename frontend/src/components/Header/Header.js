@@ -14,9 +14,9 @@ import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 
-import headerLogo from "../../assets/photos/icons/header_lyceum_logo.png";
-import ukrIcon from "../../assets/photos/icons/ukr_lang_change.png";
-import engIcon from "../../assets/photos/icons/eng_lang_change.png";
+import headerLogo from "../../assets/photos/icons/header_lyceum_logo.webp";
+import ukrIcon from "../../assets/photos/icons/ukr_lang_change.webp";
+import engIcon from "../../assets/photos/icons/eng_lang_change.webp";
 import { useTranslation } from "@/contexts/TranslationProvider";
 import { brand } from "@/theme";
 import { getNav } from "./nav";

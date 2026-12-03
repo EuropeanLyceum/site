@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
 import { Box } from "@mui/material";
+import { getJSONCached } from '@/utils/api';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import BusinessCard from "./components/BusinessCard";
 import ServiceArea from "./components/ServiceArea";
@@ -16,8 +17,7 @@ export default function VisitingCardPage() {
 
     useEffect(() => {
         // 1. Загальна статистика
-        fetch('/admin/api/admin/lyceumStats/1')
-            .then(res => res.json())
+        getJSONCached('/admin/api/admin/lyceumStats/1')
             .then(data => { if (!data.error) setStats(data); })
             .catch(console.error);
 

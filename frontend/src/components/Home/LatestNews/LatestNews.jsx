@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from '@/components/shared/SafeImage';
 import { Box, Container, Typography, Skeleton, Button, alpha } from "@mui/material";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
-import SunRise from "@/components/shared/SunRise";
+import logo from "@/assets/photos/icons/logo_without_background.webp";
 import { brand } from "@/theme";
 
 const strip = (html = "") => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
@@ -52,10 +52,10 @@ export default function LatestNews({ t, locale }) {
                                 "&:hover, &:focus-visible": { transform: "translateY(-3px)", borderColor: alpha(brand.royal, 0.25), boxShadow: `0 20px 40px ${alpha(brand.ink, 0.1)}` },
                                 "&:hover img": { transform: "scale(1.04)" },
                             }}>
-                                <Box sx={{ position: "relative", aspectRatio: "16/10", overflow: "hidden", bgcolor: brand.ink }}>
+                                <Box sx={{ position: "relative", aspectRatio: "16/10", overflow: "hidden", bgcolor: photo ? brand.ink : brand.paper }}>
                                     {photo
                                         ? <Image src={photo} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectFit: "cover", transition: "transform 0.6s" }} />
-                                        : <SunRise rays={18} rings={2} style={{ position: "absolute", left: "10%", bottom: 0, width: "80%" }} />}
+                                        : <Image src={logo} alt="" fill sizes="200px" style={{ objectFit: "contain", padding: "18%", opacity: 0.9 }} />}
                                 </Box>
                                 <Box sx={{ p: { xs: 2.5, md: 3 }, display: "flex", flexDirection: "column", gap: 1, flex: 1 }}>
                                     <Typography component="time" dateTime={date.toISOString()} sx={{ fontSize: 13.5, fontWeight: 600, color: brand.sun }}>
