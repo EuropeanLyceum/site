@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import {
     Box, Typography, Link, Container, Stack,
     Accordion, AccordionSummary, AccordionDetails,
@@ -11,7 +10,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import SearchIcon from '@mui/icons-material/Search';
 
-import firebird3 from '@/assets/photos/firebird/firebird3.png';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 
 const PublicInformationPage = () => {
@@ -55,24 +55,9 @@ const PublicInformationPage = () => {
     }, [page, searchQuery]);
 
     return (
-        <Container maxWidth="lg" sx={{ py: 2, mb: 1, minHeight: "450px" }}>
-            <Box sx={{
-                position: 'relative', mb: 6, p: { xs: 2, md: 6 }, borderRadius: 4, overflow: 'hidden',
-                background: 'linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: { xs: "150px", md: '300px' }
-            }}>
-                <Typography variant="h1" sx={{
-                    fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 800,
-                    fontSize: { xs: '26px', sm: '36px', md: '52px' }, color: '#182BA1', zIndex: 2, textAlign: 'center'
-                }}>
-                    {t('publicInformationTitle')}
-                </Typography>
-                <Box sx={{ position: 'absolute', right: '-5%', width: { xs: '180px', md: '300px' }, opacity: 0.2, zIndex: 1 }}>
-                    <Image src={firebird3} alt="" priority style={{ width: '100%', height: 'auto' }} />
-                </Box>
-            </Box>
 
-            <Box sx={{ mb: 4, display: 'flex', justifyContent: 'center' }}>
+        <>
+            <PageHeader title={t('publicInformationTitle')}>
                 <TextField
                     sx={{ maxWidth: 600 }}
                     fullWidth
@@ -84,12 +69,12 @@ const PublicInformationPage = () => {
                         sx: { borderRadius: 3, bgcolor: '#fff' }
                     }}
                 />
-            </Box>
-
+            </PageHeader>
+        <Container maxWidth="lg" sx={{py: {xs: 4, md: 6}, minHeight: "450px"}}>
             {isLoading ? (
                 <Box sx={{ display: 'flex', justifyContent: 'center', py: 10 }}><CircularProgress sx={{ color: '#182BA1' }} /></Box>
             ) : reports.length === 0 ? (
-                <Box sx={{ textAlign: 'center', py: 10 }}><Typography color="text.secondary">Нічого не знайдено</Typography></Box>
+                <Box><EmptyState title={"Нічого не знайдено"} /></Box>
             ) : (
                 <Stack spacing={4}>
                     {reports.map((report) => (
@@ -103,6 +88,7 @@ const PublicInformationPage = () => {
                 </Stack>
             )}
         </Container>
+        </>
     );
 };
 
@@ -131,7 +117,7 @@ const DocumentList = ({ documents, l }) => (
             <Box key={doc.id} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, p: 1.5, borderRadius: 2, '&:hover': { bgcolor: 'rgba(24, 43, 161, 0.04)' }, transition: '0.2s' }}>
                 <InsertDriveFileIcon sx={{ color: '#182BA1', mt: 0.5 }} />
                 <Box>
-                    <Link href={doc.url} target="_blank" sx={{ fontWeight: 600, color: '#182BA1', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+                    <Link href={doc.url} target="_blank" rel="noopener noreferrer" sx={{ fontWeight: 600, color: '#182BA1', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
                         {l(doc.nameUk, doc.nameEn)}
                     </Link>
                     <Typography sx={{ fontSize: 12, color: '#64748B' }}>

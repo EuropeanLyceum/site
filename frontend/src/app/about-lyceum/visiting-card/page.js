@@ -1,11 +1,13 @@
 'use client';
 import { useState, useEffect } from "react";
 import { Box } from "@mui/material";
+import { getJSONCached } from '@/utils/api';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import BusinessCard from "./components/BusinessCard";
 import ServiceArea from "./components/ServiceArea";
 import Clubs from "./components/Clubs";
 import MaterialBase from "./components/MaterialBase";
+import PageHeader from "@/components/shared/PageHeader";
 
 export default function VisitingCardPage() {
     const { t, locale } = useTranslation("visiting");
@@ -15,8 +17,7 @@ export default function VisitingCardPage() {
 
     useEffect(() => {
         // 1. Загальна статистика
-        fetch('/admin/api/admin/lyceumStats/1')
-            .then(res => res.json())
+        getJSONCached('/admin/api/admin/lyceumStats/1')
             .then(data => { if (!data.error) setStats(data); })
             .catch(console.error);
 
@@ -34,7 +35,8 @@ export default function VisitingCardPage() {
     }, []);
 
     return (
-        <Box lang={locale} sx={{ background: 'linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%)', minHeight: '100vh', pb: 10 }}>
+        <Box lang={locale} sx={{ minHeight: '100vh', pb: 10 }}>
+            <PageHeader title={t('ourCardTitle')} />
             <BusinessCard t={t} stats={stats} locale={locale} />
             <ServiceArea t={t} areas={areas} locale={locale} />
             <Clubs t={t} clubs={clubs} locale={locale} />

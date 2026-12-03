@@ -1,22 +1,31 @@
 'use client';
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
+import { usePathname } from "next/navigation";
 import {
-  AppBar, Toolbar, Container, Box, Typography,
+  AppBar, Toolbar, Container, Box,
   IconButton, Drawer, List, ListItem, ListItemButton,
-  ListItemText, Collapse, alpha, useTheme, useMediaQuery,
-  Divider
+  ListItemText, Collapse, alpha
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
+import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 
-import headerLogo from "../../assets/photos/icons/header_lyceum_logo.png";
-import ukrIcon from "../../assets/photos/icons/ukr_lang_change.png";
-import engIcon from "../../assets/photos/icons/eng_lang_change.png";
+import headerLogo from "../../assets/photos/icons/header_lyceum_logo.webp";
+import ukrIcon from "../../assets/photos/icons/ukr_lang_change.webp";
+import engIcon from "../../assets/photos/icons/eng_lang_change.webp";
 import { useTranslation } from "@/contexts/TranslationProvider";
+import { brand } from "@/theme";
+import { getNav } from "./nav";
+
+export const HEADER_H = { xs: 64, lg: 76 };
+// CSS (not JS) breakpoints so server HTML already has the right layout — no desktop-menu flash on phones.
+// Burger below 1280px; the brand name only fits next to the full menu from 1500px.
+const MQ_MOBILE = '@media (max-width:1279.98px)';
+const MQ_DESKTOP_NARROW = '@media (min-width:1280px) and (max-width:1499.98px)';
 
 const Header = () => {
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -25,9 +34,10 @@ const Header = () => {
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState({});
 
   const { t, locale, changeLanguage } = useTranslation("header");
-  const theme = useTheme();
-  // Перемикаємо на мобільне меню на 1150px, бо пунктів дуже багато
-  const isMobile = useMediaQuery('(max-width:1150px)');
+  const pathname = usePathname();
+  const isActive = (item) => item.href
+      ? pathname?.startsWith(item.href)
+      : item.sub?.some(s => !s.external && pathname?.startsWith(s.href));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,240 +59,184 @@ const Header = () => {
     setOpenMobileSubmenu(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  // Повна структура навігації
-  const navStructure = [
-    {
-      title: t("aboutLyceum"),
-      sub: [
-        { label: t("ourCard"), href: "/about-lyceum/visiting-card" },
-        { label: t("history"), href: "/about-lyceum/history" },
-        { label: t("innovation"), href: "/about-lyceum/innovative" }
-      ]
-    },
-    { title: t("news"), href: "/news" },
-    { title: t("teachingStaff"), href: "/teaching-staff" },
-    {
-      title: t("transparency"),
-      sub: [
-        { label: t("regulatoryDocuments"), href: "/transparency-managment/regulatory-documents" },
-        { label: t("financialReports"), href: "/transparency-managment/financial-reports" },
-        { label: t("publicInformation"), href: "/transparency-managment/public-information" }
-      ]
-    },
-    {
-      title: t("educationalProcess"),
-      sub: [
-        { label: t("intellectAndTalent"), href: "/educational-process/intellect" },
-        { label: t("studentSelfGovernment"), href: "/educational-process/student-self-government" },
-        { label: t("projectResearch"), href: "/educational-process/project-research" },
-        { label: t("patrioticEducation"), href: "/educational-process/patriotic-education" },
-        { label: t("evaluationCriteria"), href: "/educational-process/evaluation-criteria" },
-        { label: t("clubsAndStudios"), href: "/educational-process/clubs-studios" },
-        { label: t("sportLife"), href: "/educational-process/sportlife" },
-        { label: t("psychologicalSupport"), href: "/educational-process/psychological-support" },
-        { label: t("antiBullying"), href: "/educational-process/anti-bullying" }
-      ]
-    },
-    {
-      title: t("methodicalWork"),
-      sub: [
-        { label: t("teacherHelp"), href: "/methodical-work/teacher-support" },
-        { label: t("qualificationImprovement"), href: "/methodical-work/qualification-improvement" },
-        { label: t("teacherAttestation"), href: "/methodical-work/teacher-certification" },
-        { label: t("teacherCertification"), href: "/methodical-work/teacher-certification-real" },
-        { label: t("methodicalEvents"), href: "/methodical-work/methodical-events" }
-      ]
-    },
-    {
-      title: t("informationPage"),
-      sub: [
-        { label: t("parents"), href: "/information-page/parents" },
-        { label: t("students"), href: "/information-page/students" }
-      ]
-    },
-    {
-      title: t("other"),
-      sub: [
-        { label: t("malikLiterarySite"), href: "http://malyk.ho.ua/", external: true },
-        { label: t("lubensCityCouncil"), href: "https://lubnyrada.gov.ua/", external: true },
-        { label: t("ministryEducation"), href: "https://www.mon.gov.ua/", external: true },
-        { label: t("ukrainianCenterEducation"), href: "https://testportal.gov.ua", external: true },
-        { label: t("kharkivRegionalCenter"), href: "https://zno-kharkiv.org.ua/", external: true }
-      ]
-    }
-  ];
+  const navStructure = getNav(t);
+  const isEn = locale === 'en';
+  const brandName = isEn ? 'European Lyceum' : 'Ліцей «Європейський»';
+  const brandSub = isEn ? 'Lubny, the Sun City' : 'Лубни, Місто Сонця';
 
   return (
       <>
         <AppBar
             position="fixed"
+            elevation={0}
             sx={{
-              background: '#182ba1',
-              boxShadow: '0 2px 15px rgba(0,0,0,0.2)',
-              transition: 'transform 0.4s ease',
+              background: alpha(brand.ink, 0.97),
+              backdropFilter: 'saturate(1.4) blur(10px)',
+              borderBottom: `1px solid ${alpha('#fff', 0.08)}`,
+              boxShadow: lastScrollY > 8 ? `0 8px 30px ${alpha(brand.ink, 0.25)}` : 'none',
+              transition: 'transform 0.35s ease, box-shadow 0.3s ease',
               transform: isHeaderHidden ? 'translateY(-100%)' : 'translateY(0)',
-              height: { xs: 70, lg: 80 },
+              height: HEADER_H,
               justifyContent: 'center',
               zIndex: 1201
             }}
         >
           <Container maxWidth="xl">
-            <Toolbar sx={{ justifyContent: 'space-between', px: '0 !important' }}>
+            <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 2 }}>
 
-              {/* Логотип */}
+              {/* Логотип + назва */}
               <Box
                   component={Link}
                   href="/"
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    transition: 'transform 0.2s',
-                    '&:hover': { transform: 'scale(1.05)' }
-                  }}
+                  aria-label={brandName}
+                  sx={{ display: 'flex', alignItems: 'center', gap: 1.5, textDecoration: 'none', color: '#fff', flexShrink: 0 }}
               >
-                <Box sx={{
-                  width: { xs: 40, sm: 45, lg: 52 }, // Менший розмір для зовсім малих екранів
-                  height: { xs: 40, sm: 45, lg: 52 },
-                  position: 'relative', // Важливо для layout="fill" або якісного scaling
-                }}>
-                  <Image
-                      src={headerLogo}
-                      alt="Lyceum Logo"
-                      fill // Використовуємо fill для кращого контролю контейнером
-                      style={{ objectFit: 'contain' }}
-                      priority
-                  />
+                <Box sx={{ width: { xs: 40, lg: 46 }, height: { xs: 40, lg: 46 }, position: 'relative', borderRadius: '12px', overflow: 'hidden', bgcolor: '#fff' }}>
+                  <Image src={headerLogo} alt="" fill sizes="46px" style={{ objectFit: 'contain' }} priority />
+                </Box>
+                <Box sx={{ display: { xs: 'none', sm: 'block' }, [MQ_DESKTOP_NARROW]: { display: 'none' }, lineHeight: 1.1 }}>
+                  <Box sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { sm: 16, xl: 17 }, letterSpacing: '-0.01em' }}>{brandName}</Box>
+                  <Box sx={{ fontSize: 12.5, color: alpha('#fff', 0.65), mt: 0.4 }}>{brandSub}</Box>
                 </Box>
               </Box>
 
               {/* Desktop Навігація */}
-              {!isMobile && (
-                  <Box sx={{ display: 'flex', gap: { lg: 3, xl: 5 }, alignItems: 'center', mx: 2 }}>
-                    {navStructure.map((item, idx) => (
+                  <Box component="nav" aria-label={isEn ? 'Main' : 'Головне меню'} sx={{ display: 'flex', [MQ_MOBILE]: { display: 'none' }, gap: 0.25, alignItems: 'center' }}>
+                    {navStructure.map((item, idx) => {
+                      const active = isActive(item);
+                      return (
                         <Box
                             key={idx}
                             sx={{
                               position: 'relative',
-                              py: 3,
-                              '&:hover .dropdown-box': { display: 'block', opacity: 1, transform: 'translateY(0)' }
+                              // focus-within: dropdown also opens from keyboard (Tab) and on tap
+                              '&:hover .dropdown-box, &:focus-within .dropdown-box': { visibility: 'visible', opacity: 1, transform: 'translateY(0)' },
+                              '&:hover .chev, &:focus-within .chev': { transform: 'rotate(180deg)' }
                             }}
                         >
-                          <Typography
-                              component={item.href ? Link : 'div'}
-                              href={item.href || '#'}
+                          <Box
+                              component={item.href ? Link : 'button'}
+                              href={item.href}
+                              type={item.href ? undefined : 'button'}
+                              aria-haspopup={item.sub ? 'true' : undefined}
+                              aria-current={item.href && active ? 'page' : undefined}
                               sx={{
-                                color: '#fff',
+                                display: 'flex', alignItems: 'center', gap: 0.25,
+                                color: active ? '#fff' : alpha('#fff', 0.8),
+                                background: active ? alpha('#fff', 0.1) : 'none',
+                                border: 0,
+                                font: 'inherit',
                                 textDecoration: 'none',
-                                fontSize: { lg: '15px', xl: '20px' },
-                                fontWeight: 500,
+                                fontSize: 14,
+                                fontWeight: active ? 700 : 500,
                                 cursor: 'pointer',
-                                textAlign: 'center',
-                                transition: '0.2s',
-                                '&:hover': { color: alpha('#fff', 0.8) }
+                                px: 1.1, py: 1,
+                                borderRadius: 999,
+                                whiteSpace: 'nowrap',
+                                transition: 'background 0.2s, color 0.2s',
+                                position: 'relative',
+                                '&:hover': { color: '#fff', background: alpha('#fff', 0.08) },
+                                '&::after': active ? {
+                                  content: '""', position: 'absolute', left: '50%', bottom: -7, width: 6, height: 6,
+                                  borderRadius: '50%', background: brand.sun, transform: 'translateX(-50%)'
+                                } : {}
                               }}
                           >
                             {item.title}
-                          </Typography>
+                            {item.sub && <ExpandMore className="chev" sx={{ fontSize: 18, opacity: 0.7, transition: 'transform 0.2s' }} />}
+                          </Box>
 
                           {item.sub && (
                               <Box
                                   className="dropdown-box"
                                   sx={{
-                                    display: 'none',
+                                    visibility: 'hidden',
+                                    opacity: 0,
+                                    transform: 'translateY(6px)',
                                     position: 'absolute',
-                                    top: '80%',
-                                    // Якщо це один з останніх двох пунктів, притискаємо до правого краю
-                                    ...(idx >= navStructure.length - 2 ? {
-                                      right: 0,
-                                      left: 'auto',
-                                      transform: 'translateY(10px)',
-                                    } : {
-                                      left: '30%',
-                                      transform: 'translateX(-50%) translateY(10px)',
-                                    }),
+                                    top: 'calc(100% + 12px)',
+                                    ...(idx >= navStructure.length - 2 ? { right: 0 } : { left: 0 }),
                                     background: '#fff',
-                                    minWidth: 250,
-                                    borderRadius: 2,
-                                    boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
-                                    py: 1,
+                                    minWidth: 280,
+                                    borderRadius: '16px',
+                                    border: `1px solid ${brand.line}`,
+                                    boxShadow: `0 24px 48px ${alpha(brand.ink, 0.18)}`,
+                                    p: 1,
                                     zIndex: 100,
-                                    transition: '0.3s opacity ease, 0.3s transform ease',
-                                    // Додаємо невидимий "місток", щоб мишка не втрачала фокус при переході
-                                    '&::before': {
-                                      content: '""',
-                                      position: 'absolute',
-                                      top: -20,
-                                      left: 0,
-                                      right: 0,
-                                      height: 20,
-                                    }
+                                    transition: 'opacity 0.18s ease, transform 0.18s ease, visibility 0.18s',
+                                    // Невидимий "місток", щоб мишка не втрачала фокус при переході
+                                    '&::before': { content: '""', position: 'absolute', top: -14, left: 0, right: 0, height: 14 }
                                   }}
                               >
-                                {item.sub.map((subItem, sIdx) => (
+                                {item.sub.map((subItem, sIdx) => {
+                                  const subActive = !subItem.external && pathname?.startsWith(subItem.href);
+                                  return (
                                     <Box
                                         key={sIdx}
                                         component={Link}
                                         href={subItem.href}
-                                        target={subItem.external ? "_blank" : "_self"}
+                                        target={subItem.external ? "_blank" : undefined}
+                                        rel={subItem.external ? "noopener noreferrer" : undefined}
+                                        aria-current={subActive ? 'page' : undefined}
                                         sx={{
-                                          display: 'block',
-                                          px: 3,
-                                          py: 1.2,
-                                          color: '#182ba1',
+                                          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2,
+                                          px: 1.75, py: 1.1,
+                                          borderRadius: '10px',
+                                          color: brand.text,
                                           textDecoration: 'none',
-                                          fontSize: '14px',
-                                          fontWeight: 500,
-                                          whiteSpace: 'nowrap', // Щоб текст не переносився
-                                          '&:hover': { background: '#f8f9fa', color: '#f97316' }
+                                          fontSize: 14.5,
+                                          fontWeight: subActive ? 700 : 500,
+                                          whiteSpace: 'nowrap',
+                                          transition: 'background 0.15s, color 0.15s',
+                                          '&:hover, &:focus-visible': { background: brand.paper, color: brand.royal },
+                                          '&[aria-current="page"]': { color: brand.sun, background: alpha(brand.sun, 0.08) }
                                         }}
                                     >
                                       {subItem.label}
+                                      {subItem.external && <OpenInNewRounded sx={{ fontSize: 15, opacity: 0.5 }} />}
                                     </Box>
-                                ))}
+                                  );
+                                })}
                               </Box>
                           )}
                         </Box>
-                    ))}
+                      );
+                    })}
                   </Box>
-              )}
 
-              {/* Перемикач мови та Бургер */}
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 2 } }}>
-
-                {/* Перемикач мови як інтерактивна кнопка */}
-                <IconButton
+              {/* Перемикач мови та бургер */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
+                <Box
+                    component="button"
+                    type="button"
                     onClick={() => changeLanguage(locale === "uk" ? "en" : "uk")}
+                    aria-label={locale === "uk" ? "Switch to English" : "Перейти на українську"}
                     sx={{
-                      p: 0.5,
-                      borderRadius: 2,
-                      bgcolor: alpha('#fff', 0.1),
-                      '&:hover': { bgcolor: alpha('#fff', 0.2) },
-                      width: { xs: 32, sm: 40 },
-                      height: { xs: 32, sm: 40 },
+                      display: 'flex', alignItems: 'center', gap: 0.75,
+                      height: 38, px: 1.5,
+                      borderRadius: 999,
+                      border: `1px solid ${alpha('#fff', 0.22)}`,
+                      background: 'transparent',
+                      color: '#fff', font: 'inherit', fontSize: 13.5, fontWeight: 700, letterSpacing: '0.02em',
+                      cursor: 'pointer',
+                      transition: 'background 0.2s, border-color 0.2s',
+                      '&:hover': { background: alpha('#fff', 0.08), borderColor: alpha('#fff', 0.45) }
                     }}
                 >
-                  <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image
-                        src={locale === "uk" ? engIcon : ukrIcon}
-                        alt="Change Language"
-                        fill
-                        style={{ objectFit: 'contain', padding: '2px' }}
-                    />
+                  <Box sx={{ position: 'relative', width: 20, height: 20 }}>
+                    <Image src={locale === "uk" ? engIcon : ukrIcon} alt="" fill sizes="20px" style={{ objectFit: 'contain' }} />
                   </Box>
-                </IconButton>
+                  {locale === "uk" ? "EN" : "UA"}
+                </Box>
 
-                {isMobile && (
-                    <IconButton
-                        onClick={handleDrawerToggle}
-                        sx={{
-                          color: '#fff',
-                          ml: { xs: 0, sm: 1 },
-                          p: { xs: 0.5, sm: 1 }
-                        }}
-                    >
-                      <MenuIcon sx={{ fontSize: { xs: 30, sm: 35 } }} />
-                    </IconButton>
-                )}
+                <IconButton
+                    onClick={handleDrawerToggle}
+                    aria-label={locale === "uk" ? "Відкрити меню" : "Open menu"}
+                    aria-expanded={mobileOpen}
+                    sx={{ display: 'none', [MQ_MOBILE]: { display: 'inline-flex' }, color: '#fff', border: `1px solid ${alpha('#fff', 0.22)}`, width: 42, height: 42 }}
+                >
+                  <MenuIcon />
+                </IconButton>
               </Box>
             </Toolbar>
           </Container>
@@ -293,29 +247,30 @@ const Header = () => {
             anchor="right"
             open={mobileOpen}
             onClose={handleDrawerToggle}
-            PaperProps={{
-              sx: { width: '85%', maxWidth: 360, background: '#182ba1', color: '#fff' }
-            }}
+            slotProps={{ paper: { sx: { width: '88%', maxWidth: 380, background: brand.ink, color: '#fff' } } }}
         >
-          <Box sx={{ p: 2, display: 'flex', justifyContent: 'flex-end' }}>
-            <IconButton onClick={handleDrawerToggle} sx={{ color: '#fff' }}>
-              <CloseIcon fontSize="large" />
+          <Box sx={{ px: 2.5, py: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${alpha('#fff', 0.08)}` }}>
+            <Box sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17 }}>{brandName}</Box>
+            <IconButton onClick={handleDrawerToggle} aria-label={locale === "uk" ? "Закрити меню" : "Close menu"} sx={{ color: '#fff' }}>
+              <CloseIcon />
             </IconButton>
           </Box>
 
-          <List sx={{ pt: 0, px: 2 }}>
-            {navStructure.map((item, idx) => (
-                <Box key={idx} sx={{ mb: 0.5 }}>
+          <List component="nav" sx={{ pt: 1, px: 1.5 }}>
+            {navStructure.map((item, idx) => {
+              const active = isActive(item);
+              return (
+                <Box key={idx}>
                   <ListItem disablePadding>
                     <ListItemButton
                         component={item.href ? Link : 'div'}
                         href={item.href}
                         onClick={item.sub ? () => toggleMobileSubmenu(idx) : handleDrawerToggle}
-                        sx={{ borderRadius: 2, py: 1.5 }}
+                        sx={{ borderRadius: '12px', py: 1.4, ...(active && { background: alpha('#fff', 0.08) }) }}
                     >
                       <ListItemText
                           primary={item.title}
-                          primaryTypographyProps={{ fontSize: '16px', fontWeight: 600 }}
+                          slotProps={{ primary: { sx: { fontSize: 16, fontWeight: active ? 700 : 600 } } }}
                       />
                       {item.sub && (openMobileSubmenu[idx] ? <ExpandLess /> : <ExpandMore />)}
                     </ListItemButton>
@@ -323,32 +278,35 @@ const Header = () => {
 
                   {item.sub && (
                       <Collapse in={openMobileSubmenu[idx]} timeout="auto" unmountOnExit>
-                        <List component="div" disablePadding sx={{ background: alpha('#fff', 0.05), borderRadius: 2, mt: 0.5 }}>
+                        <List component="div" disablePadding sx={{ ml: 2, pl: 1, borderLeft: `2px solid ${alpha('#fff', 0.12)}`, mb: 1 }}>
                           {item.sub.map((subItem, sIdx) => (
                               <ListItemButton
                                   key={sIdx}
                                   component={Link}
                                   href={subItem.href}
-                                  target={subItem.external ? "_blank" : "_self"}
+                                  target={subItem.external ? "_blank" : undefined}
+                                  rel={subItem.external ? "noopener noreferrer" : undefined}
                                   onClick={handleDrawerToggle}
-                                  sx={{ pl: 4, py: 1 }}
+                                  selected={!subItem.external && pathname?.startsWith(subItem.href)}
+                                  sx={{ borderRadius: '10px', py: 0.9, '&.Mui-selected': { bgcolor: alpha(brand.sun, 0.18), color: '#fff' } }}
                               >
                                 <ListItemText
                                     primary={subItem.label}
-                                    primaryTypographyProps={{ fontSize: '14px', opacity: 0.9 }}
+                                    slotProps={{ primary: { sx: { fontSize: 14.5, opacity: 0.9 } } }}
                                 />
+                                {subItem.external && <OpenInNewRounded sx={{ fontSize: 15, opacity: 0.5 }} />}
                               </ListItemButton>
                           ))}
                         </List>
                       </Collapse>
                   )}
-                  <Divider sx={{ borderColor: alpha('#fff', 0.1), my: 0.5 }} />
                 </Box>
-            ))}
+              );
+            })}
           </List>
         </Drawer>
         {/* Spacer щоб контент не заїжджав під хедер */}
-        <Box sx={{ height: { xs: 70, lg: 80 } }} />
+        <Box sx={{ height: HEADER_H }} />
       </>
   );
 };

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
     TextField, InputAdornment, Pagination
@@ -9,6 +10,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText.tsx";
 
@@ -91,28 +93,14 @@ export default function StudentsPage() {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-            {/* HERO */}
-            <Box sx={{
-                position: 'relative', py: { xs: 10, md: 15 },
-                background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-                color: '#fff', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)'
-            }}>
-                <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "'Montserrat Alternates', sans-serif", mb: 2, textTransform: 'uppercase' }}>
-                        {l(staticData.section?.titleUk, staticData.section?.titleEn) || "STUDENTS"}
-                    </Typography>
-                    <Typography sx={{ maxWidth: '700px', fontSize: '1.2rem', opacity: 0.9, fontWeight: 500 }}>
-                        {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                    </Typography>
-                </Container>
-            </Box>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
 
             <Container maxWidth="lg" sx={{ mt: -6, position: 'relative', zIndex: 10 }}>
                 {/* Зовнішні ресурси */}
                 <Grid container spacing={2} sx={{ mb: 8 }}>
                     {staticData.externalLinks.map((link) => (
-                        <Grid key={link.id} item xs={12} sm={6} md={4}>
-                            <Paper component="a" href={link.url} target="_blank" sx={{
+                        <Grid size={{xs: 12, sm: 6, md: 4}} key={link.id}>
+                            <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={{
                                 p: 3, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 2,
                                 textDecoration: 'none', border: '1px solid #e2e8f0', transition: '0.3s',
                                 '&:hover': { bgcolor: '#182BA1', '& *': { color: '#fff' }, transform: 'translateY(-3px)' }
@@ -126,8 +114,8 @@ export default function StudentsPage() {
 
                 {/* Пошук та заголовок */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
-                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Information"}
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
+                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || (isEn ? "Information for students" : "Інформація для учнів")}
                     </Typography>
                     <TextField
                         size="small"
@@ -150,7 +138,7 @@ export default function StudentsPage() {
                     <>
                         <Grid container spacing={3}>
                             {articles.map((item) => (
-                                <Grid key={item.id} item xs={12} md={6}>
+                                <Grid size={{xs: 12, md: 6}} key={item.id}>
                                     <Paper sx={{ p: 4, height: '100%', borderRadius: 6, border: '1px solid #e2e8f0', boxShadow: 'none', transition: '0.4s', '&:hover': { transform: 'translateY(-5px)', boxShadow: '0 12px 30px rgba(0,0,0,0.08)' } }}>
                                         <Box sx={{ display: 'flex', gap: 2, mb: 2, alignItems: 'center' }}>
                                             <MenuBookIcon sx={{ color: '#182BA1' }} />
@@ -161,7 +149,7 @@ export default function StudentsPage() {
                                             <Box sx={{ mt: 'auto', pt: 2 }}>
                                                 <Grid container spacing={1}>
                                                     {item.photoGallery.slice(0, 2).map((img, i) => (
-                                                        <Grid key={i} item xs={6}>
+                                                        <Grid size={{xs: 6}} key={i}>
                                                             <Box sx={{ position: 'relative', height: 140, borderRadius: 3, overflow: 'hidden' }}>
                                                                 <Image src={img} alt="" fill style={{ objectFit: 'cover' }} />
                                                             </Box>
@@ -176,9 +164,7 @@ export default function StudentsPage() {
                         </Grid>
 
                         {articles.length === 0 && (
-                            <Typography sx={{ textAlign: 'center', py: 10, color: 'text.secondary' }}>
-                                {isEn ? "No information found" : "Інформацію не знайдено"}
-                            </Typography>
+                            <EmptyState title={isEn ? "No information found" : "Інформацію не знайдено"} />
                         )}
 
                         {totalArticles > itemsPerPage && (

@@ -1,67 +1,66 @@
 'use client';
 import { Box, Typography } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import Link from "next/link";
+import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
+import { brand } from "@/theme";
 
-export default function FunctionCard({ href, image, title, onClick }) {
-    const Wrapper = href ? Link : "div";
+export default function FunctionCard({ href, image, title, desc, external, big = false, sx }) {
+    // Newspaper link loads async; until then render a non-interactive card
+    const Wrapper = !href ? "div" : external ? "a" : Link;
 
     return (
         <Box
-            onClick={onClick}
             component={Wrapper}
             href={href || undefined}
+            {...(external && href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             sx={{
                 position: "relative",
                 display: "block",
-                height: { xs: 280, md: 350 },
-                width: "100%",
-                borderRadius: 8,
+                minHeight: { xs: 220, md: big ? "100%" : 230 },
+                borderRadius: "24px",
                 overflow: "hidden",
-                cursor: "pointer",
                 textDecoration: "none",
-                zIndex: 1, // Щоб не "провалювалася" під фон
-                transition: "0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                "&:hover": {
-                    transform: "translateY(-10px)",
-                    boxShadow: "0 20px 40px rgba(12, 24, 101, 0.25)"
-                },
-                "&:hover .card-img": { transform: "scale(1.1)" }
+                isolation: "isolate",
+                bgcolor: brand.ink,
+                "&:hover .card-img, &:focus-visible .card-img": { transform: "scale(1.06)" },
+                "&:hover .card-arrow, &:focus-visible .card-arrow": { transform: "rotate(45deg)", bgcolor: brand.sun, color: brand.ink },
+                ...sx,
             }}
         >
             {image && (
                 <Image
                     src={image}
-                    alt={title}
+                    alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 1172px"
-                    style={{ objectFit: 'cover', transition: '0.8s' }}
+                    sizes={big ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 100vw, 25vw"}
                     className="card-img"
-                    priority={title === "virtualTour"} // Пріоритет для головної картки
+                    style={{ objectFit: "cover", transition: "transform 0.8s cubic-bezier(.2,.7,.2,1)", zIndex: -1 }}
+                    priority={big}
                 />
             )}
+            <Box sx={{
+                position: "absolute", inset: 0, zIndex: -1,
+                background: `linear-gradient(to top, ${brand.ink} 0%, rgba(11,26,92,0.75) 35%, rgba(11,26,92,0.05) 75%)`,
+            }} />
 
-            <Box
-                className="card-overlay"
-                sx={{
-                    position: "absolute",
-                    inset: 0,
-                    zIndex: 2,
-                    background: "linear-gradient(to top, rgba(12, 24, 101, 0.9) 0%, transparent 60%)",
-                    display: "flex",
-                    alignItems: "flex-end",
-                    p: { xs: 3, md: 5 },
-                }}
-            >
-                <Typography sx={{
-                    color: "#fff",
-                    fontSize: { xs: 22, md: 32 },
-                    fontWeight: 800,
-                    fontFamily: "Montserrat Alternates",
-                    lineHeight: 1.2
-                }}>
+            <Box className="card-arrow" sx={{
+                position: "absolute", top: 16, right: 16, width: 42, height: 42, borderRadius: "50%",
+                display: "grid", placeItems: "center", bgcolor: "rgba(255,255,255,0.92)", color: brand.ink,
+                transition: "transform 0.3s, background 0.3s, color 0.3s",
+            }}>
+                <ArrowOutwardRounded sx={{ fontSize: 22 }} />
+            </Box>
+
+            <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, p: { xs: 2.5, md: big ? 4 : 3 } }}>
+                <Typography variant={big ? "h3" : "h5"} component="h3" sx={{ color: "#fff", mb: desc ? 0.75 : 0 }}>
                     {title}
                 </Typography>
+                {desc && (
+                    <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: big ? 16 : 14.5, lineHeight: 1.5, maxWidth: 420 }}>
+                        {desc}
+                    </Typography>
+                )}
             </Box>
         </Box>
     );

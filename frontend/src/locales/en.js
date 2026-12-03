@@ -1,5 +1,22 @@
 const en = {
     home: {
+        loading: "Loading...",
+        noFaqs: "No questions yet.",
+        heroTour: "Virtual tour",
+        heroNews: "Lyceum news",
+        readFull: "Read more",
+        collapse: "Show less",
+        latestNews: "Latest news",
+        allNews: "All news",
+        statsTitle: "The lyceum in numbers",
+        faqLead: "Answers to what parents and students ask most often.",
+        faqMissing: "Didn't find an answer?",
+        faqWrite: "Write to us",
+        tourDesc: "Walk through the lyceum's halls and classrooms from home.",
+        testsDesc: "Find out which study profile suits you best.",
+        paperDesc: "The school newspaper: events, stories and student work.",
+        faqDesc: "Shifts, uniform, languages and admission in brief.",
+        welcome: "Welcome!",
         usefulFunctions: "Useful website features",
         recommendTry: "We recommend trying them!",
         virtualTour: "Virtual Tour",
@@ -10,10 +27,13 @@ const en = {
         teachersCount: "teachers currently work at the lyceum",
         flexWinners: "winners of the FLEX national exchange program",
         examResults: "students scored 200 points on NMT/ZNO",
-        faqTitle: "FAQ (Frequently Asked Questions)",
+        faqTitle: "Frequently asked questions",
     },
 
     virtual: {
+        currentLocation: "Current location",
+        clickAvailableTransitions: "Click an available passage",
+        virtualTourTitle: "Virtual tour",
         virtualTourSubtitle: "Explore our lyceum without leaving home",
         photo: "Photo",
         of: "of",
@@ -120,6 +140,7 @@ const en = {
 
 
     visiting: {
+        inDepthEnglishStudy: "in-depth study of English",
         ourCardTitle: "Our Business Card",
         teachersTeamAlt: "Teachers Team",
         locationLubnyPoltava: "Lubny, Poltava region",
@@ -282,6 +303,8 @@ const en = {
     },
 
     anti: {
+        loadingArticles: "Loading articles...",
+        viewDocument: "View document",
         antiBullying: "Anti-bullying",
         schoolChatbot: "School chatbot",
         chatbotHashtag: "#AboutBullying",

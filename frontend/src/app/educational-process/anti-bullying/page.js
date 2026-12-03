@@ -1,7 +1,8 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, Grid, Paper,
     Button, CircularProgress, Stack, TextField, InputAdornment, IconButton, Pagination
@@ -12,7 +13,7 @@ import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 
-import firebird3 from '@/assets/photos/firebird/firebird3.png';
+import PageHeader from '@/components/shared/PageHeader';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
 
@@ -114,35 +115,8 @@ export default function Antibullying() {
     return (
         <Box sx={{minHeight: '100vh', bgcolor: '#F5F7FA', pb: 10}}>
 
-            {/* 1. HERO SECTION */}
-            <Box sx={{
-                position: 'relative', mb: 6, p: {xs: 4, md: 10}, overflow: 'hidden',
-                background: 'linear-gradient(180deg, rgba(24, 43, 161, 0.08) 0%, rgba(245,247,250,0) 100%)',
-                display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'
-            }}>
-                <Typography variant="h1" sx={{
-                    fontFamily: 'Montserrat Alternates, sans-serif', fontWeight: 900,
-                    fontSize: {xs: '32px', md: '52px'}, color: '#182BA1', zIndex: 2, mb: 2
-                }}>
-                    {l(staticData.section?.titleUk, staticData.section?.titleEn) || t("antiBullying")}
-                </Typography>
-                <Box sx={{width: 80, height: 4, bgcolor: '#f97316', mb: 3, borderRadius: 2, zIndex: 2}}/>
-                <Typography sx={{maxWidth: '800px', color: '#475569', zIndex: 2, fontSize: '1.1rem', lineHeight: 1.8}}>
-                    {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                </Typography>
-                <Box sx={{
-                    position: 'absolute',
-                    top: '10%',
-                    right: '-5%',
-                    width: {xs: '200px', md: '350px'},
-                    opacity: 0.1,
-                    zIndex: 1
-                }}>
-                    <Image src={firebird3} alt="" priority style={{width: '100%', height: 'auto'}}/>
-                </Box>
-            </Box>
-
-            <Container maxWidth="lg" sx={{position: 'relative', zIndex: 2}}>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn) || t("antiBullying")} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
+            <Container maxWidth="lg" sx={{position: 'relative', zIndex: 2, pt: {xs: 4, md: 6}}}>
 
                 {/* 2. CHATBOT CARD */}
                 <Paper
@@ -152,11 +126,12 @@ export default function Antibullying() {
                         borderRadius: 8,
                         mb: 10,
                         color: '#fff',
-                        background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+                        // navy card: white text on orange failed contrast
+                        background: 'linear-gradient(135deg, #0B1A5C 0%, #1E33B5 100%)',
                         position: 'relative',
                         overflow: 'hidden',
                         textAlign: 'center',
-                        boxShadow: '0 20px 40px rgba(234, 88, 12, 0.2)',
+                        boxShadow: '0 20px 40px rgba(11, 26, 92, 0.2)',
                     }}
                 >
                     <Stack
@@ -174,13 +149,13 @@ export default function Antibullying() {
                                 gap: 2,
                             }}
                         >
-                            <SmartToyIcon sx={{fontSize: 50}}/>
+                            <SmartToyIcon sx={{fontSize: 50, color: '#FFB547'}}/>
 
                             <Typography
                                 variant="h3"
                                 sx={{
                                     fontWeight: 900,
-                                    fontFamily: 'Montserrat Alternates',
+                                    fontFamily: "var(--font-main)",
                                     textAlign: 'center',
                                     fontSize: {xs: '1.8rem', md: '2.5rem'},
                                 }}
@@ -229,7 +204,7 @@ export default function Antibullying() {
 
                 <Grid container spacing={6}>
                     {/* 3. EXTERNAL LINKS */}
-                    <Grid item size={{xs: 12, md: 4}}>
+                    <Grid size={{xs: 12, md: 4}}>
                         <Box sx={{position: 'sticky', top: 100}}>
                             <Typography variant="h4" sx={{
                                 fontWeight: 900,
@@ -243,7 +218,7 @@ export default function Antibullying() {
                             </Typography>
                             <Stack spacing={2}>
                                 {staticData.externalLinks.map((link) => (
-                                    <Paper key={link.id} component="a" href={link.url} target="_blank"
+                                    <Paper key={link.id} component="a" href={link.url} target="_blank" rel="noopener noreferrer"
                                            sx={{
                                                p: 3,
                                                borderRadius: 4,
@@ -267,7 +242,7 @@ export default function Antibullying() {
                     </Grid>
 
                     {/* 4. DYNAMIC ARTICLES */}
-                    <Grid item size={{xs: 12, md: 8}}>
+                    <Grid size={{xs: 12, md: 8}}>
                         <Box id="articles-section">
                             <TextField
                                 fullWidth placeholder={t('searchPlaceholder') || "Пошук статтей..."}
@@ -299,7 +274,7 @@ export default function Antibullying() {
                                         />
                                     ))}
                                     {articles.length === 0 &&
-                                        <Typography sx={{textAlign: 'center', py: 5}}>Нічого не знайдено</Typography>}
+                                        <EmptyState title={"Нічого не знайдено"} />}
                                 </Stack>
                             )}
 

@@ -10,6 +10,7 @@ import {
     TimerOutlined, HelpOutline, SchoolOutlined, Replay,
     HomeOutlined, CheckCircleOutline, KeyboardArrowRight
 } from "@mui/icons-material";
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from "@/contexts/TranslationProvider.jsx";
 import RichText from "@/components/shared/RichText.tsx";
 
@@ -114,30 +115,15 @@ const ProfileTests = () => {
     if (!testStarted) {
         return (
             <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC' }}>
-                <Box sx={{
-                    py: { xs: 8, md: 12 },
-                    background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-                    color: '#fff',
-                    clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)',
-                    textAlign: 'center',
-                }}>
-                    <Container>
-                        <Typography variant="h2" sx={{ fontWeight: 900, mb: 2, fontFamily: "'Montserrat Alternates', sans-serif" }}>
-                            {t("profileTestsTitle")} <span style={{ color: '#f97316' }}>TEST</span>
-                        </Typography>
-                        <Typography variant="h6" sx={{ opacity: 0.9, fontWeight: 400, maxWidth: 600, mx: 'auto' }}>
-                            {t("profileTestsSubtitle")}
-                        </Typography>
-                    </Container>
-                </Box>
+                <PageHeader title={t("profileTestsTitle")} lead={t("profileTestsSubtitle")} />
 
-                <Container maxWidth="md" sx={{ mt: 10, pb: 10 }}>
+                <Container maxWidth="md" sx={{ mt: { xs: 4, md: 6 }, pb: 10 }}>
                     <Grid container spacing={3} sx={{ mb: 6 }}>
                         {[
                             { icon: <TimerOutlined sx={{ color: '#f97316' }} />, title: t("timeToComplete"), sub: t("timeToCompleteSubtitle") },
                             { icon: <SchoolOutlined color="success" />, title: t("accurateRecommendation"), sub: t("accurateRecommendationSubtitle") }
                         ].map((item, i) => (
-                            <Grid item size={{xs: 12, md: 6}} key={i}>
+                            <Grid size={{xs: 12, md: 6}} key={i}>
                                 <Paper sx={{ p: 3, textAlign: 'center', borderRadius: 6, height: '100%', border: '1px solid #e2e8f0' }}>
                                     <Box sx={{ mb: 2 }}>{item.icon}</Box>
                                     <Typography variant="subtitle1" fontWeight={800}>{item.title}</Typography>
@@ -190,7 +176,7 @@ const ProfileTests = () => {
                             ) : (
                                 <>
                                     <Typography variant="h6" color="text.secondary" fontWeight={700}>{t("yourResult")}</Typography>
-                                    <Typography variant="h2" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontFamily: "'Montserrat Alternates', sans-serif" }}>
+                                    <Typography variant="h2" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontFamily: "var(--font-main)" }}>
                                         {getLangField(showResult, 'name')}
                                     </Typography>
 

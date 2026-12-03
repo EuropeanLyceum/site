@@ -1,135 +1,102 @@
 'use client';
 
-import { Box, Typography, Button, alpha, Chip } from "@mui/material";
-import Image from "next/image";
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import { Box, Typography, Button, alpha } from "@mui/material";
+import Image from '@/components/shared/SafeImage';
+import CalendarMonthRounded from '@mui/icons-material/CalendarMonthRounded';
+import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
+import PhotoLibraryRounded from '@mui/icons-material/PhotoLibraryRounded';
 import RichText from "@/components/shared/RichText";
+import { brand } from "@/theme";
 
 export default function UndefinedNewsCard({ item, locale, t, isExpanded, onReadMore, onImageClick }) {
     if (!item) return null;
 
-    const localized = {
-        title: locale === "en" ? (item.titleEn || item.title || "No title") : (item.title || "Без заголовка"),
-        text: locale === "en" ? (item.textEn || item.text || "") : (item.text || "")
-    };
+    const isEn = locale === "en";
+    const title = isEn ? (item.titleEn || item.title || "No title") : (item.title || "Без заголовка");
+    const text = isEn ? (item.textEn || item.text || "") : (item.text || "");
 
-    const photos = Array.isArray(item.images) ? item.images : [];
+    const photos = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
     const hasPhotos = photos.length > 0;
-    const displayImages = isExpanded ? photos.slice(0, 3) : photos.slice(0, 1);
+    const thumbs = isExpanded ? photos.slice(1, 7) : [];
+    const openLabel = (i) => (isEn ? `Open photo ${i + 1} of ${photos.length}` : `Відкрити фото ${i + 1} з ${photos.length}`);
 
     return (
-        <Box sx={{
-            my: 3, mx: "auto",
-            display: 'flex',
-            flexDirection: { xs: hasPhotos ? 'column-reverse' : 'column', md: 'row' },
-            background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
-            borderRadius: { xs: 6, md: 8 },
+        <Box component="article" sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: hasPhotos ? 'minmax(0, 5fr) minmax(0, 7fr)' : '1fr' },
+            bgcolor: '#fff',
+            border: `1px solid ${brand.line}`,
+            borderRadius: '22px',
             overflow: 'hidden',
-            boxShadow: '0 20px 50px rgba(12, 24, 101, 0.15)',
-            transition: 'all 0.5s ease',
-            width: '100%',
-            '&:hover': { transform: { md: 'translateY(-4px)' } }
+            transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
+            '&:hover': { borderColor: alpha(brand.royal, 0.25), boxShadow: `0 18px 40px ${alpha(brand.ink, 0.08)}` }
         }}>
-            <Box sx={{
-                width: { xs: '100%', md: hasPhotos ? '60%' : '100%' },
-                p: { xs: 3, sm: 4, md: 6 },
-                display: 'flex',
-                flexDirection: 'column',
-            }}>
-                {/* Дата */}
+            {hasPhotos && (
+                <Box
+                    component="button"
+                    type="button"
+                    onClick={() => onImageClick?.(photos, 0)}
+                    aria-label={openLabel(0)}
+                    sx={{
+                        position: 'relative', display: 'block', width: '100%', border: 0, p: 0, cursor: 'zoom-in',
+                        minHeight: { xs: 220, sm: 280, md: '100%' }, bgcolor: brand.paper, overflow: 'hidden',
+                        '&:hover img, &:focus-visible img': { transform: 'scale(1.04)' }
+                    }}
+                >
+                    <Image src={photos[0]} alt="" fill sizes="(max-width: 900px) 100vw, 40vw"
+                           style={{ objectFit: 'cover', transition: 'transform 0.6s ease' }} />
+                    {photos.length > 1 && (
+                        <Box sx={{
+                            position: 'absolute', right: 12, bottom: 12, display: 'flex', alignItems: 'center', gap: 0.5,
+                            px: 1.25, py: 0.5, borderRadius: 999, bgcolor: alpha(brand.ink, 0.75), color: '#fff', fontSize: 13, fontWeight: 600
+                        }}>
+                            <PhotoLibraryRounded sx={{ fontSize: 16 }} /> {photos.length}
+                        </Box>
+                    )}
+                </Box>
+            )}
+
+            <Box sx={{ p: { xs: 3, sm: 4, md: 5 }, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 {item.date && (
-                    <Box sx={{ mb: 2 }}>
-                        <Chip
-                            icon={<CalendarTodayIcon sx={{ fontSize: '14px !important', color: '#f97316 !important' }} />}
-                            label={item.date}
-                            sx={{
-                                bgcolor: alpha('#fff', 0.1),
-                                color: '#fff',
-                                fontWeight: 600,
-                                border: `1px solid ${alpha('#fff', 0.1)}`
-                            }}
-                        />
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, color: 'text.secondary', fontSize: 14, fontWeight: 500, mb: 1.5 }}>
+                        <CalendarMonthRounded sx={{ fontSize: 18, color: brand.sun }} />
+                        <time>{item.date}</time>
                     </Box>
                 )}
 
-                {/* Заголовок */}
-                <Typography variant="h3" sx={{
-                    fontSize: { xs: 22, md: 32 },
-                    color: '#fff',
-                    fontWeight: 800,
-                    mb: 2,
-                    lineHeight: 1.2,
-                    fontFamily: "'Montserrat Alternates', sans-serif"
-                }}>
-                    {localized.title}
+                <Typography variant="h3" component="h2" sx={{ color: brand.ink, mb: 1.5, fontSize: { xs: 22, md: 26 } }}>
+                    {title}
                 </Typography>
 
-                {/* Контент через RichText */}
                 <RichText
-                    html={localized.text}
+                    html={text}
                     clamp={isExpanded ? undefined : 3}
-                    sx={{
-                        fontSize: { xs: 15, md: 17 },
-                        color: alpha('#fff', 0.85),
-                        mb: 4,
-                    }}
+                    sx={{ fontSize: { xs: 16, md: 17 }, color: brand.muted, lineHeight: 1.65, mb: 3 }}
                 />
+
+                {thumbs.length > 0 && (
+                    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 1, mb: 3 }}>
+                        {thumbs.map((img, i) => (
+                            <Box key={img + i} component="button" type="button" onClick={() => onImageClick?.(photos, i + 1)} aria-label={openLabel(i + 1)}
+                                 sx={{ position: 'relative', aspectRatio: '1', border: 0, p: 0, borderRadius: '12px', overflow: 'hidden', cursor: 'zoom-in', bgcolor: brand.paper }}>
+                                <Image src={img} alt="" fill sizes="120px" style={{ objectFit: 'cover' }} />
+                            </Box>
+                        ))}
+                    </Box>
+                )}
 
                 <Box sx={{ mt: 'auto' }}>
                     <Button
                         onClick={() => onReadMore?.(item.id)}
-                        variant="contained"
-                        sx={{
-                            px: 4, py: 1.2,
-                            bgcolor: isExpanded ? alpha('#fff', 0.1) : '#f97316',
-                            color: '#fff',
-                            borderRadius: 3,
-                            fontWeight: 700,
-                            textTransform: 'none',
-                            '&:hover': {
-                                bgcolor: isExpanded ? '#fff' : '#ea580c',
-                                color: isExpanded ? '#0c1865' : '#fff'
-                            }
-                        }}
+                        variant={isExpanded ? 'outlined' : 'contained'}
+                        color={isExpanded ? 'primary' : 'secondary'}
+                        aria-expanded={isExpanded}
+                        endIcon={<ExpandMoreRounded sx={{ transform: isExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />}
                     >
-                        {isExpanded ? t?.('collapse') || 'Collapse' : t?.('readMore') || 'Read More'}
+                        {isExpanded ? (t?.('collapse') || 'Згорнути') : (t?.('readMore') || 'Читати далі')}
                     </Button>
                 </Box>
             </Box>
-
-            {/* Фото */}
-            {hasPhotos && (
-                <Box sx={{
-                    width: { xs: '100%', md: '40%' },
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 0.5,
-                    minHeight: { xs: 250, md: isExpanded ? 600 : 450 },
-                    bgcolor: '#050a2e'
-                }}>
-                    {displayImages.map((img, index) => (
-                        <Box
-                            key={index}
-                            onClick={() => onImageClick?.(photos, index)}
-                            sx={{
-                                position: 'relative',
-                                flex: index === 0 ? 2 : 1,
-                                cursor: 'pointer',
-                                overflow: 'hidden',
-                                '&:hover img': { transform: 'scale(1.05)' }
-                            }}
-                        >
-                            <Image
-                                src={img}
-                                alt="news"
-                                fill
-                                style={{ objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                                sizes="(max-width: 768px) 100vw, 40vw"
-                            />
-                        </Box>
-                    ))}
-                </Box>
-            )}
         </Box>
     );
 }

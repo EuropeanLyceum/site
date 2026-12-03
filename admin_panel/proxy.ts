@@ -1,9 +1,10 @@
-// middleware.ts
+// proxy.ts (Next 16: former middleware.ts)
 import NextAuth from "next-auth";
 import { authConfig } from "@/auth.config";
 import { NextResponse } from "next/server";
+import { isPublicApiRequest, normalizeApiPath } from "@/lib/public-api";
 
-// Ініціалізуємо auth спеціально для Middleware (Edge compatible)
+// Ініціалізуємо auth спеціально для Proxy
 const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
@@ -11,7 +12,7 @@ export default auth((req) => {
   const isLoggedIn = !!req.auth;
 
   // 1. --- CORS ---
-  if (nextUrl.pathname.startsWith('/admin/api/')) {
+  if (normalizeApiPath(nextUrl.pathname).startsWith('/api/')) {
     const origin = headers.get('origin');
     const allowedOrigins = [
       'https://european-lyceum.pp.ua',
@@ -32,8 +33,16 @@ export default auth((req) => {
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
+    // Copy only CORS headers: response.headers also carries x-middleware-next, which would let the request through
+    const corsHeaders = new Headers();
+    response.headers.forEach((v, k) => { if (k.startsWith('access-control-')) corsHeaders.set(k, v); });
+
     if (method === 'OPTIONS') {
-      return new NextResponse(null, { status: 200, headers: response.headers });
+      return new NextResponse(null, { status: 200, headers: corsHeaders });
+    }
+    // Writes and private models (e.g. adminUser) require a logged-in admin
+    if (!isLoggedIn && !isPublicApiRequest(method, nextUrl.pathname)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: corsHeaders });
     }
     return response;
   }

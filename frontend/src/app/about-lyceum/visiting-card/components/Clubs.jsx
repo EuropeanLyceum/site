@@ -9,7 +9,7 @@ export default function Clubs({ t, clubs, locale }) {
         <Container maxWidth="lg" sx={{ mb: 10 }}>
             <Box sx={{ background: '#fff', borderRadius: 8, p: { xs: 4, md: 8 }, boxShadow: '0 10px 40px rgba(0,0,0,0.05)' }}>
                 <Typography variant="h2" sx={{
-                    fontFamily: 'Montserrat Alternates', fontWeight: 900,
+                    fontFamily: "var(--font-main)", fontWeight: 900,
                     color: '#182BA1', mb: 6, fontSize: { xs: 30, md: 48 }
                 }}>
                     {t('lyceumWorksTitle')}
@@ -35,7 +35,7 @@ export default function Clubs({ t, clubs, locale }) {
                             <Box sx={{ flexGrow: 1 }}>
                                 <Typography sx={{
                                     fontSize: { xs: 20, md: 26 }, fontWeight: 800,
-                                    color: '#182BA1', mb: 1, fontFamily: 'Montserrat Alternates'
+                                    color: '#182BA1', mb: 1, fontFamily: "var(--font-main)"
                                 }}>
                                     {name}
                                 </Typography>

@@ -19,14 +19,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     const { username, password } = parsedCredentials.data;
                     const user = await prisma.adminUser.findUnique({ where: { username } });
 
-                    if (!user) return null;
+                    if (!user?.password) return null;
 
                     const passwordsMatch = await bcrypt.compare(password, user.password);
                     if (passwordsMatch) {
                         return {
                             id: user.id.toString(),
                             name: user.username,
-                            role: user.role,
+                            role: user.role ?? "",
                         };
                     }
                 }

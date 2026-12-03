@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 
 import {useState, useEffect, useMemo, useCallback} from 'react';
 import {useParams, useRouter, useSearchParams} from 'next/navigation';
@@ -59,7 +60,8 @@ import {
     Map,
 } from '@mui/icons-material';
 import {ADMIN_MODELS, FIELD_LABELS} from '@/lib/admin-config';
-import ReactQuill from 'react-quill-new';
+// Quill touches `document` on import, so it must not render on the server
+const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 import 'react-quill-new/dist/quill.snow.css';
 
 /* ------------------------------------------------------------------ */
@@ -95,7 +97,11 @@ type Specialization = {
     nameEn?: string;
 };
 
-type EditConfig = (typeof ADMIN_MODELS)[keyof typeof ADMIN_MODELS];
+// Union of model configs; relations/enums exist only on some, so expose them as optional
+type EditConfig = (typeof ADMIN_MODELS)[keyof typeof ADMIN_MODELS] & {
+    relations?: Record<string, any>;
+    enums?: Record<string, string[]>;
+};
 
 /* ------------------------------------------------------------------ */
 /* CONSTANTS */

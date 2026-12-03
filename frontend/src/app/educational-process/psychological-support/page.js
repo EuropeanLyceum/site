@@ -10,9 +10,10 @@ import SchoolIcon from '@mui/icons-material/School';
 import ContactSupportIcon from '@mui/icons-material/ContactSupport';
 import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
-import CloseIcon from '@mui/icons-material/Close';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
 import RichText from "../../../components/shared/RichText.tsx";
@@ -125,22 +126,11 @@ export default function PsychologicalSupport() {
 
   return (
       <Box sx={{ minHeight: '100vh', bgcolor: '#F5F7FA', pb: 10 }}>
-        <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 600, background: 'linear-gradient(180deg, rgba(24, 43, 161, 0.08) 0%, rgba(245,247,250,0) 100%)', zIndex: 0 }} />
-
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: 8 }}>
-
-          {/* --- HERO --- */}
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h1" sx={{ fontSize: { xs: 34, md: 54 }, color: '#182BA1', fontWeight: 900, mb: 2, fontFamily: "'Montserrat Alternates', sans-serif" }}>
-              {staticData.hero ? l(staticData.hero.titleUk, staticData.hero.titleEn) : t("psychologicalSupport")}
-            </Typography>
-            <Box sx={{ width: 60, height: 4, bgcolor: '#f97316', mx: 'auto', mb: 3, borderRadius: 2 }} />
-            {staticData.hero?.contentUk && (
-                <Typography sx={{ maxWidth: 800, mx: 'auto', color: '#475569', fontSize: 18, lineHeight: 1.6 }}>
-                  {l(staticData.hero.contentUk, staticData.hero.contentEn)}
-                </Typography>
-            )}
-          </Box>
+        <PageHeader
+            title={staticData.hero ? l(staticData.hero.titleUk, staticData.hero.titleEn) : t("psychologicalSupport")}
+            lead={staticData.hero?.contentUk ? l(staticData.hero.contentUk, staticData.hero.contentEn) : null}
+        />
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: { xs: 4, md: 6 } }}>
 
           {/* --- PSYCHOLOGIST CARD --- */}
           {staticData.psychologist && (
@@ -172,24 +162,24 @@ export default function PsychologicalSupport() {
               </Paper>
           )}
 
-          {/* --- LINKS SECTION --- */}
-          <Box sx={{ mb: 12 }}>
+          {/* --- LINKS SECTION --- (hidden when there are no links, instead of an empty heading) */}
+          {staticData.links?.length > 0 && <Box sx={{ mb: 12 }}>
             <Typography variant="h4" sx={{ fontWeight: 900, mb: 4, color: '#0c1865', textAlign: 'center' }}>{t("usefulResources")}</Typography>
             <Grid container spacing={2}>
               {staticData.links.map((link) => (
                   <Grid size={{xs: 12, sm:6, md: 4}} key={link.id}>
-                    <Paper component="a" href={link.url} target="_blank" sx={{ p: 3, borderRadius: 4, display: 'flex', alignItems: 'center', gap: 2, textDecoration: 'none', transition: '0.3s', border: '1px solid #e2e8f0', '&:hover': { transform: 'translateY(-5px)', borderColor: '#182BA1' } }}>
+                    <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={{ p: 3, borderRadius: 4, display: 'flex', alignItems: 'center', gap: 2, textDecoration: 'none', transition: '0.3s', border: '1px solid #e2e8f0', '&:hover': { transform: 'translateY(-5px)', borderColor: '#182BA1' } }}>
                       <LaunchIcon sx={{ color: '#f97316' }} />
                       <Typography fontWeight={700} color="#0c1865">{l(link.titleUk, link.titleEn)}</Typography>
                     </Paper>
                   </Grid>
               ))}
             </Grid>
-          </Box>
+          </Box>}
 
           {/* --- ARTICLES SECTION (SEARCH + CARDS) --- */}
           <Box id="articles-section">
-            <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 900, mb: 4, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+            <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 900, mb: 4, color: '#0c1865', fontFamily: "var(--font-main)" }}>
               {t("usefulArticles")}
             </Typography>
 
@@ -218,7 +208,7 @@ export default function PsychologicalSupport() {
                           onImageClick={handleImageClick}
                       />
                   ))}
-                  {articles.length === 0 && <Typography sx={{ textAlign: 'center', py: 5 }}>Нічого не знайдено</Typography>}
+                  {articles.length === 0 && <EmptyState title={"Нічого не знайдено"} />}
                 </Stack>
             )}
 

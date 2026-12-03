@@ -1,4 +1,5 @@
 'use client';
+import PageHeader from '@/components/shared/PageHeader';
 
 import { useState, useEffect, useCallback } from 'react';
 import {
@@ -98,12 +99,10 @@ export default function TeachingStaffPage() {
         : "";
 
     return (
-        <Box sx={{ width: '100%', minHeight: '100vh', background: 'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)', pt: 2, pb: 8 }}>
+        <Box sx={{ width: '100%', minHeight: '100vh', pb: 8 }}>
+            <PageHeader title={t('pedagogicalTeam')} />
 
-            <Box sx={{ maxWidth: 1200, mx: 'auto', px: 2, textAlign: 'center', mb: 6, mt: 4 }}>
-                <Typography variant="h1" sx={{ fontWeight: 900, color: '#182BA1', mb: 4, fontSize: { xs: 32, md: 48 }, fontFamily: "'Montserrat Alternates', sans-serif" }}>
-                    {t('pedagogicalTeam')}
-                </Typography>
+            <Box sx={{ maxWidth: 1200, mx: 'auto', px: 2, textAlign: 'center', mb: 6, mt: { xs: 4, md: 6 } }}>
 
                 <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2, justifyContent: 'center', alignItems: 'center' }}>
                     {/* Вибір категорії */}

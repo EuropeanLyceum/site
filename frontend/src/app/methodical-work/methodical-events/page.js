@@ -5,9 +5,11 @@ import {
     Box, Typography, Container, CircularProgress, IconButton, Grid,
     TextField, InputAdornment, Pagination, alpha
 } from '@mui/material';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
+import PageHeader from '@/components/shared/PageHeader';
 import {useTranslation} from '@/contexts/TranslationProvider.jsx';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard";
 import RichText from "@/components/shared/RichText";
@@ -143,7 +145,6 @@ export default function MethodicalEventsPage() {
         };
     }, [searchQuery, currentPage, locale, isEn]);
 
-
     const handleImageClick = (images, index) => {
         if (!images || images.length === 0) return;
         setGallery({open: true, images, index: index >= images.length ? 0 : index});
@@ -176,12 +177,10 @@ export default function MethodicalEventsPage() {
     return (
         <Box component="main" sx={{background: '#F8FAFC', minHeight: '100vh', pb: 10}}>
 
-            {/* HERO SECTION */}
-            <Box sx={heroContainerSx}>
+            <PageHeader title={displayTitle || (isEn ? "Methodical Events" : "Методичні заходи")} />
+            {/* HERO SECTION (only when there is intro content) */}
+            {(displayHtml || heroPhoto) && <Box sx={heroContainerSx}>
                 <Container maxWidth="lg">
-                    <Typography variant="h1" sx={heroTitleSx}>
-                        {displayTitle || (isEn ? "Methodical Events" : "Методичні заходи")}
-                    </Typography>
 
                     <Grid container spacing={{xs: 4, md: 8}} alignItems="center">
                         {heroPhoto && (
@@ -203,9 +202,9 @@ export default function MethodicalEventsPage() {
                         </Grid>
                     </Grid>
                 </Container>
-            </Box>
+            </Box>}
 
-            <Container maxWidth="lg" sx={{mt: -6, position: 'relative', zIndex: 2}}>
+            <Container maxWidth="lg" sx={{mt: (displayHtml || heroPhoto) ? -6 : {xs: 4, md: 6}, position: 'relative', zIndex: 2}}>
                 {/* SEARCH BAR */}
                 <Box sx={{mb: 6, display: 'flex', justifyContent: 'center'}}>
                     <TextField
@@ -243,9 +242,7 @@ export default function MethodicalEventsPage() {
                             />
                         ))}
                         {events.length === 0 && (
-                            <Typography sx={noResultsSx}>
-                                {isEn ? "No events found" : "Нічого не знайдено"}
-                            </Typography>
+                            <EmptyState title={isEn ? "No events found" : "Нічого не знайдено"} />
                         )}
                     </Box>
                 )}
@@ -316,15 +313,6 @@ const heroContainerSx = {
     zIndex: 1
 };
 
-const heroTitleSx = {
-    fontSize: {xs: 32, md: 54},
-    fontWeight: 900,
-    textAlign: 'center',
-    fontFamily: "'Montserrat Alternates', sans-serif",
-    textTransform: 'uppercase',
-    mb: 8,
-    lineHeight: 1.1
-};
 
 const heroImageWrapperSx = {
     position: 'relative',

@@ -1,6 +1,7 @@
 'use client';
 import { Box, Grid, Typography, Card, CardContent, alpha } from '@mui/material';
-import Image from 'next/image';
+import Image from '@/components/shared/SafeImage';
+import logo from "@/assets/photos/icons/logo_without_background.webp";
 import RichText from "@/components/shared/RichText";
 
 export default function Principals({ items, locale, t }) {
@@ -14,15 +15,15 @@ export default function Principals({ items, locale, t }) {
                 </Typography>
 
                 <Grid container spacing={3}>
-                    {items.sort((a, b) => a.order - b.order).map((person) => {
+                    {[...items].sort((a, b) => a.order - b.order).map((person) => {
                         const isEn = locale === 'en';
                         const description = isEn ? person.descriptionEn : person.descriptionUk;
 
                         return (
-                            <Grid size={{xs:12, sm:6, md: 4}}>
+                            <Grid key={person.id} size={{xs:12, sm:6, md: 4}}>
                                 <Card sx={cardSx}>
                                     <Box sx={{ position: 'relative', height: 350, borderRadius: 4, overflow: 'hidden', mb: 2 }}>
-                                        <Image src={person.photo || ''} alt="Principal" fill style={{ objectFit: 'cover' }} />
+                                        <Image src={person.photo || logo} alt="" fill style={{ objectFit: person.photo ? 'cover' : 'contain', padding: person.photo ? 0 : 48 }} />
                                     </Box>
                                     <CardContent sx={{ textAlign: 'center', p: 1 }}>
                                         <Typography sx={{ color: '#fff', fontWeight: 800, fontSize: 20, mb: 1 }}>
@@ -53,7 +54,7 @@ export default function Principals({ items, locale, t }) {
     );
 }
 
-const titleSx = { fontFamily: "'Montserrat Alternates', sans-serif", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
+const titleSx = { fontFamily: "var(--font-main)", fontSize: { xs: 28, md: 42 }, fontWeight: 800, color: '#fff' };
 const cardSx = {
     height: '100%', background: alpha('#fff', 0.05),
     backdropFilter: 'blur(10px)', borderRadius: 6,

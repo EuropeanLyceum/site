@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
   Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
   TextField, InputAdornment, Pagination, alpha, Link as MuiLink
@@ -9,6 +10,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "@/components/shared/RichText";
 
@@ -87,24 +89,8 @@ export default function QualificationImprovementPage() {
 
   return (
       <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-        {/* HERO SECTION */}
-        <Box sx={heroSx}>
-          <Container maxWidth="lg">
-            <Typography variant="h1" sx={heroTitleSx}>
-              {l(staticData.section?.titleUk, staticData.section?.titleEn) || "Qualification Improvement"}
-            </Typography>
-            <RichText
-                html={l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                sx={{
-                  maxWidth: '850px',
-                  color: alpha('#fff', 0.9),
-                  '& p': { fontSize: '1.2rem', lineHeight: 1.7 }
-                }}
-            />
-          </Container>
-        </Box>
-
-        <Container maxWidth="lg" sx={{ mt: -10, position: 'relative', zIndex: 2 }}>
+        <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={<RichText html={l(staticData.section?.contentUk, staticData.section?.contentEn)} sx={{ color: 'rgba(255,255,255,0.85)', '& p': { fontSize: { xs: 16, md: 18 }, lineHeight: 1.65, color: 'inherit' } }} />} />
+        <Container maxWidth="lg" sx={{ mt: { xs: -3, md: -5 }, position: 'relative', zIndex: 2 }}>
           {/* SEARCH & TITLE */}
           <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={3} sx={{ mb: 6 }}>
             <Typography variant="h4" sx={sectionTitleSx}>
@@ -153,7 +139,7 @@ export default function QualificationImprovementPage() {
                           {item.videoUrl && (
                               <Box sx={{ mt: 4, display: 'flex', alignItems: 'center', gap: 1.5 }}>
                                 <Box sx={videoIconSx}><LaunchIcon sx={{ fontSize: 18 }} /></Box>
-                                <MuiLink href={item.videoUrl} target="_blank" sx={videoLinkSx}>
+                                <MuiLink href={item.videoUrl} target="_blank" rel="noopener noreferrer" sx={videoLinkSx}>
                                   {isEn ? "Watch Video Materials" : "Переглянути відеоматеріали"}
                                 </MuiLink>
                               </Box>
@@ -164,9 +150,7 @@ export default function QualificationImprovementPage() {
                 </Grid>
 
                 {articles.length === 0 && (
-                    <Typography sx={noResultsSx}>
-                      {isEn ? "No results found" : "Нічого не знайдено"}
-                    </Typography>
+                    <EmptyState title={isEn ? "No results found" : "Нічого не знайдено"} />
                 )}
 
                 {totalArticles > itemsPerPage && (
@@ -190,7 +174,7 @@ export default function QualificationImprovementPage() {
           <Box sx={docSectionSx}>
             <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 6 }}>
               <Box sx={docHeaderIconSx}><AssignmentIcon sx={{ fontSize: 30 }} /></Box>
-              <Typography variant="h3" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
+              <Typography variant="h3" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
                 {isEn ? "Documentation" : "Документація"}
               </Typography>
             </Stack>
@@ -198,7 +182,7 @@ export default function QualificationImprovementPage() {
             <Grid container spacing={3}>
               {staticData.externalLinks.map((link) => (
                   <Grid size={{ xs: 12, md: 6 }} key={link.id}>
-                    <Paper component="a" href={link.url} target="_blank" sx={docLinkCardSx}>
+                    <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={docLinkCardSx}>
                       <Typography sx={{ fontWeight: 700, color: '#334155' }}>
                         {l(link.titleUk, link.titleEn)}
                       </Typography>
@@ -215,28 +199,10 @@ export default function QualificationImprovementPage() {
 
 // --- Styles ---
 
-const heroSx = {
-  position: 'relative',
-  pt: { xs: 10, md: 15 },
-  pb: { xs: 15, md: 22 },
-  background: 'linear-gradient(135deg, #0c1865 0%, #182BA1 100%)',
-  color: '#fff',
-  clipPath: 'polygon(0 0, 100% 0, 100% 92%, 0% 100%)'
-};
-
-const heroTitleSx = {
-  fontSize: { xs: 34, md: 56 },
-  fontWeight: 900,
-  fontFamily: "'Montserrat Alternates', sans-serif",
-  mb: 3,
-  textTransform: 'uppercase',
-  lineHeight: 1.1
-};
-
 const sectionTitleSx = {
   fontWeight: 900,
   color: '#fff',
-  fontFamily: "'Montserrat Alternates', sans-serif",
+  fontFamily: "var(--font-main)",
   textAlign: { xs: 'center', md: 'left' }
 };
 

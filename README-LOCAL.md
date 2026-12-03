@@ -192,3 +192,12 @@ docker compose -f docker-compose.yml up -d
 
 **Important**: Don't run both at the same time as they use different container names but may conflict on ports.
 
+
+## Tests
+
+```bash
+cd frontend && npm test        # unit tests (node:test, no extra deps)
+cd admin_panel && npm test     # unit tests incl. public/private API access rules
+# smoke test against a running stack (pages + API must reject writes without login)
+BASE_URL=http://localhost:8080 node --test "tests/*.test.mjs"
+```

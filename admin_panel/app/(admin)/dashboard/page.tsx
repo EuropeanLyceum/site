@@ -1,15 +1,13 @@
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { auth } from '@/auth';
 import DashboardClient from './DashboardClient'; // Імпортуємо клієнтську частину
 
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('admin-token')?.value;
-
-  // Серверна перевірка безпеки
-  if (!token) {
+  // Серверна перевірка безпеки (сесія NextAuth; старий cookie 'admin-token' більше ніхто не ставить)
+  const session = await auth();
+  if (!session?.user) {
     redirect('/login');
   }
 

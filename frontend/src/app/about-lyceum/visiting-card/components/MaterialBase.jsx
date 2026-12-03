@@ -1,6 +1,6 @@
 'use client';
 import { Box, Grid, Typography, Container, alpha } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import RichText from "../../../../components/shared/RichText"; // Adjust path as needed
 
@@ -35,7 +35,7 @@ export default function MaterialBase({ t, stats, locale }) {
     }
 
     return (
-        <Container maxWidth="xl" sx={{ mb: 10 }}>
+        <Container maxWidth="lg" sx={{ mb: 10 }}>
             <Box sx={{ background: '#0c1865', borderRadius: 8, overflow: 'hidden', color: '#fff' }}>
                 <Grid container>
                     {/* Image Section */}
@@ -56,7 +56,7 @@ export default function MaterialBase({ t, stats, locale }) {
                     {/* Text Content Section */}
                     <Grid size={{ xs: 12, lg: 6 }} sx={{ p: { xs: 4, md: 8 } }}>
                         <Typography sx={{
-                            fontFamily: 'Montserrat Alternates, sans-serif',
+                            fontFamily: "var(--font-main)",
                             fontWeight: 900,
                             fontSize: { xs: 28, md: 42 },
                             mb: 2

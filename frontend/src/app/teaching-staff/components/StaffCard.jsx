@@ -1,9 +1,8 @@
 import { Paper, Box, Typography, alpha, Divider, Chip, Stack, Link } from "@mui/material";
-import Image from "next/image";
+import Image from '@/components/shared/SafeImage';
 import EmailIcon from '@mui/icons-material/Email';
 import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
 import SchoolIcon from '@mui/icons-material/School';
-import { sanitizeTextWithLineBreaks } from "@/utils/sanitize";
 import RichText from "@/components/shared/RichText.tsx";
 
 export default function StaffCard({ staff, locale, t }) {
@@ -70,7 +69,7 @@ export default function StaffCard({ staff, locale, t }) {
                         color: "#0c1865",
                         mb: 0.5,
                         fontSize: { xs: 22, md: 26 },
-                        fontFamily: "'Montserrat Alternates', sans-serif"
+                        fontFamily: "var(--font-main)"
                     }}>
                         {fullName}
                     </Typography>

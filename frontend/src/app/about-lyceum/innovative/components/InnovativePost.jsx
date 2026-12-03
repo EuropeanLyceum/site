@@ -1,6 +1,6 @@
 'use client';
 import { Box, Typography, Grid, Button, alpha, Chip } from '@mui/material';
-import Image from 'next/image';
+import Image from '@/components/shared/SafeImage';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
@@ -98,7 +98,7 @@ export default function InnovativePost({ item, index, locale, t, onImageClick })
                 {item.videoUrl && (
                     <Button
                         href={item.videoUrl}
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         variant="contained"
                         startIcon={<OpenInNewIcon />}
                         sx={videoBtnSx}
@@ -131,7 +131,7 @@ const indexBadgeSx = {
 const titleSx = {
     fontWeight: 800, color: '#0c1865',
     fontSize: { xs: 24, md: 34 },
-    fontFamily: "'Montserrat Alternates', sans-serif",
+    fontFamily: "var(--font-main)",
     lineHeight: 1.2
 };
 

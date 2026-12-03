@@ -5,7 +5,7 @@ import { existsSync } from 'fs';
 
 export async function GET(
     req: NextRequest,
-    { params }: { params: { path?: string[] } } // Змінюємо на масив
+    { params }: { params: Promise<{ path?: string[] }> }
 ) {
     const segments = (await params).path || [];
 

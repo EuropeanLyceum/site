@@ -1,15 +1,19 @@
 'use client';
 
+import { useState } from 'react';
 import MusicNoteIcon from '@mui/icons-material/MusicNote';
 import { Box, Typography, Grid, alpha, Container } from '@mui/material';
-import Image from 'next/image';
-import logoDefault from '@/assets/photos/icons/logo_picture_visit_card.jpg';
+import Image from '@/components/shared/SafeImage';
+import logoDefault from '@/assets/photos/icons/logo_picture_visit_card.webp';
 
 export default function BusinessCard({ t, stats, locale }) {
+    const [photoFailed, setPhotoFailed] = useState(false);
     if (!stats) return null;
+    // No team photo (or a dead URL): the info card takes the full width instead of an empty frame
+    const hasPhoto = !!stats.teachersPhoto && !photoFailed;
 
     // Логіка вибору мови на основі нової схеми
-    const name = locale === 'en' ? stats.nameEn : stats.name;
+    const name = locale === 'en' ? (stats.nameEn || stats.name) : stats.name;
     const address = locale === 'en' ? (stats.addressEn || stats.addressUk) : stats.addressUk;
     const quote = locale === 'en' ? (stats.quoteEn || stats.quoteUk) : stats.quoteUk;
 
@@ -18,15 +22,11 @@ export default function BusinessCard({ t, stats, locale }) {
     const currentLanguage = locale === 'en' ? stats.teachingLanguageEn : stats.teachingLanguage;
 
     return (
-        <Box sx={{ pt: { xs: 4 }, pb: 8 }}>
-            <Container maxWidth="xl">
-                <Typography variant="h1" sx={ourCardTitleSx}>
-                    {t('ourCardTitle')}
-                </Typography>
-
+        <Box sx={{ pt: { xs: 4, md: 6 }, pb: 8 }}>
+            <Container maxWidth="lg">
                 <Grid container spacing={4}>
                     {/* Ліва частина: Фото */}
-                    <Grid item size={{xs: 12, lg: 6}}>
+                    {hasPhoto && <Grid size={{xs: 12, lg: 6}}>
                         <Box sx={{
                             position: 'relative', height: { xs: 300, md: 500 },
                             borderRadius: 8, overflow: 'hidden',
@@ -34,16 +34,18 @@ export default function BusinessCard({ t, stats, locale }) {
                         }}>
                             <Image
                                 src={stats.teachersPhoto}
-                                alt="Teachers Team"
+                                alt={t('teachersTeamAlt')}
                                 fill
+                                sizes="(max-width: 1200px) 100vw, 50vw"
                                 style={{ objectFit: 'cover' }}
                                 priority
+                                onError={() => setPhotoFailed(true)}
                             />
                         </Box>
-                    </Grid>
+                    </Grid>}
 
                     {/* Права частина: Інфо-плитки */}
-                    <Grid item size={{xs: 12, lg: 6}}>
+                    <Grid size={{xs: 12, lg: hasPhoto ? 6 : 12}}>
                         <Box sx={{
                             background: 'linear-gradient(135deg, #0c1865 0%, #1e2b8d 100%)',
                             borderRadius: 8, p: { xs: 3, md: 4 }, height: '100%',
@@ -51,14 +53,14 @@ export default function BusinessCard({ t, stats, locale }) {
                         }}>
                             <Grid container spacing={2}>
                                 {/* Шапка з назвою та лого */}
-                                <Grid item size={{xs: 12}}>
+                                <Grid size={{xs: 12}}>
                                     <Box sx={{
                                         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                         background: alpha('#fff', 0.1), backdropFilter: 'blur(10px)',
                                         p: 3, borderRadius: 6, border: `1px solid ${alpha('#fff', 0.1)}`, mb: 1
                                     }}>
                                         <Box>
-                                            <Typography sx={{ color: '#fff', fontSize: { xs: 18, md: 22 }, fontWeight: 800, fontFamily: 'Montserrat Alternates' }}>
+                                            <Typography sx={{ color: '#fff', fontSize: { xs: 18, md: 22 }, fontWeight: 800, fontFamily: "var(--font-main)" }}>
                                                 {name}
                                             </Typography>
                                             <Typography sx={{ color: alpha('#fff', 0.7), mt: 1 }}>{address}</Typography>
@@ -71,7 +73,8 @@ export default function BusinessCard({ t, stats, locale }) {
                                         <Box sx={{ bgcolor: '#fff', p: 1, borderRadius: 4, display: { xs: 'none', sm: 'block' } }}>
                                             <Image
                                                 src={stats.logoPhoto || logoDefault}
-                                                alt="logo"
+                                                fallback={logoDefault}
+                                                alt={t('logoAlt')}
                                                 width={80}
                                                 height={80}
                                                 style={{ objectFit: 'contain' }}
@@ -83,11 +86,11 @@ export default function BusinessCard({ t, stats, locale }) {
                                 {/* Динамічні дані з LyceumStats */}
                                 <InfoTile title={t('specializationTitle')} value={currentSpecialization} xs={12} sm={4} />
                                 <InfoTile title={t('languageOfStudyTitle')} value={currentLanguage} xs={12} sm={4} />
-                                <Grid item size={{xs: 12, sm: 4}}>
+                                <Grid size={{xs: 12, sm: 4}}>
                                     <Box
                                         component="a"
                                         href={stats.anthemUrl}
-                                        target="_blank"
+                                        target="_blank" rel="noopener noreferrer"
                                         sx={{
                                             ...tileStyle,
                                             display: 'flex',
@@ -114,13 +117,13 @@ export default function BusinessCard({ t, stats, locale }) {
                                 <InfoTile title={t('actualStudentsCountTitle')} value={stats.studentsCountReal} xs={12} sm={6} />
 
                                 {/* Адреса та Контакти */}
-                                <Grid item size={{xs: 12, sm: 6}}>
+                                <Grid size={{xs: 12, sm: 6}}>
                                     <Box sx={tileStyle}>
                                         <Typography sx={tileTitle}>{t('addressTitle')}</Typography>
                                         <Typography sx={tileValue}>{address}</Typography>
                                     </Box>
                                 </Grid>
-                                <Grid item size={{xs: 12, sm: 6}}>
+                                <Grid size={{xs: 12, sm: 6}}>
                                     <Box sx={tileStyle}>
                                         <Typography sx={tileTitle}>{t('contactsTitle')}</Typography>
                                         <Typography sx={tileValue}>
@@ -140,7 +143,7 @@ export default function BusinessCard({ t, stats, locale }) {
 
 function InfoTile({ title, value, xs, sm }) {
     return (
-        <Grid item size={{xs: xs, sm: sm}}>
+        <Grid size={{xs: xs, sm: sm}}>
             <Box sx={tileStyle}>
                 <Typography sx={tileTitle}>{title}</Typography>
                 <Typography sx={tileValue}>{value}</Typography>
@@ -150,14 +153,6 @@ function InfoTile({ title, value, xs, sm }) {
 }
 
 // Стилі залишаються без змін
-const ourCardTitleSx = {
-    fontFamily: 'Montserrat Alternates',
-    fontWeight: 900,
-    fontSize: { xs: 32, md: 56 },
-    color: '#182BA1',
-    mb: 4,
-    textAlign: 'center'
-};
 
 const tileStyle = {
     background: alpha('#fff', 0.05),

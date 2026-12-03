@@ -1,14 +1,15 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import EmptyState from '@/components/shared/EmptyState';
+import Image from '@/components/shared/SafeImage';
 import {
     Box, Typography, Container, CircularProgress, Grid, Paper, Stack,
     TextField, InputAdornment, Pagination
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
-import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import LaunchIcon from '@mui/icons-material/Launch';
+import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
 import RichText from "../../../components/shared/RichText.tsx";
 
@@ -91,31 +92,14 @@ export default function ParentsPage() {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: '#F8FAFC', pb: 10 }}>
-            {/* HERO */}
-            <Box sx={{
-                position: 'relative', py: { xs: 10, md: 15 },
-                background: 'linear-gradient(135deg, #182BA1 0%, #0c1865 100%)',
-                color: '#fff', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0% 100%)'
-            }}>
-                <Container maxWidth="lg">
-                    <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
-                        <FamilyRestroomIcon sx={{ fontSize: { xs: 40, md: 60 }, opacity: 0.8 }} />
-                        <Typography variant="h1" sx={{ fontSize: { xs: 36, md: 64 }, fontWeight: 900, fontFamily: "'Montserrat Alternates', sans-serif", textTransform: 'uppercase' }}>
-                            {l(staticData.section?.titleUk, staticData.section?.titleEn) || "PARENTS"}
-                        </Typography>
-                    </Stack>
-                    <Typography sx={{ maxWidth: '700px', fontSize: '1.2rem', opacity: 0.9, fontWeight: 500 }}>
-                        {l(staticData.section?.contentUk, staticData.section?.contentEn)}
-                    </Typography>
-                </Container>
-            </Box>
+            <PageHeader title={l(staticData.section?.titleUk, staticData.section?.titleEn)} lead={l(staticData.section?.contentUk, staticData.section?.contentEn)} />
 
             <Container maxWidth="lg" sx={{ mt: -6, position: 'relative', zIndex: 10 }}>
                 {/* Корисні ресурси (External Links) */}
                 <Grid container spacing={2} sx={{ mb: 8 }}>
                     {staticData.externalLinks.map((link) => (
-                        <Grid key={link.id} item xs={12} sm={6} md={4}>
-                            <Paper component="a" href={link.url} target="_blank" sx={{
+                        <Grid size={{xs: 12, sm: 6, md: 4}} key={link.id}>
+                            <Paper component="a" href={link.url} target="_blank" rel="noopener noreferrer" sx={{
                                 p: 3, borderRadius: 5, display: 'flex', alignItems: 'center', gap: 2,
                                 textDecoration: 'none', border: '1px solid #e2e8f0', transition: '0.3s',
                                 '&:hover': { bgcolor: '#182BA1', '& *': { color: '#fff' }, transform: 'translateY(-3px)' }
@@ -129,8 +113,8 @@ export default function ParentsPage() {
 
                 {/* Блок статей та Пошук */}
                 <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 4 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "'Montserrat Alternates', sans-serif" }}>
-                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || "Parents Info"}
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#0c1865', fontFamily: "var(--font-main)" }}>
+                        {l(staticData.section?.subTitleUk, staticData.section?.subTitleEn) || (isEn ? "Information for parents" : "Інформація для батьків")}
                     </Typography>
                     <TextField
                         size="small"
@@ -153,7 +137,7 @@ export default function ParentsPage() {
                     <>
                         <Grid container spacing={3}>
                             {articles.map((item) => (
-                                <Grid key={item.id} item xs={12} md={6}>
+                                <Grid size={{xs: 12, md: 6}} key={item.id}>
                                     <Paper sx={{ p: 4, height: '100%', borderRadius: 6, border: '1px solid #e2e8f0', transition: '0.3s', '&:hover': { transform: 'translateY(-5px)', boxShadow: '0 12px 30px rgba(0,0,0,0.05)' } }}>
                                         <Typography variant="h5" sx={{ fontWeight: 800, color: '#0c1865', mb: 2 }}>{l(item.titleUk, item.titleEn)}</Typography>
                                         <RichText sx={{ whiteSpace: 'pre-wrap', color: '#475569', mb: 3, lineHeight: 1.7 }} html={l(item.textUk, item.textEn)}/>
@@ -161,7 +145,7 @@ export default function ParentsPage() {
                                             <Box sx={{ mt: 'auto', pt: 2 }}>
                                                 <Grid container spacing={2}>
                                                     {item.photoGallery.map((url, idx) => (
-                                                        <Grid key={idx} item xs={item.photoGallery.length > 1 ? 6 : 12}>
+                                                        <Grid key={idx} size={{ xs: item.photoGallery.length > 1 ? 6 : 12 }}>
                                                             <Box sx={{ position: 'relative', height: 180, borderRadius: 4, overflow: 'hidden' }}>
                                                                 <Image src={url} alt="" fill style={{ objectFit: 'cover' }} />
                                                             </Box>
@@ -176,9 +160,7 @@ export default function ParentsPage() {
                         </Grid>
 
                         {articles.length === 0 && (
-                            <Typography sx={{ textAlign: 'center', py: 10, color: 'text.secondary' }}>
-                                {isEn ? "No information found" : "Інформацію не знайдено"}
-                            </Typography>
+                            <EmptyState title={isEn ? "No information found" : "Інформацію не знайдено"} />
                         )}
 
                         {totalArticles > itemsPerPage && (

@@ -1,24 +1,86 @@
+:root {
+  /* --font-main kept for inline sx headings across pages = display face */
+  --font-main: var(--font-display);
+  --ink: #0B1A5C;
+  --royal: #1E33B5;
+  --sun: #F36F21;
+  --gold: #FFB547;
+  --paper: #F5F7FC;
+  --line: #E3E8F4;
+  color-scheme: light;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Montserrat Alternates', sans-serif;
 }
 
-.MuiTypography-root {
-  font-family: 'Montserrat Alternates', sans-serif !important;
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Montserrat Alternates', sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--paper);
+  color: #1A2247;
   overflow-x: hidden;
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(243, 111, 33, 0.25);
 }
 
 .pageWrapper {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Keyboard users see where they are; mouse clicks stay clean */
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* Anchors (e.g. #faq-section) land below the fixed header */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--royal);
+  font-weight: 700;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
