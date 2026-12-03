@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
+import { resolveUploadPath } from '@/lib/file-utils';
 import { existsSync } from 'fs';
 
 export async function GET(
@@ -10,9 +11,10 @@ export async function GET(
     const segments = (await params).path || [];
 
     // segments буде або ['file.webp'], або ['temp', 'file.webp']
-    const filePath = join(process.cwd(), 'public/files/uploads', ...segments);
+    // Public endpoint: never serve anything outside the uploads folder (path traversal via encoded "..").
+    const filePath = resolveUploadPath(join(process.cwd(), 'public/files/uploads'), segments);
 
-    if (!existsSync(filePath)) {
+    if (!filePath || !existsSync(filePath)) {
         return new NextResponse('File Not Found', { status: 404 });
     }
 

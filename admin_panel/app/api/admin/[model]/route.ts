@@ -10,8 +10,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ mode
         const {searchParams} = new URL(req.url);
 
 
-        const page = Number(searchParams.get('page') || 1);
-        const limit = Number(searchParams.get('limit') || 100);
+        // Public endpoint: clamp paging so ?limit=1e9 or ?page=abc can't dump/crash the query
+        const page = Math.max(1, Math.trunc(Number(searchParams.get('page'))) || 1);
+        const limit = Math.min(1000, Math.max(1, Math.trunc(Number(searchParams.get('limit'))) || 100));
         const search = searchParams.get('search') || '';
 
 

@@ -1,5 +1,5 @@
 import { rename, access } from 'fs/promises';
-import { join, basename } from 'path';
+import { join, basename, resolve, sep } from 'path';
 
 export async function persistTempFiles(data: any): Promise<any> {
     // Швидка перевірка: якщо немає рядка "temp" у JSON, не витрачаємо ресурси
@@ -48,4 +48,13 @@ export async function persistTempFiles(data: any): Promise<any> {
     };
 
     return await traverseAndMove(data);
+}
+/**
+ * Absolute path of an uploaded file, or null when the requested segments would leave the
+ * uploads directory (e.g. "..%2F..%2F.env" decoded to "../../.env").
+ */
+export function resolveUploadPath(baseDir: string, segments: string[]): string | null {
+    const base = resolve(baseDir);
+    const target = resolve(base, ...segments);
+    return target.startsWith(base + sep) ? target : null;
 }
