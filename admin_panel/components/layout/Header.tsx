@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import {
     AppBar,
     Toolbar,
@@ -12,24 +11,13 @@ import {
 } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import { signOut } from 'next-auth/react';
 
 export default function Header() {
-    const router = useRouter();
 
-    const handleSignOut = async () => {
-        try {
-            // Викликаємо API для виходу
-            await fetch('/admin/api/auth/logout', {
-                method: 'POST',
-            });
-
-            // Використовуємо replace, щоб очистити історію переходів
-            window.location.replace('/login');
-        } catch (error) {
-            console.error('Logout error:', error);
-            window.location.replace('/login');
-        }
-    };
+    // POST /api/auth/logout is not a NextAuth route (it answered 400 and the session stayed).
+    // next-auth's signOut posts to /admin/api/auth/signout with the CSRF token and clears the cookie.
+    const handleSignOut = () => signOut({ redirectTo: '/admin/login' });
 
     return (
         <AppBar
