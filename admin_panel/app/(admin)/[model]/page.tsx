@@ -93,6 +93,7 @@ export default function ListPage() {
         if (!confirm('Видалити цей запис назавжди?')) return;
         const res = await fetch(`/api/admin/${model}/${id}`, { method: 'DELETE' });
         if (res.ok) loadData();
+        else alert(`Не вдалося видалити: ${(await res.json().catch(() => ({}))).error || res.statusText}`);
     };
 
     // -- Рендеринг комірок --
@@ -213,6 +214,7 @@ export default function ListPage() {
                                             <IconButton
                                                 size="small"
                                                 onClick={() => router.push(`/${model}/${item.id}`)}
+                                                aria-label="Редагувати"
                                                 sx={{ color: '#182BA1', bgcolor: '#f0f2ff' }}
                                             >
                                                 <Edit fontSize="small" />
@@ -220,6 +222,7 @@ export default function ListPage() {
                                             <IconButton
                                                 size="small"
                                                 onClick={() => handleRemove(item.id)}
+                                                aria-label="Видалити"
                                                 sx={{ color: '#ef4444', bgcolor: '#fff1f1' }}
                                             >
                                                 <Delete fontSize="small" />

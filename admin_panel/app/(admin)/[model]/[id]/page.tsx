@@ -612,7 +612,9 @@ function useEditRecord({
                 router.push(redirectPath);
                 if (!isNew) router.refresh();
             } else {
-                console.error('Failed to save data', await res.text());
+                // Tell the editor instead of failing silently
+                const body = await res.json().catch(() => ({}));
+                alert(`Не вдалося зберегти: ${body.error || res.statusText}`);
             }
         } catch (error) {
             console.error('Error during save operation:', error);

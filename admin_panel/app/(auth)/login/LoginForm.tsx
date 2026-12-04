@@ -101,6 +101,8 @@ function LoginContent() {
                     <TextField
                         fullWidth
                         placeholder="Логін"
+                        // label for screen readers + hints so password managers fill the form
+                        slotProps={{ htmlInput: { "aria-label": "Логін", autoComplete: "username" } }}
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         disabled={isLoading}
@@ -120,6 +122,7 @@ function LoginContent() {
                         fullWidth
                         type={showPassword ? 'text' : 'password'}
                         placeholder="Пароль"
+                        slotProps={{ htmlInput: { "aria-label": "Пароль", autoComplete: "current-password" } }}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         disabled={isLoading}

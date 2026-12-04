@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { Prisma } from '@prisma/client';
 import {persistTempFiles} from "@/lib/file-utils";
+import { missingTitleError } from "@/lib/validation";
+import { FIELD_LABELS } from "@/lib/admin-config";
 
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ model: string }> }) {
@@ -105,6 +107,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ mod
         const model = (prisma as any)[prismaKey || ''];
 
         if (!model) return NextResponse.json({ error: 'Model not found' }, { status: 404 });
+
+        // A record without a title shows up on the site as an empty "Без заголовка" card (create only;
+        // editing existing records is not blocked so older data stays editable)
+        const fieldNames = Prisma.dmmf.datamodel.models
+            .find((m: { name: string }) => m.name.toLowerCase() === modelName.toLowerCase())
+            ?.fields.map((f: { name: string }) => f.name) || [];
+        const titleError = missingTitleError(fieldNames, body, FIELD_LABELS);
+        if (titleError) return NextResponse.json({ error: titleError }, { status: 400 });
 
         // --- Логіка для TestQuestion ---
         if (modelName.toLowerCase() === 'testquestion') {
