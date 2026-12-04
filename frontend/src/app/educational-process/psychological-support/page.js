@@ -10,6 +10,7 @@ import SchoolIcon from '@mui/icons-material/School';
 import ContactSupportIcon from '@mui/icons-material/ContactSupport';
 import LaunchIcon from '@mui/icons-material/Launch';
 import SearchIcon from '@mui/icons-material/Search';
+import { scrollToList } from '@/utils/scroll';
 import EmptyState from '@/components/shared/EmptyState';
 import Image from '@/components/shared/SafeImage';
 
@@ -217,7 +218,7 @@ export default function PsychologicalSupport() {
                   <Pagination
                       count={Math.ceil(totalArticles / itemsPerPage)}
                       page={page}
-                      onChange={(e, v) => { setPage(v); window.scrollTo({ top: 1000, behavior: 'smooth' }); }}
+                      onChange={(e, v) => { setPage(v); scrollToList(); }}
                       color="primary"
                       size="large"
                   />

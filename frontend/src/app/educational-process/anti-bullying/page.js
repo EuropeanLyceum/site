@@ -1,6 +1,7 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
+import { scrollToList } from '@/utils/scroll';
 import EmptyState from '@/components/shared/EmptyState';
 import Image from '@/components/shared/SafeImage';
 import {
@@ -285,7 +286,7 @@ export default function Antibullying() {
                                         page={page}
                                         onChange={(e, v) => {
                                             setPage(v);
-                                            window.scrollTo({top: 400, behavior: 'smooth'});
+                                            scrollToList();
                                         }}
                                         color="primary"
                                     />

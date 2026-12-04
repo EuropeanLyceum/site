@@ -5,6 +5,7 @@ import {
     Box, Typography, Container, CircularProgress, IconButton, Grid,
     TextField, InputAdornment, Pagination, alpha
 } from '@mui/material';
+import { scrollToList } from '@/utils/scroll';
 import EmptyState from '@/components/shared/EmptyState';
 import Image from '@/components/shared/SafeImage';
 import CloseIcon from '@mui/icons-material/Close';
@@ -254,7 +255,7 @@ export default function MethodicalEventsPage() {
                             page={currentPage}
                             onChange={(e, v) => {
                                 setCurrentPage(v);
-                                window.scrollTo({top: 400, behavior: 'smooth'});
+                                scrollToList();
                             }}
                             color="primary"
                             size="large"

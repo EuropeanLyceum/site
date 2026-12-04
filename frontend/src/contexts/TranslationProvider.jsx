@@ -24,6 +24,11 @@ export const TranslationProvider = ({ children }) => {
 
   }, []);
 
+  // Screen readers and hyphenation follow <html lang>; keep it in step with the chosen language.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const changeLanguage = (newLocale) => {
     if (!translations[newLocale]) return;
 

@@ -6,6 +6,7 @@ import {
   AccordionDetails, Link as MuiLink, CircularProgress, alpha, Grid, Paper, Stack,
   TextField, InputAdornment, Pagination
 } from '@mui/material';
+import { scrollToList } from '@/utils/scroll';
 import EmptyState from '@/components/shared/EmptyState';
 import Image from '@/components/shared/SafeImage';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -250,7 +251,7 @@ export default function TeacherCertificationPage() {
                           page={page}
                           onChange={(_, v) => {
                             setPage(v);
-                            window.scrollTo({ top: 450, behavior: 'smooth' });
+                            scrollToList();
                           }}
                           color="primary"
                           size="large"
