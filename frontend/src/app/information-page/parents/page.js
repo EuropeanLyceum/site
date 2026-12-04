@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { scrollToList } from '@/utils/scroll';
 import EmptyState from '@/components/shared/EmptyState';
 import Image from '@/components/shared/SafeImage';
 import {
@@ -170,7 +171,7 @@ export default function ParentsPage() {
                                     page={page}
                                     onChange={(_, v) => {
                                         setPage(v);
-                                        window.scrollTo({ top: 500, behavior: 'smooth' });
+                                        scrollToList();
                                     }}
                                     color="primary"
                                 />

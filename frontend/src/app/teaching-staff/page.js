@@ -1,4 +1,5 @@
 'use client';
+import { scrollToList } from '@/utils/scroll';
 import PageHeader from '@/components/shared/PageHeader';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -109,6 +110,8 @@ export default function TeachingStaffPage() {
                     <Button
                         endIcon={<KeyboardArrowDownIcon />}
                         onClick={(e) => setAnchorEl(e.currentTarget)}
+                        aria-haspopup="menu"
+                        aria-expanded={Boolean(anchorEl)}
                         sx={{
                             background: '#fff', borderRadius: '12px', px: 4, py: 1.5, color: '#1e293b', fontWeight: 700,
                             boxShadow: '0 4px 15px rgba(0,0,0,0.05)', textTransform: 'none', border: '1px solid #E2E8F0',
@@ -181,7 +184,7 @@ export default function TeachingStaffPage() {
                                     page={currentPage}
                                     onChange={(_, v) => {
                                         setCurrentPage(v);
-                                        window.scrollTo({ top: 200, behavior: 'smooth' });
+                                        scrollToList();
                                     }}
                                     color="primary"
                                     size="large"

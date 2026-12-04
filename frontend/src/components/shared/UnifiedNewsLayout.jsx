@@ -10,6 +10,7 @@ import Image from '@/components/shared/SafeImage';
 import { useTranslation } from '@/contexts/TranslationProvider';
 import UndefinedNewsCard from "@/components/shared/UndefinedNewsCard.jsx";
 import PageHeader from "@/components/shared/PageHeader";
+import { scrollToList } from "@/utils/scroll";
 import EmptyState from "@/components/shared/EmptyState";
 
 export default function UnifiedNewsLayout({
@@ -37,7 +38,7 @@ export default function UnifiedNewsLayout({
 
     const handlePageChange = (event, value) => {
         setPage(value);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToList();
     };
 
     useEffect(() => {
