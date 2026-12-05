@@ -29,11 +29,12 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3001
 
-# Same path as before: the uploads volume is mounted at /app/.next/standalone/public/files/uploads.
-# Runs as root like the previous image, because files already in that volume are owned by root.
+# The uploads volume is mounted at /app/.next/standalone/public/files/uploads.
+# Starts as root only to hand that volume to the node user (old files and restores from backup are
+# root-owned), then the server runs unprivileged.
 WORKDIR /app/.next/standalone
-COPY --from=builder /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/standalone ./
 
 EXPOSE 3001
 
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "mkdir -p public/files/uploads/temp && chown -R node:node public/files/uploads && exec setpriv --reuid=node --regid=node --init-groups node server.js"]
