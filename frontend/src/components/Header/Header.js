@@ -1,362 +1,320 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
+'use client';
 import { useState, useEffect } from "react";
-import { Box } from "@mui/material";
+import Link from "next/link";
+import Image from '@/components/shared/SafeImage';
+import { usePathname } from "next/navigation";
+import {
+  AppBar, Toolbar, Container, Box,
+  IconButton, Drawer, List, ListItem, ListItemButton,
+  ListItemText, Collapse, alpha
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 
-import headerLogo from "../../assets/header_lyceum_logo.png";
-import ukrIcon from "../../assets/ukr_lang_change.png";
-import engIcon from "../../assets/eng_lang_change.png";
-import styles from "../../styles/HeaderFooter.module.css";
+import headerLogo from "../../assets/photos/icons/header_lyceum_logo.webp";
+import ukrIcon from "../../assets/photos/icons/ukr_lang_change.webp";
+import engIcon from "../../assets/photos/icons/eng_lang_change.webp";
 import { useTranslation } from "@/contexts/TranslationProvider";
+import { brand } from "@/theme";
+import { getNav } from "./nav";
+
+// Nav links don't prefetch: ~40 links prefetched at once tripped nginx rate limiting (503s)
+export const HEADER_H = { xs: 64, lg: 76 };
+// CSS (not JS) breakpoints so server HTML already has the right layout — no desktop-menu flash on phones.
+// Burger below 1280px; the brand name only fits next to the full menu from 1500px.
+const MQ_MOBILE = '@media (max-width:1279.98px)';
+const MQ_DESKTOP_NARROW = '@media (min-width:1280px) and (max-width:1499.98px)';
 
 const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const { t, locale, changeLanguage } = useTranslation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState({});
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  const { t, locale, changeLanguage } = useTranslation("header");
+  const pathname = usePathname();
+  const isActive = (item) => item.href
+      ? pathname?.startsWith(item.href)
+      : item.sub?.some(s => !s.external && pathname?.startsWith(s.href));
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Скролимо вниз і пройшли 100px - ховаємо хедер
         setIsHeaderHidden(true);
       } else if (currentScrollY < lastScrollY) {
-        // Скролимо вгору - показуємо хедер
         setIsHeaderHidden(false);
       }
-
       setLastScrollY(currentScrollY);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
+  const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
+
+  const toggleMobileSubmenu = (key) => {
+    setOpenMobileSubmenu(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const navStructure = getNav(t);
+  const isEn = locale === 'en';
+  const brandName = isEn ? 'European Lyceum' : 'Ліцей «Європейський»';
+  const brandSub = isEn ? 'Lubny, Ukraine' : 'м. Лубни, Полтавщина';
+
   return (
-    <header className={`${styles.header} ${isHeaderHidden ? styles.hidden : ''}`}>
-      <nav className={styles.navContainer}>
-        <div className={styles.logo}>
-          <Link href="/">
-            <Image src={headerLogo} alt="Logo" width={52} height={52} />
-          </Link>
-        </div>
-
-        {/* Desktop Navigation */}
-        <div className={styles.navLinks}>
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("aboutLyceum")}</span>
-              <span>{t("lyceum")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="/visitingcard">{t("ourCard")}</Link>
-              <Link href="/history">{t("history")}</Link>
-              <Link href="/innovative">{t("innovation")}</Link>
-            </div>
-          </div>
-
-          <Link className={styles.navLink} href="/news">
-            <span>{t("news")}</span>
-          </Link>
-
-          <div className={styles.navItem}>
-            <Link className={styles.navLink} href="/teachingStaff">
-              <span>{t("teaching")}</span>
-              <span>{t("staff")}</span>
-            </Link>
-          </div>
-
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("transparency")}</span>
-              <span>{t("management")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="/regulatoryDocuments">{t("regulatoryDocuments")}</Link>
-              <Link href="/financialreports">{t("financialReports")}</Link>
-              <Link href="/publicinformation">{t("publicInformation")}</Link>
-            </div>
-          </div>
-
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("educational")}</span>
-              <span>{t("process")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="/intellect">{t("intellectAndTalent")}</Link>
-              <Link href="/studentselfgovernment">{t("studentSelfGovernment")}</Link>
-              <Link href="/projectresearch">{t("projectResearch")}</Link>
-              <Link href="/patrioticeducation">{t("patrioticEducation")}</Link>
-              <Link href="/evaluationcriteria">{t("evaluationCriteria")}</Link>
-              <Link href="/clubsstudios">{t("clubsAndStudios")}</Link>
-              <Link href="/sportlife">{t("sportLife")}</Link>
-              <Link href="/psychologicalsupport">{t("psychologicalSupport")}</Link>
-              <Link href="/antibullying">{t("antiBullying")}</Link>
-            </div>
-          </div>
-
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("methodical")}</span>
-              <span>{t("work")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="/teacherHelp">{t("teacherHelp")}</Link>
-              <Link href="/qualificationimprovement">{t("qualificationImprovement")}</Link>
-              <Link href="/teachercertification">{t("teacherCertification")}</Link>
-              <Link href="/methodicalevents">{t("methodicalEvents")}</Link>
-            </div>
-          </div>
-
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("information")}</span>
-              <span>{t("page")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="/parents">{t("parents")}</Link>
-              <Link href="/students">{t("students")}</Link>
-            </div>
-          </div>
-
-          <div className={`${styles.navItem} ${styles.dropdown}`}>
-            <Link className={styles.navLink} href="#">
-              <span>{t("other")}</span>
-            </Link>
-            <div className={styles.dropdownContent}>
-              <Link href="http://malyk.ho.ua/" target="_blank">{t("malikLiterarySite")}</Link>
-              <Link href="https://lubnyrada.gov.ua/" target="_blank">{t("lubensCityCouncil")}</Link>
-              <Link href="https://www.mon.gov.ua/" target="_blank">{t("ministryEducation")}</Link>
-              <Link href="https://testportal.gov.ua" target="_blank">{t("ukrainianCenterEducation")}</Link>
-              <Link href="https://zno-kharkiv.org.ua/" target="_blank">{t("kharkivRegionalCenter")}</Link>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.languageSwitcher}>
-          <Box
-            onClick={() => {
-              changeLanguage(locale === "uk" ? "en" : "uk");
+      <>
+        <AppBar
+            position="fixed"
+            elevation={0}
+            sx={{
+              background: alpha(brand.ink, 0.97),
+              backdropFilter: 'saturate(1.4) blur(10px)',
+              borderBottom: `1px solid ${alpha('#fff', 0.08)}`,
+              boxShadow: lastScrollY > 8 ? `0 8px 30px ${alpha(brand.ink, 0.25)}` : 'none',
+              transition: 'transform 0.35s ease, box-shadow 0.3s ease',
+              transform: isHeaderHidden ? 'translateY(-100%)' : 'translateY(0)',
+              height: HEADER_H,
+              justifyContent: 'center',
+              zIndex: 1201
             }}
-          >
-            <Image
-              src={locale === "uk" ? engIcon : ukrIcon}
-              alt="languageChange"
-              width={40}
-              height={48}
-            />
-          </Box>
-        </div>
-
-        <button
-          className={`${styles.hamburger} ${isMobileMenuOpen ? styles.active : ""}`}
-          onClick={toggleMobileMenu}
-          aria-label="Toggle mobile menu"
         >
-          <div className={styles.hamburgerLine}></div>
-          <div className={styles.hamburgerLine}></div>
-          <div className={styles.hamburgerLine}></div>
-        </button>
-      </nav>
+          <Container maxWidth="xl">
+            <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 2 }}>
 
-      <div
-        className={`${styles.mobileMenuOverlay} ${isMobileMenuOpen ? styles.active : ""}`}
-        onClick={closeMobileMenu}
-      ></div>
+              {/* Логотип + назва */}
+              <Box
+                  component={Link}
+                  href="/"
+                  aria-label={brandName}
+                  sx={{ display: 'flex', alignItems: 'center', gap: 1.5, textDecoration: 'none', color: '#fff', flexShrink: 0 }}
+              >
+                <Box sx={{ width: { xs: 40, lg: 46 }, height: { xs: 40, lg: 46 }, position: 'relative', borderRadius: '12px', overflow: 'hidden', bgcolor: '#fff' }}>
+                  <Image src={headerLogo} alt="" fill sizes="46px" style={{ objectFit: 'contain' }} priority />
+                </Box>
+                <Box sx={{ display: { xs: 'none', sm: 'block' }, [MQ_DESKTOP_NARROW]: { display: 'none' }, lineHeight: 1.1 }}>
+                  <Box sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { sm: 16, xl: 17 }, letterSpacing: '-0.01em' }}>{brandName}</Box>
+                  <Box sx={{ fontSize: 12.5, color: alpha('#fff', 0.65), mt: 0.4 }}>{brandSub}</Box>
+                </Box>
+              </Box>
 
-      <div
-        className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.active : ""}`}
-      >
-        <div className={styles.mobileMenuHeader}>
-          <button
-            className={styles.closeButton}
-            onClick={closeMobileMenu}
-            aria-label="Close mobile menu"
-          >
-            ✕
-          </button>
-        </div>
+              {/* Desktop Навігація */}
+                  <Box component="nav" aria-label={isEn ? 'Main' : 'Головне меню'} sx={{ display: 'flex', [MQ_MOBILE]: { display: 'none' }, gap: 0.25, alignItems: 'center' }}>
+                    {navStructure.map((item, idx) => {
+                      const active = isActive(item);
+                      return (
+                        <Box
+                            key={idx}
+                            sx={{
+                              position: 'relative',
+                              // focus-within: dropdown also opens from keyboard (Tab) and on tap
+                              '&:hover .dropdown-box, &:focus-within .dropdown-box': { visibility: 'visible', opacity: 1, transform: 'translateY(0)' },
+                              '&:hover .chev, &:focus-within .chev': { transform: 'rotate(180deg)' }
+                            }}
+                        >
+                          <Box
+                              component={item.href ? Link : 'button'}
+                              prefetch={item.href ? false : undefined}
+                              href={item.href}
+                              type={item.href ? undefined : 'button'}
+                              aria-haspopup={item.sub ? 'true' : undefined}
+                              aria-current={item.href && active ? 'page' : undefined}
+                              sx={{
+                                display: 'flex', alignItems: 'center', gap: 0.25,
+                                color: active ? '#fff' : alpha('#fff', 0.8),
+                                background: active ? alpha('#fff', 0.1) : 'none',
+                                border: 0,
+                                font: 'inherit',
+                                textDecoration: 'none',
+                                fontSize: 14,
+                                fontWeight: active ? 700 : 500,
+                                cursor: 'pointer',
+                                px: 1.1, py: 1,
+                                // laptops (1280-1499, incl. Windows scrollbar): tighter items so the menu never overflows
+                                [MQ_DESKTOP_NARROW]: { px: 0.75, fontSize: 13.5 },
+                                borderRadius: 999,
+                                whiteSpace: 'nowrap',
+                                transition: 'background 0.2s, color 0.2s',
+                                position: 'relative',
+                                '&:hover': { color: '#fff', background: alpha('#fff', 0.08) },
+                                '&::after': active ? {
+                                  content: '""', position: 'absolute', left: '50%', bottom: -7, width: 6, height: 6,
+                                  borderRadius: '50%', background: brand.sun, transform: 'translateX(-50%)'
+                                } : {}
+                              }}
+                          >
+                            {item.title}
+                            {item.sub && <ExpandMore className="chev" sx={{ fontSize: 18, opacity: 0.7, transition: 'transform 0.2s' }} />}
+                          </Box>
 
-        <div className={styles.mobileNavLinks}>
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="/index"
-              onClick={closeMobileMenu}
-            >
-              {t("aboutLyceumFull")}
-            </Link>
-            <div className={styles.mobileDropdownContent}>
-              <Link href="/visitingcard" onClick={closeMobileMenu}>
-                {t("ourCard")}
-              </Link>
-              <Link href="/history" onClick={closeMobileMenu}>
-                {t("history")}
-              </Link>
-              <Link href="/innovative" onClick={closeMobileMenu}>
-                {t("innovation")}
-              </Link>
-            </div>
-          </div>
+                          {item.sub && (
+                              <Box
+                                  className="dropdown-box"
+                                  sx={{
+                                    visibility: 'hidden',
+                                    opacity: 0,
+                                    transform: 'translateY(6px)',
+                                    position: 'absolute',
+                                    top: 'calc(100% + 12px)',
+                                    ...(idx >= navStructure.length - 2 ? { right: 0 } : { left: 0 }),
+                                    background: '#fff',
+                                    minWidth: 280,
+                                    borderRadius: '16px',
+                                    border: `1px solid ${brand.line}`,
+                                    boxShadow: `0 24px 48px ${alpha(brand.ink, 0.18)}`,
+                                    p: 1,
+                                    zIndex: 100,
+                                    transition: 'opacity 0.18s ease, transform 0.18s ease, visibility 0.18s',
+                                    // Невидимий "місток", щоб мишка не втрачала фокус при переході
+                                    '&::before': { content: '""', position: 'absolute', top: -14, left: 0, right: 0, height: 14 }
+                                  }}
+                              >
+                                {item.sub.map((subItem, sIdx) => {
+                                  const subActive = !subItem.external && pathname?.startsWith(subItem.href);
+                                  return (
+                                    <Box
+                                        key={sIdx}
+                                        component={Link}
+                                        prefetch={false}
+                                        href={subItem.href}
+                                        target={subItem.external ? "_blank" : undefined}
+                                        rel={subItem.external ? "noopener noreferrer" : undefined}
+                                        aria-current={subActive ? 'page' : undefined}
+                                        sx={{
+                                          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2,
+                                          px: 1.75, py: 1.1,
+                                          borderRadius: '10px',
+                                          color: brand.text,
+                                          textDecoration: 'none',
+                                          fontSize: 14.5,
+                                          fontWeight: subActive ? 700 : 500,
+                                          whiteSpace: 'nowrap',
+                                          transition: 'background 0.15s, color 0.15s',
+                                          '&:hover, &:focus-visible': { background: brand.paper, color: brand.royal },
+                                          '&[aria-current="page"]': { color: brand.sun, background: alpha(brand.sun, 0.08) }
+                                        }}
+                                    >
+                                      {subItem.label}
+                                      {subItem.external && <OpenInNewRounded sx={{ fontSize: 15, opacity: 0.5 }} />}
+                                    </Box>
+                                  );
+                                })}
+                              </Box>
+                          )}
+                        </Box>
+                      );
+                    })}
+                  </Box>
 
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="/news"
-              onClick={closeMobileMenu}
-            >
-              {t("news")}
-            </Link>
-          </div>
+              {/* Перемикач мови та бургер */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
+                <Box
+                    component="button"
+                    type="button"
+                    onClick={() => changeLanguage(locale === "uk" ? "en" : "uk")}
+                    aria-label={locale === "uk" ? "Switch to English" : "Перейти на українську"}
+                    sx={{
+                      display: 'flex', alignItems: 'center', gap: 0.75,
+                      height: 38, px: 1.5, [MQ_DESKTOP_NARROW]: { px: 1 },
+                      borderRadius: 999,
+                      border: `1px solid ${alpha('#fff', 0.22)}`,
+                      background: 'transparent',
+                      color: '#fff', font: 'inherit', fontSize: 13.5, fontWeight: 700, letterSpacing: '0.02em',
+                      cursor: 'pointer',
+                      transition: 'background 0.2s, border-color 0.2s',
+                      '&:hover': { background: alpha('#fff', 0.08), borderColor: alpha('#fff', 0.45) }
+                    }}
+                >
+                  <Box sx={{ position: 'relative', width: 20, height: 20 }}>
+                    <Image src={locale === "uk" ? engIcon : ukrIcon} alt="" fill sizes="20px" style={{ objectFit: 'contain' }} />
+                  </Box>
+                  {locale === "uk" ? "EN" : "UA"}
+                </Box>
 
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="/teachingStaff"
-              onClick={closeMobileMenu}
-            >
-              {t("teachingStaff")}
-            </Link>
-          </div>
+                <IconButton
+                    onClick={handleDrawerToggle}
+                    aria-label={locale === "uk" ? "Відкрити меню" : "Open menu"}
+                    aria-expanded={mobileOpen}
+                    sx={{ display: 'none', [MQ_MOBILE]: { display: 'inline-flex' }, color: '#fff', border: `1px solid ${alpha('#fff', 0.22)}`, width: 42, height: 42 }}
+                >
+                  <MenuIcon />
+                </IconButton>
+              </Box>
+            </Toolbar>
+          </Container>
+        </AppBar>
 
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="#"
-              onClick={closeMobileMenu}
-            >
-              {t("transparencyManagement")}
-            </Link>
-            <div className={styles.mobileDropdownContent}>
-              <Link href="/regulatoryDocuments" onClick={closeMobileMenu}>
-                Нормативні документи
-              </Link>
-              <Link href="/financialreports" onClick={closeMobileMenu}>
-                Фінансова звітність
-              </Link>
-              <Link href="/publicinformation" onClick={closeMobileMenu}>
-                Публічна інформація
-              </Link>
-            </div>
-          </div>
+        {/* Мобільне меню (Drawer) */}
+        <Drawer
+            anchor="right"
+            open={mobileOpen}
+            onClose={handleDrawerToggle}
+            slotProps={{ paper: { sx: { width: '88%', maxWidth: 380, background: brand.ink, color: '#fff' } } }}
+        >
+          <Box sx={{ px: 2.5, py: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${alpha('#fff', 0.08)}` }}>
+            <Box sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17 }}>{brandName}</Box>
+            <IconButton onClick={handleDrawerToggle} aria-label={locale === "uk" ? "Закрити меню" : "Close menu"} sx={{ color: '#fff' }}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
 
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="#"
-              onClick={closeMobileMenu}
-            >
-              {t("educationalProcess")}
-            </Link>
-            <div className={styles.mobileDropdownContent}>
-              <Link href="/intellect" onClick={closeMobileMenu}>
-                {t("intellectAndTalent")}
-              </Link>
-              <Link href="/studentselfgovernment" onClick={closeMobileMenu}>
-                {t("studentSelfGovernment")}
-              </Link>
-              <Link href="/projectresearch" onClick={closeMobileMenu}>
-                Проєктно-дослідницька діяльність
-              </Link>
-              <Link href="/patrioticeducation" onClick={closeMobileMenu}>
-                Національно-патріотичне виховання
-              </Link>
-              <Link href="/evaluationcriteria" onClick={closeMobileMenu}>
-                Критерії оцінювання
-              </Link>
-              <Link href="/clubsstudios" onClick={closeMobileMenu}>
-                Клуби та студії
-              </Link>
-              <Link href="/sportlife" onClick={closeMobileMenu}>
-                {t("sportLife")}
-              </Link>
-              <Link href="/psychologicalsupport" onClick={closeMobileMenu}>
-                Соціально-психологічна підтримка
-              </Link>
-              <Link href="/antibullying" onClick={closeMobileMenu}>
-                Протидія булінгу
-              </Link>
-            </div>
-          </div>
+          <List component="nav" sx={{ pt: 1, px: 1.5 }}>
+            {navStructure.map((item, idx) => {
+              const active = isActive(item);
+              return (
+                <Box key={idx}>
+                  <ListItem disablePadding>
+                    <ListItemButton
+                        component={item.href ? Link : 'div'}
+                        prefetch={item.href ? false : undefined}
+                        href={item.href}
+                        onClick={item.sub ? () => toggleMobileSubmenu(idx) : handleDrawerToggle}
+                        sx={{ borderRadius: '12px', py: 1.4, ...(active && { background: alpha('#fff', 0.08) }) }}
+                    >
+                      <ListItemText
+                          primary={item.title}
+                          slotProps={{ primary: { sx: { fontSize: 16, fontWeight: active ? 700 : 600 } } }}
+                      />
+                      {item.sub && (openMobileSubmenu[idx] ? <ExpandLess /> : <ExpandMore />)}
+                    </ListItemButton>
+                  </ListItem>
 
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="#"
-              onClick={closeMobileMenu}
-            >
-              {t("methodicalWork")}
-            </Link>
-            <div className={styles.mobileDropdownContent}>
-              <Link href="/teacherHelp" onClick={closeMobileMenu}>
-                На допомогу вчителю
-              </Link>
-              <Link href="/qualificationimprovement" onClick={closeMobileMenu}>
-                Підвищення кваліфікації
-              </Link>
-              <Link href="/teachercertification" onClick={closeMobileMenu}>
-                Атестація педпрацівників
-              </Link>
-              <Link href="/methodicalevents" onClick={closeMobileMenu}>
-                Основні методичні заходи
-              </Link>
-            </div>
-          </div>
-
-          <div className={styles.mobileNavItem}>
-            <Link
-              className={styles.mobileNavLink}
-              href="#"
-              onClick={closeMobileMenu}
-            >
-              {t("informationPage")}
-            </Link>
-            <div className={styles.mobileDropdownContent}>
-              <Link href="/parents" onClick={closeMobileMenu}>
-                {t("parents")}
-              </Link>
-              <Link href="/students" onClick={closeMobileMenu}>
-                {t("students")}
-              </Link>
-            </div>
-          </div>
-
-          {/* Mobile Language Switcher */}
-          <div 
-            className={styles.mobileLanguageSwitcher}
-            onClick={() => {
-              changeLanguage(locale === "uk" ? "en" : "uk");
-              closeMobileMenu();
-            }}
-          >
-            <Image
-              src={locale === "uk" ? engIcon : ukrIcon}
-              alt="languageChange"
-              width={44}
-              height={48}
-            />
-          </div>
-        </div>
-      </div>
-
-      <hr />
-    </header>
+                  {item.sub && (
+                      <Collapse in={openMobileSubmenu[idx]} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding sx={{ ml: 2, pl: 1, borderLeft: `2px solid ${alpha('#fff', 0.12)}`, mb: 1 }}>
+                          {item.sub.map((subItem, sIdx) => (
+                              <ListItemButton
+                                  key={sIdx}
+                                  component={Link}
+                                  prefetch={false}
+                                  href={subItem.href}
+                                  target={subItem.external ? "_blank" : undefined}
+                                  rel={subItem.external ? "noopener noreferrer" : undefined}
+                                  onClick={handleDrawerToggle}
+                                  selected={!subItem.external && pathname?.startsWith(subItem.href)}
+                                  sx={{ borderRadius: '10px', py: 0.9, '&.Mui-selected': { bgcolor: alpha(brand.sun, 0.18), color: '#fff' } }}
+                              >
+                                <ListItemText
+                                    primary={subItem.label}
+                                    slotProps={{ primary: { sx: { fontSize: 14.5, opacity: 0.9 } } }}
+                                />
+                                {subItem.external && <OpenInNewRounded sx={{ fontSize: 15, opacity: 0.5 }} />}
+                              </ListItemButton>
+                          ))}
+                        </List>
+                      </Collapse>
+                  )}
+                </Box>
+              );
+            })}
+          </List>
+        </Drawer>
+        {/* Spacer щоб контент не заїжджав під хедер */}
+        <Box sx={{ height: HEADER_H }} />
+      </>
   );
 };
 

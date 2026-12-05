@@ -1,0 +1,26 @@
+name: Uptime
+
+# Runs the production smoke test every hour. A failed run makes GitHub email the account
+# that last changed this schedule. shortcut: GitHub pauses scheduled runs after 60 days
+# without repo activity; switch to an external monitor (e.g. UptimeRobot) if that bites.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # the smoke test skips itself when the site is unreachable, so check reachability first
+      - name: Site is reachable
+        run: curl -fsS -o /dev/null --retry 3 --retry-delay 20 --retry-all-errors https://european-lyceum.pp.ua/
+      - name: Production smoke test
+        env:
+          BASE_URL: https://european-lyceum.pp.ua
+        run: node --test tests/smoke.test.mjs || (sleep 60 && node --test tests/smoke.test.mjs)

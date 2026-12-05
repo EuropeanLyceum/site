@@ -1,40 +1,122 @@
+# Cap container logs (nginx's log had grown to 340 MB with no limit)
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
-  front:
-    build:
-      context: ./frontend
-    container_name: frontend
-    ports:
-      - "3000:3000"
-    environment:
-      DATABASE_URL: "postgresql://postgres:postgres@db:5432/liceum?schema=public"
-    depends_on:
-      - db
-    command: npm run start
-
-  admin:
-    build:
-      context: ./admin_panel
-    container_name: admin_panel
-    ports:
-      - "3001:3001"
-    environment:
-      DATABASE_URL: "postgresql://postgres:postgres@db:5432/liceum?schema=public"
-    depends_on:
-      - db
-    command: npm run start
-
-  db:
+  # PostgreSQL Database
+  # Internal only - not exposed to internet
+  postgres_db:
     image: postgres:15-alpine
     container_name: postgres_db
     restart: always
+    logging: *logging
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: liceum
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - school-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d liceum" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Admin Panel (Next.js)
+  # Internal only - accessible through nginx at /admin
+  admin-panel:
+    build:
+      context: ./admin_panel
+      dockerfile: Dockerfile
+      # no build args: secrets are runtime-only (environment below), never baked into the image
+    container_name: admin-panel
+    logging: *logging
+    environment:
+      - AUTH_URL=https://european-lyceum.pp.ua/admin/api/auth
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - PORT=3001
+      - NODE_OPTIONS=--max-old-space-size=512
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1G
+          pids: 300
+    depends_on:
+      - postgres_db
+    volumes:
+      # ВАЖЛИВО: шлях саме для standalone режиму, який ми знайшли через docker diff
+      - admin-uploads:/app/.next/standalone/public/files/uploads
+      - admin-db:/app/prisma
+    networks:
+      - school-network
+    restart: unless-stopped
+
+  # Frontend (Next.js)
+  # Internal only - accessible through nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    logging: *logging
+    # No source/.next volumes: the image already contains the build. Mounted volumes made new deploys
+    # keep serving the previous build from the old anonymous /app/.next volume.
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+      - PORT=3000
+      - NEXT_TELEMETRY_DISABLED=1
+      - NODE_OPTIONS=--max-old-space-size=256
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    depends_on:
+      - admin-panel
+    networks:
+      - school-network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy
+  # Only service exposed to internet - routes traffic to frontend and admin-panel
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: always
+    logging: *logging
+    ports:
+      - "80:80"    # HTTP
+      - "443:443"  # HTTPS
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - admin-uploads:/usr/share/nginx/html/uploads:ro
+      - ../certs/origin_cert.pem:/etc/ssl/cloudflare/origin.pem
+      - ../certs/origin_cert_private_key.pem:/etc/ssl/cloudflare/origin.key
+    depends_on:
+      - frontend
+      - admin-panel
+    networks:
+      - school-network
 
 volumes:
+  admin-uploads:
+    driver: local
+  admin-db:
+    driver: local
   postgres_data:
+    driver: local
+
+networks:
+  school-network:
+    driver: bridge

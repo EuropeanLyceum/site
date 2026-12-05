@@ -2,25 +2,31 @@
   "name": "mis-front-app",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "overrides": {
+    "date-fns-jalali": "4.1.0-0"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
-    "@mui/material": "^7.1.0",
-    "lucide-react": "^0.511.0",
-    "next": "15.3.2",
+    "@mui/icons-material": "^7.1.0",
+    "@mui/material": "^7.2.0",
+    "dompurify": "^3.2.4",
+    "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
+    "@types/dompurify": "^3.0.5",
     "eslint": "^9",
-    "eslint-config-next": "15.3.2",
+    "eslint-config-next": "^16.4.6",
     "prettier": "3.5.3"
   }
 }

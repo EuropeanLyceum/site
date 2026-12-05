@@ -1,0 +1,82 @@
+name: CI
+
+# Checks every PR and every push to prod. Deployment stays manual (see the deploy notes),
+# so no secrets are needed here: builds use a dummy DATABASE_URL, real ones exist only on the server.
+on:
+  push:
+    branches: [prod]
+  pull_request:
+    branches: [prod]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgresql://build:build@localhost:5432/build
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  app:
+    name: ${{ matrix.app }} — lint, test, build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [frontend, admin_panel]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - name: Prisma client
+        if: matrix.app == 'admin_panel'
+        run: npx prisma generate
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: false
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+      - name: admin-panel image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./admin_panel
+          push: false
+          cache-from: type=gha,scope=admin
+          cache-to: type=gha,mode=max,scope=admin
+
+  nginx:
+    name: nginx config syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: nginx -t with throwaway certs
+        run: |
+          mkdir -p certs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=test \
+            -keyout certs/origin.key -out certs/origin.pem
+          # upstream hostnames only need to resolve at test time
+          docker run --rm \
+            --add-host frontend:127.0.0.1 --add-host admin-panel:127.0.0.1 \
+            -v "$PWD/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            -v "$PWD/certs:/etc/ssl/cloudflare:ro" \
+            nginx:alpine nginx -t

@@ -1,160 +1,62 @@
-"use client";
-
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import logo from "@/assets/logo_without_background.ico.png";
-import firebirdImg from "@/assets/firebird.png";
-import virtualImg from "@/assets/virtual.jpg";
-import testImage from "@/assets/test.jpg";
-import faqImg from "@/assets/FAQ.jpg";
-import Link from "next/link";
-import FAQSection from "@/components/FAQSection/FAQSection";
+'use client';
+import { useState, useEffect } from "react";
+import Hero from "@/components/Home/Hero/Hero";
+import UsefulFunctions from "@/components/Home/UsefulFunctions/UsefulFunctions";
+import Statistics from "@/components/Home/Statistics/Statistics";
+import FAQSection from "@/components/Home/FAQSection/FAQSection";
+import LatestNews from "@/components/Home/LatestNews/LatestNews";
 import { useTranslation } from "@/contexts/TranslationProvider";
+import { getJSONCached } from "@/utils/api";
 
 export default function MainPage() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [counters, setCounters] = useState([0, 0, 0, 0]);
-  const sectionRef = useRef(null);
-  const { t } = useTranslation();
+    const { t, locale } = useTranslation("home");
+    const [faqItems, setFaqItems] = useState([]);
+    const [heroData, setHeroData] = useState(null);
+    const [stats, setStats] = useState(null);
+    const [link, setLink] = useState(null);
 
-  const finalValues = [780, 60, 46, 6];
+    // Records carry both languages, so load once; switching language only re-renders.
+    useEffect(() => {
+        fetch('/admin/api/admin/faq')
+            .then(res => res.json())
+            .then(response => setFaqItems(response.data || []))
+            .catch(err => console.error("FAQ Error:", err));
 
-  const animateNumber = (start, end, duration, callback) => {
-    const startTime = Date.now();
-    const range = end - start;
+        // {} = "loaded, nothing set": hero falls back to the default title instead of a skeleton forever
+        fetch('/admin/api/admin/pageSection?type=HOME_HERO')
+            .then(res => res.json())
+            .then(response => setHeroData(response.data?.[0] || {}))
+            .catch(err => { console.error("Hero Error:", err); setHeroData({}); });
 
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+        getJSONCached('/admin/api/admin/lyceumStats/1')
+            .then(data => { if (!data.error) setStats(data); })
+            .catch(err => console.error("Stats Error:", err));
 
-      // Лінійна анімація для плавного набігання без затримки в кінці
-      const current = Math.floor(start + range * progress);
+        fetch('/admin/api/admin/externalLink?pageKey=NEWSPAPER')
+            .then(res => res.json())
+            .then(data => { if (!data.error) setLink(data.data?.[0]?.url || null); })
+            .catch(err => console.error("Link Error:", err));
+    }, []);
 
-      callback(current);
+    const isEn = locale === "en";
+    const faqs = faqItems.map(item => ({
+        id: item.id,
+        label: (isEn && item.questionEn) ? item.questionEn : item.questionUk,
+        text: (isEn && item.answerEn) ? item.answerEn : item.answerUk,
+    }));
 
-      if (progress === 1) {
-        clearInterval(timer);
-      }
-    }, 16);
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true);
-
-          finalValues.forEach((value, index) => {
-            animateNumber(0, value, 2000, (current) => {
-              setCounters((prev) => {
-                const newCounters = [...prev];
-                newCounters[index] = current;
-                return newCounters;
-              });
-            });
-          });
-        }
-      },
-      { threshold: 0.3 },
+    return (
+        <>
+            <Hero t={t} locale={locale} data={heroData} />
+            <Statistics t={t} stats={stats} />
+            <LatestNews t={t} locale={locale} />
+            <UsefulFunctions t={t} linkToNewspaper={link}/>
+            <FAQSection
+                t={t}
+                options={faqs}
+                title={t("faqTitle")}
+                email={stats?.email}
+            />
+        </>
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [isVisible]);
-
-  return (
-    <>
-      <div className="container">
-        <div className="background">
-          <div className="gradient-bg"></div>
-          <div className="logo-image-bg">
-            <Image src={logo} alt="Background Logo" />
-          </div>
-        </div>
-
-        <div className="content">
-          <div className="text-container">
-            <div className="text-box">
-              <h1 className="welcome-text">{t("welcome")}</h1>
-              <p style={{ whiteSpace: 'pre-line' }}>
-                {t("welcomeDescription")}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section className="useful-functions">
-        <h2 className="section-title">{t("usefulFunctions")}</h2>
-        <p className="section-subtitle">{t("recommendTry")}</p>
-
-        <div className="cards-container">
-          <Link href="/virtual-tour" className="card wide-card">
-            <Image src={virtualImg} alt={t("virtualTour")} />
-            <div className="card-gradient"></div>
-            <h3 className="card-title">{t("virtualTour")}</h3>
-          </Link>
-
-          <div className="cards-row">
-            <Link href="/profile-tests" className="card">
-              <Image src={testImage} alt={t("profileTests")} />
-              <div className="card-gradient"></div>
-              <h3 className="card-title">{t("profileTests")}</h3>
-            </Link>
-
-            <button 
-              className="card" 
-              onClick={() => {
-                const element = document.getElementById('faq-section');
-                if (element) {
-                  const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-                  const offsetPosition = elementPosition - 0; // 20px відступ для заголовка
-                  
-                  window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                  });
-                }
-              }}
-            >
-              <Image src={faqImg} alt={t("faq")} />
-              <div className="card-gradient"></div>
-              <h3 className="card-title">{t("faq")}</h3>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <div ref={sectionRef} className="statistics-section">
-        <div className="statistics-content">
-          <div className="stat-item">
-            <h2 className="stat-number">{counters[0].toLocaleString()}</h2>
-            <p className="stat-text">{t("studentsCount")}</p>
-          </div>
-          <div className="stat-item">
-            <h2 className="stat-number">{counters[1].toLocaleString()}</h2>
-            <p className="stat-text">{t("teachersCount")}</p>
-          </div>
-          <div className="stat-item">
-            <h2 className="stat-number">{counters[2].toLocaleString()}</h2>
-            <p className="stat-text">{t("flexWinners")}</p>
-          </div>
-          <div className="stat-item">
-            <h2 className="stat-number">{counters[3].toLocaleString()}</h2>
-            <p className="stat-text">{t("examResults")}</p>
-          </div>
-        </div>
-      </div>
-
-      <FAQSection
-        options={t("faqData")}
-        title={t("faqTitle")}
-        image={firebirdImg}
-        imageAlt="Жар-птиця"
-      />
-    </>
-  );
 }
