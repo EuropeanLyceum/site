@@ -117,8 +117,8 @@ INSERT INTO "LyceumStats" (
     "classesCount"
 ) VALUES (
              1,
-             'The Sun City (Місто Сонця)',
-             'The Sun City',
+             'Академічний ліцей "Європейський"',
+             'European Academic Lyceum',
              'вул. Монастирська, 36, м. Лубни Полтавської області, 37500',
              '36 Monastyrska St., Lubny, Poltava region, 37500',
              'schoolsuncity@ukr.net',

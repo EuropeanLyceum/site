@@ -1,7 +1,7 @@
 'use client';
 import { createTheme, alpha } from '@mui/material/styles';
 
-// Brand tokens: "Місто Сонця" — deep navy sky, royal blue brand, sunrise orange, gold only for sun rays.
+// Brand tokens: deep navy, royal blue brand, orange accent, gold highlight.
 export const brand = {
     ink: '#0B1A5C',
     royal: '#1E33B5',
