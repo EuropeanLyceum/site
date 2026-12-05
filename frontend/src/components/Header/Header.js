@@ -63,7 +63,7 @@ const Header = () => {
   const navStructure = getNav(t);
   const isEn = locale === 'en';
   const brandName = isEn ? 'European Lyceum' : 'Ліцей «Європейський»';
-  const brandSub = isEn ? 'Lubny, the Sun City' : 'Лубни, Місто Сонця';
+  const brandSub = isEn ? 'Lubny, Ukraine' : 'м. Лубни, Полтавщина';
 
   return (
       <>
