@@ -16,7 +16,7 @@ export default function Teachers({ items, locale, t }) {
 
                 {items.sort((a, b) => a.order - b.order).map((teacher) => {
                     const isEn = locale === 'en';
-                    const description = isEn ? teacher.descriptionEn : teacher.descriptionUk;
+                    const description = isEn ? (teacher.descriptionEn || teacher.descriptionUk) : teacher.descriptionUk;
 
                     return (
                         <Box key={teacher.id} sx={teacherBoxSx}>
@@ -28,10 +28,10 @@ export default function Teachers({ items, locale, t }) {
                                 </Grid>
                                 <Grid size={{xs: 12, md: 8}}>
                                     <Typography variant="h4" sx={{ color: '#f97316', fontWeight: 800, mb: 1 }}>
-                                        {isEn ? teacher.fullNameEn : teacher.fullNameUk}
+                                        {isEn ? (teacher.fullNameEn || teacher.fullNameUk) : teacher.fullNameUk}
                                     </Typography>
                                     <Typography sx={{ color: alpha('#fff', 0.5), fontWeight: 700, mb: 3, textTransform: 'uppercase', fontSize: 13 }}>
-                                        {isEn ? teacher.specializationEn : teacher.specializationUk}
+                                        {isEn ? (teacher.specializationEn || teacher.specializationUk) : teacher.specializationUk}
                                     </Typography>
 
                                     <RichText html={description} sx={paragraphSx} />

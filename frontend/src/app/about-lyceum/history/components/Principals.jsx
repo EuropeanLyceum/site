@@ -17,7 +17,7 @@ export default function Principals({ items, locale, t }) {
                 <Grid container spacing={3}>
                     {[...items].sort((a, b) => a.order - b.order).map((person) => {
                         const isEn = locale === 'en';
-                        const description = isEn ? person.descriptionEn : person.descriptionUk;
+                        const description = isEn ? (person.descriptionEn || person.descriptionUk) : person.descriptionUk;
 
                         return (
                             <Grid key={person.id} size={{xs:12, sm:6, md: 4}}>
@@ -27,10 +27,10 @@ export default function Principals({ items, locale, t }) {
                                     </Box>
                                     <CardContent sx={{ textAlign: 'center', p: 1 }}>
                                         <Typography sx={{ color: '#fff', fontWeight: 800, fontSize: 20, mb: 1 }}>
-                                            {isEn ? person.fullNameEn : person.fullNameUk}
+                                            {isEn ? (person.fullNameEn || person.fullNameUk) : person.fullNameUk}
                                         </Typography>
                                         <Typography sx={{ color: '#f97316', fontWeight: 700, fontSize: 14, mb: 1, textTransform: 'uppercase' }}>
-                                            {isEn ? person.positionEn : person.positionUk}
+                                            {isEn ? (person.positionEn || person.positionUk) : person.positionUk}
                                         </Typography>
 
                                         <RichText

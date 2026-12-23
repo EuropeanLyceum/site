@@ -39,7 +39,7 @@ export default function TeacherCertificationPage() {
   const [expandedId, setExpandedId] = useState(null);
 
   const isEn = locale === 'en';
-  const l = (uk, en) => (isEn ? en || uk : uk);
+  const l = useCallback((uk, en) => (isEn ? en || uk : uk), [isEn]);
 
   useEffect(() => {
     const loadStatic = async () => {
@@ -96,7 +96,7 @@ export default function TeacherCertificationPage() {
     } finally {
       setIsLoadingArticles(false);
     }
-  }, [isEn]);
+  }, [isEn, l]);
 
   useEffect(() => {
     const handler = setTimeout(() => {

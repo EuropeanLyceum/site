@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import {persistTempFiles} from "@/lib/file-utils";
 import { Prisma } from '@prisma/client';
+import { blankEnglish } from '@/lib/validation';
 
 const isStringId = (model: string) =>
     ['location', 'user'].includes(model.toLowerCase());
@@ -130,7 +131,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
 
         const updated = await prismaModel.update({
             where: { id: isStringId(model) ? id : Number(id) },
-            data: formattedData,
+            data: blankEnglish(modelInfo?.fields || [], formattedData, true),
         });
 
         return NextResponse.json(updated);

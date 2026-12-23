@@ -40,7 +40,7 @@ export default function TeacherCertificationPage() {
   const [expandedId, setExpandedId] = useState(null);
 
   const isEn = locale === 'en';
-  const l = (uk, en) => (isEn ? en || uk : uk);
+  const l = useCallback((uk, en) => (isEn ? en || uk : uk), [isEn]);
 
   useEffect(() => {
     const loadStatic = async () => {
@@ -97,7 +97,7 @@ export default function TeacherCertificationPage() {
     } finally {
       setIsLoadingArticles(false);
     }
-  }, [isEn]);
+  }, [isEn, l]);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -125,7 +125,7 @@ export default function TeacherCertificationPage() {
                 <Box sx={iconWrapperSx('#f97316')}>
                   <EmailIcon sx={{ fontSize: 40, color: '#f97316' }} />
                 </Box>
-                <Box>
+                <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                   <Typography variant="subtitle2" sx={labelSx}>
                     {isEn ? "Email for documents" : "Електронна пошта для документів"}
                   </Typography>
@@ -273,7 +273,7 @@ const emailCardSx = {
   borderRadius: 6,
   display: 'flex',
   alignItems: 'center',
-  gap: 4,
+  gap: { xs: 2, md: 4 },
   border: '1px solid #e2e8f0',
   boxShadow: '0 20px 50px rgba(0,0,0,0.04)'
 };

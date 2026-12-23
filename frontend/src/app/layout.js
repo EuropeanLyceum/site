@@ -23,7 +23,7 @@ const onest = Onest({
 });
 
 export const metadata = {
-  title: "Академічний ліцей «Європейський» ЛМР",
+  // title: rendered by Header, which knows the page and the language
   description: "Офіційний сайт Академічного ліцею 'Європейський' Лубенської міської ради (Academic European lyceum LMR). Новини та інформація про ліцей.",
   robots: {
     index: true,

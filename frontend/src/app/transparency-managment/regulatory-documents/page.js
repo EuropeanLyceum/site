@@ -2,14 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import {
-    Box, Typography, Link, Container, Stack,
+    Box, Typography, Container, Stack,
     Accordion, AccordionSummary, AccordionDetails,
     CircularProgress, Paper, TextField, InputAdornment, Pagination
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import SearchIcon from '@mui/icons-material/Search';
 
+import DocumentList from '@/components/shared/DocumentList';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { useTranslation } from '@/contexts/TranslationProvider.jsx';
@@ -109,24 +109,6 @@ const ReportSection = ({ report, l }) => (
             </Accordion>
         ))}
     </Paper>
-);
-
-const DocumentList = ({ documents, l }) => (
-    <Stack spacing={1.5} sx={{ my: 1 }}>
-        {documents.map((doc) => (
-            <Box key={doc.id} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, p: 1.5, borderRadius: 2, '&:hover': { bgcolor: 'rgba(24, 43, 161, 0.04)' }, transition: '0.2s' }}>
-                <InsertDriveFileIcon sx={{ color: '#182BA1', mt: 0.5 }} />
-                <Box>
-                    <Link href={doc.url} target="_blank" rel="noopener noreferrer" sx={{ fontWeight: 600, color: '#182BA1', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
-                        {l(doc.nameUk, doc.nameEn)}
-                    </Link>
-                    <Typography sx={{ fontSize: 12, color: '#64748B' }}>
-                        {doc.fileType?.split('/')[1]?.toUpperCase() || 'FILE'} {doc.fileSize && `• ${doc.fileSize}`}
-                    </Typography>
-                </Box>
-            </Box>
-        ))}
-    </Stack>
 );
 
 export default RegDocsPage;

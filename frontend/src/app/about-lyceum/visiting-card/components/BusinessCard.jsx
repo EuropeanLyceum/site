@@ -18,8 +18,8 @@ export default function BusinessCard({ t, stats, locale }) {
     const quote = locale === 'en' ? (stats.quoteEn || stats.quoteUk) : stats.quoteUk;
 
     // Нові поля зі схеми
-    const currentSpecialization = locale === 'en' ? stats.specializationEn : stats.specialization;
-    const currentLanguage = locale === 'en' ? stats.teachingLanguageEn : stats.teachingLanguage;
+    const currentSpecialization = locale === 'en' ? (stats.specializationEn || stats.specialization) : stats.specialization;
+    const currentLanguage = locale === 'en' ? (stats.teachingLanguageEn || stats.teachingLanguage) : stats.teachingLanguage;
 
     return (
         <Box sx={{ pt: { xs: 4, md: 6 }, pb: 8 }}>

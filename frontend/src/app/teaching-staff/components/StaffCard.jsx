@@ -9,10 +9,10 @@ export default function StaffCard({ staff, locale, t }) {
     const isEn = locale === "en";
 
     // Мапінг усіх полів з Prisma
-    const fullName = isEn ? staff.fullNameEn : staff.fullNameUk;
-    const position = isEn ? staff.positionEn : staff.positionUk;
-    const description = isEn ? staff.descriptionEn : staff.descriptionUk;
-    const specialization = isEn ? staff.specializationEn : staff.specializationUk;
+    const fullName = isEn ? (staff.fullNameEn || staff.fullNameUk) : staff.fullNameUk;
+    const position = isEn ? (staff.positionEn || staff.positionUk) : staff.positionUk;
+    const description = isEn ? (staff.descriptionEn || staff.descriptionUk) : staff.descriptionUk;
+    const specialization = isEn ? (staff.specializationEn || staff.specializationUk) : staff.specializationUk;
 
     return (
         <Paper elevation={0} sx={{

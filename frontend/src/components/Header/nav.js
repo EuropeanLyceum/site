@@ -61,3 +61,15 @@ export const getNav = (t) => [
     ]
   }
 ];
+
+/** Pages linked from the home page only; `tHome` is the "home" namespace translator. */
+export const getFeaturePages = (tHome) => [
+  { label: tHome("virtualTour"), href: "/features/virtual-tour" },
+  { label: tHome("profileTests"), href: "/features/profile-tests" }
+];
+
+/** Flat list of the site's own pages: [{ label, href }]. */
+export const getSitePages = (t, tHome) => [
+  ...getNav(t).flatMap((i) => i.sub ? i.sub.filter((s) => !s.external) : [{ label: i.title, href: i.href }]),
+  ...getFeaturePages(tHome)
+];

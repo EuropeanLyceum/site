@@ -7,7 +7,7 @@ import RichText from "../../../../components/shared/RichText"; // Adjust path as
 export default function MaterialBase({ t, stats, locale }) {
     if (!stats) return null;
 
-    const materialBaseDescription = locale === 'en' ? stats.materialBaseDescriptionEn : stats.materialBaseDescriptionUk;
+    const materialBaseDescription = locale === 'en' ? (stats.materialBaseDescriptionEn || stats.materialBaseDescriptionUk) : stats.materialBaseDescriptionUk;
 
     // We still extract items to keep the 2-column grid layout with checkmarks
     const items = materialBaseDescription
