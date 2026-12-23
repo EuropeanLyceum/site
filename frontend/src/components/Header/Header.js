@@ -19,7 +19,7 @@ import ukrIcon from "../../assets/photos/icons/ukr_lang_change.webp";
 import engIcon from "../../assets/photos/icons/eng_lang_change.webp";
 import { useTranslation } from "@/contexts/TranslationProvider";
 import { brand } from "@/theme";
-import { getNav } from "./nav";
+import { getNav, getSitePages } from "./nav";
 
 // Nav links don't prefetch: ~40 links prefetched at once tripped nginx rate limiting (503s)
 export const HEADER_H = { xs: 64, lg: 76 };
@@ -35,6 +35,7 @@ const Header = () => {
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState({});
 
   const { t, locale, changeLanguage } = useTranslation("header");
+  const { t: tHome } = useTranslation("home");
   const pathname = usePathname();
   const isActive = (item) => item.href
       ? pathname?.startsWith(item.href)
@@ -63,10 +64,14 @@ const Header = () => {
   const navStructure = getNav(t);
   const isEn = locale === 'en';
   const brandName = isEn ? 'European Lyceum' : 'Ліцей «Європейський»';
+  const pageLabel = getSitePages(t, tHome).find((p) => p.href === pathname?.replace(/\/$/, ''))?.label;
+  const siteName = isEn ? 'Academic European Lyceum, Lubny' : 'Академічний ліцей «Європейський» ЛМР';
   const brandSub = isEn ? 'Lubny, Ukraine' : 'м. Лубни, Полтавщина';
 
   return (
       <>
+        {/* React hoists it to <head>: a distinct tab title per page, in the chosen language (layout.js sets none) */}
+        <title>{pageLabel ? `${pageLabel} | ${siteName}` : siteName}</title>
         <AppBar
             position="fixed"
             elevation={0}

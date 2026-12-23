@@ -145,7 +145,7 @@ export default function VirtualTour() {
 
     // Обробка Highlights: розбиваємо по новим рядкам ТІЛЬКИ якщо це не HTML
     const highlights = useMemo(() => {
-        const rawText = isEn ? currentRoom?.highlightsTextEn : currentRoom?.highlightsTextUk;
+        const rawText = isEn ? (currentRoom?.highlightsTextEn || currentRoom?.highlightsTextUk) : currentRoom?.highlightsTextUk;
         if (!rawText) return [];
         // Якщо текст містить HTML теги, повертаємо як один елемент масиву для RichText
         if (/<[a-z][\s\S]*>/i.test(rawText)) return [rawText];
@@ -176,7 +176,7 @@ export default function VirtualTour() {
                                 {images.length > 0 ? (
                                     <Image
                                         src={images[currentImageIndex]}
-                                        alt={isEn ? currentRoom?.nameEn : currentRoom?.nameUk}
+                                        alt={isEn ? (currentRoom?.nameEn || currentRoom?.nameUk) : currentRoom?.nameUk}
                                         fill style={{ objectFit: 'cover' }} priority
                                     />
                                 ) : (
@@ -193,7 +193,7 @@ export default function VirtualTour() {
                         <Box sx={{ px: { md: 2 } }}>
                             {/* ОПИС ЛОКАЦІЇ ЧЕРЕЗ RICHTEXT */}
                             <RichText
-                                html={isEn ? currentRoom?.descriptionEn : currentRoom?.descriptionUk}
+                                html={isEn ? (currentRoom?.descriptionEn || currentRoom?.descriptionUk) : currentRoom?.descriptionUk}
                                 sx={{
                                     fontSize: { xs: 16, md: 18 },
                                     color: '#334155',
@@ -278,7 +278,7 @@ export default function VirtualTour() {
                                                         id={loc.id}
                                                         isCurrent={loc.id === currentId}
                                                         onClick={navigateTo}
-                                                        name={isEn ? loc.nameEn : loc.nameUk}
+                                                        name={isEn ? (loc.nameEn || loc.nameUk) : loc.nameUk}
                                                         iconName={loc.iconName}
                                                     />
                                                 </Grid>
